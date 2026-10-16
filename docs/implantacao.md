@@ -8,11 +8,7 @@ Caminho recomendado: banco no **Supabase**, app na **Vercel**, e-mails pelo **Re
 2. Em **Project Settings → Database → Connection string**, copie:
    - a conexão **Transaction pooler** (porta 6543) → será o `DATABASE_URL`;
    - a conexão **Session/Direct** (porta 5432) → será o `DATABASE_URL_UNPOOLED`.
-3. No seu computador, com as duas variáveis no `.env.local`, rode uma vez:
-   ```bash
-   pnpm db:migrate
-   ```
-   Isso cria as tabelas. Repita sempre que houver migration nova no repositório.
+3. As tabelas são criadas sozinhas no deploy da Vercel (o script `vercel-build` roda `drizzle-kit migrate` antes do build). Não precisa rodar nada no seu computador.
 
 O app usa o Supabase só como PostgreSQL. Não é preciso configurar Auth nem Storage do Supabase.
 
