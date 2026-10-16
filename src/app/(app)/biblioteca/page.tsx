@@ -51,7 +51,7 @@ export default async function BibliotecaPage({ searchParams }: PageProps<"/bibli
         {Object.entries({ idade, mundo, formato }).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
         <label htmlFor="busca-bib" className="sr-only">Buscar na biblioteca</label>
         <input id="busca-bib" name="q" defaultValue={q} placeholder="Buscar cadernos e atividades" className="min-h-12 flex-1 rounded-full border-2 border-linha bg-papel px-5 outline-none focus:border-azul" />
-        <button type="submit" className="botao-peca min-h-12 rounded-full bg-azul px-5 font-bold text-white [--sombra-peca:#2f6fbf]">Buscar</button>
+        <button type="submit" className="botao-peca min-h-12 rounded-full bg-azul-botao px-5 font-bold text-white [--sombra-peca:#1f5aa3]">Buscar</button>
       </form>
 
       <div className="space-y-3">

@@ -6,7 +6,7 @@ type Variante = "primario" | "secundario" | "suave" | "perigo";
 type Tamanho = "md" | "lg";
 
 const VARIANTES: Record<Variante, string> = {
-  primario: "bg-azul text-white [--sombra-peca:#2f6fbf]",
+  primario: "bg-azul-botao text-white [--sombra-peca:#1f5aa3]",
   secundario: "bg-papel text-tinta border-2 border-linha [--sombra-peca:#eadfcd]",
   suave: "bg-azul-claro text-azul-forte [--sombra-peca:#c4dcf7]",
   perigo: "bg-coral-claro text-coral-forte [--sombra-peca:#f5c6c0]",

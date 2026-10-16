@@ -85,7 +85,7 @@ export function JogoCores({ jogo, idade, aoTerminar }: PropsJogo<J>) {
                 acesa === k ? "scale-105 border-white brightness-110" : "border-transparent opacity-70",
                 !mostrando && comecou && "hover:opacity-90 active:scale-95",
               )}
-              style={{ background: c.fill, color: cor === "amarelo" ? "#5c3d00" : "#fff", boxShadow: acesa === k ? `0 0 0 6px ${c.stroke}` : undefined }}
+              style={{ background: c.fill, color: cor === "amarelo" ? "#5c3d00" : cor === "verde" ? "#0f3d28" : "#fff", boxShadow: acesa === k ? `0 0 0 6px ${c.stroke}` : undefined }}
             >
               {c.nome}
             </button>

@@ -68,7 +68,7 @@ export default async function AtividadesPage({ searchParams }: PageProps<"/ativi
         <input type="hidden" name="formato" value={formato} />
         <label htmlFor="busca" className="sr-only">Buscar atividade</label>
         <input id="busca" name="q" defaultValue={texto} placeholder="Buscar: cores, memória, histórias..." className="min-h-12 flex-1 rounded-full border-2 border-linha bg-papel px-5 outline-none focus:border-azul" />
-        <button type="submit" className="botao-peca min-h-12 rounded-full bg-azul px-5 font-bold text-white [--sombra-peca:#2f6fbf]">Buscar</button>
+        <button type="submit" className="botao-peca min-h-12 rounded-full bg-azul-botao px-5 font-bold text-white [--sombra-peca:#1f5aa3]">Buscar</button>
       </form>
 
       <div className="space-y-3">
