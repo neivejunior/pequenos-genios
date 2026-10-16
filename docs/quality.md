@@ -30,7 +30,7 @@
 | `src/lib/recomendacao.test.ts` | recomendação por idade exata, objetivos, tempo e histórico; frase de equilíbrio sem avaliar a criança |
 | `src/pdf/pdf.test.ts` | todos os cadernos e bônus geram PDF A4 válido, nas duas versões, sem páginas extras; figuras e referências válidas; certificados em A4 deitado com nome sanitizado |
 | `src/content/historias/historias.test.ts` | 30 histórias, 15 por trilha, 5 por mundo, uma pergunta cada, figuras válidas |
-| `src/content/universos/universos.test.ts` | os 4 produtos do banco têm conteúdo; 72 atividades dos universos completas, sem colidir com o principal; programas e mundos por trilha; PDFs exclusivos |
+| `src/content/universos/universos.test.ts` | os 4 produtos do banco têm conteúdo; 364 atividades dos universos completas, programas de 60 e 90 dias e 8 mundos inteiros, sem títulos repetidos, sem colidir com o principal; programas e mundos por trilha; PDFs exclusivos |
 | `src/server/produtos.test.ts` | estados (bloqueado, liberado, aguardando, recusado, despublicado), "novo universo" uma vez, exigência do produto no servidor, checkout com `sck`, sem link sem checkout, progresso separado e só da própria família |
 | `src/lib/conquistas.test.ts` | conquistas por atividades distintas, mundos, repetição, favoritos e jornada |
 | `src/lib/*.test.ts`, `src/db` | ambiente e logger do toolkit |

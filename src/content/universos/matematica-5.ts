@@ -1,0 +1,151 @@
+import { curta, q } from "./item";
+
+const m = curta("logica");
+
+export const TEMAS_MATEMATICA_5 = [
+  "Preço e troco", "Repartir igual", "Dobro e metade", "Metades e quartos", "Que horas são?", "Mercadinho final",
+  "Simetria", "Tangram", "Sólidos", "Construir com blocos", "Programar o robô", "Labirintos difíceis", "Mostra de geometria",
+  "Enigmas lógicos", "Problemas em duas etapas", "Jogo de tabuleiro", "Caça ao tesouro final", "Criar um problema", "Festa da matemática",
+];
+
+/** Matemática Divertida, dias 72 a 90 (intercalado: 2–4 anos, 5–7 anos). */
+export const ATIVIDADES_MATEMATICA_5 = [
+  // 72
+  m({ s: "md-quanto-custa", t: "Quanto Custa?", i: [2, 4], m: 5, h: "Valor e troca", o: "Pagar a quantidade certa de moedas por um produto.", d: "Cada fruta custa algumas moedas. A criança escolhe quanto pagar.", p: "A banana custa 2 moedas. Quanto você vai pagar?",
+    j: { tipo: "escolha", rodadas: [q("A banana custa 2 moedas. Qual é o pagamento certo?", ["grupo:forma:circulo:amarelo:2", "grupo:forma:circulo:amarelo:4"], 0), q("A maçã custa 1 moeda. Qual é o pagamento certo?", ["grupo:forma:circulo:amarelo:3", "grupo:forma:circulo:amarelo:1"], 1), q("O bolo custa 3 moedas. Qual é o pagamento certo?", ["grupo:forma:circulo:amarelo:3", "grupo:forma:circulo:amarelo:2"], 0)] },
+    ad: "Fora da tela: brinquem de feirinha com etiquetas de 1, 2 e 3 moedas.", pq: ["Quanto custou a banana?", "Sobrou moeda?"], mf: "Pagamento certinho!" }),
+  m({ s: "md-preco-e-troco", t: "Preço e Troco", i: [5, 7], m: 10, h: "Troco", o: "Calcular troco em compras até 20 reais.", d: "Problemas de compra: quanto custa, quanto paguei e qual o troco.", p: "Calcule o troco antes da moça do caixa!",
+    j: { tipo: "escolha", rodadas: [q("Comprei um suco de 3 reais e paguei com 5. Qual é o troco?", ["numero:2", "numero:3", "numero:1"], 0), q("Um livro de 12 reais, paguei com 20. Qual é o troco?", ["numero:6", "numero:8", "numero:9"], 1), q("Um pão de 4 reais e um leite de 5. Paguei com 10. Qual é o troco?", ["numero:2", "numero:0", "numero:1"], 2), q("Dois sorvetes de 6 reais. Paguei com 20. Qual é o troco?", ["numero:8", "numero:14", "numero:6"], 0)] },
+    ad: "Para ampliar: na padaria, deixe a criança conferir o troco de verdade.", pq: ["Como você calculou o troco?", "Qual compra foi mais cara?"], mf: "Caixa de primeira!" }),
+  // 73
+  m({ s: "md-um-pra-mim-um-pra-voce", t: "Um pra Mim, Um pra Você", i: [2, 4], m: 5, h: "Distribuir", o: "Distribuir objetos igualmente entre duas pessoas.", d: "Dividir biscoitos: um pra mim, um pra você, até acabar.", p: "Vamos dividir igual? Um pra mim, um pra você!",
+    ps: ["Separem 4 ou 6 biscoitos (ou blocos).", "A criança distribui: um pra você, um pra ela.", "Contem: ficou igual?", "Repitam com 3 pessoas."],
+    mat: ["Biscoitos ou blocos"], ad: "Fora da tela: na hora do lanche, deixe ela dividir as frutas.", pq: ["Ficou igual para todos?", "Quantos cada um ganhou?"], mf: "Divisão justa!" }),
+  m({ s: "md-repartir-igual", t: "Repartir Igual", i: [5, 7], m: 10, h: "Divisão", o: "Resolver divisões simples, inclusive com resto.", d: "Repartir figurinhas, balas e lápis entre amigos e descobrir o que sobra.", p: "Reparta igualzinho e descubra se sobra alguma!",
+    j: { tipo: "escolha", rodadas: [q("12 lápis para 3 crianças. Quantos para cada uma?", ["numero:4", "numero:3", "numero:6"], 0), q("15 balas para 5 amigos. Quantas para cada um?", ["numero:5", "numero:3", "numero:4"], 1), q("9 figurinhas para 2 irmãos. Cada um ganha 4. Quantas sobram?", ["numero:0", "numero:2", "numero:1"], 2), q("20 adesivos para 4 crianças. Quantos para cada uma?", ["numero:5", "numero:4", "numero:6"], 0)] },
+    ad: "Para ampliar: resolvam com tampinhas e pratinhos de verdade.", pq: ["O que fazer com o que sobra?", "Como você conferiu?"], mf: "Partilha perfeita!" }),
+  // 74
+  m({ s: "md-metade-do-lanche", t: "A Metade do Lanche", i: [2, 4], m: 5, h: "Metade", o: "Reconhecer a metade de algo como duas partes iguais.", d: "Dividir uma fruta ou um pão em duas partes iguais.", p: "Vamos dividir no meio! Cada parte é a metade!",
+    ps: ["Corte uma banana ou um pão ao meio (o adulto corta).", "Mostre as duas partes: \"São iguais? Cada uma é a metade\".", "Dobrem um papel ao meio.", "Procurem outras coisas para dividir ao meio."],
+    mat: ["Uma fruta ou pão", "Papel"], seg: ["O adulto usa a faca."], ad: "Fora da tela: dividam o lanche com um irmão ou amigo.", pq: ["Quantas metades formam um inteiro?", "O que mais dá para dividir ao meio?"], mf: "Metade e metade!" }),
+  m({ s: "md-dobro-e-metade", t: "Dobro e Metade", i: [5, 7], m: 5, h: "Dobro e metade", o: "Calcular dobros e metades de números até 20.", d: "Problemas com dobro e metade em situações do dia a dia.", p: "O dobro é duas vezes. A metade é dividir em dois!",
+    j: { tipo: "escolha", rodadas: [q("Qual é a metade de 10?", ["numero:5", "numero:2", "numero:20"], 0), q("Qual é o dobro de 8?", ["numero:10", "numero:16", "numero:4"], 1), q("Qual é a metade de 14?", ["numero:6", "numero:8", "numero:7"], 2), q("Tinha 6 bolinhas e ganhei o dobro. Quantas ganhei?", ["numero:12", "numero:3", "numero:8"], 0)] },
+    ad: "Para ampliar: brinquem de \"o dobro manda\": um diz um número, o outro diz o dobro.", pq: ["A metade de 20 é?", "O dobro de 9 é?"], mf: "Dobro de parabéns!" }),
+  // 75
+  m({ s: "md-pizza-dividida", t: "A Pizza Dividida", i: [2, 4], m: 5, h: "Partes iguais", o: "Perceber partes iguais e diferentes de um todo.", d: "Uma pizza de papel cortada em pedaços: estão iguais?", p: "Vamos fazer uma pizza e dividir em pedaços!",
+    ps: ["Recortem um círculo de papel e desenhem uma pizza.", "Dobrem ao meio e depois ao meio de novo.", "Cortem nas dobras: 4 pedaços iguais.", "Distribuam um pedaço para cada pessoa."],
+    mat: ["Papel", "Lápis de cor", "Tesoura sem ponta"], seg: ["Supervisione o uso da tesoura."], ad: "Fora da tela: na pizza de verdade, contem os pedaços.", pq: ["Quantos pedaços tem a pizza?", "Estão iguais?"], mf: "Pizza dividida!" }),
+  m({ s: "md-metades-e-quartos", t: "Metades e Quartos", i: [5, 7], m: 10, h: "Frações simples", o: "Reconhecer metade e quarto e comparar tamanhos de partes.", d: "Dobraduras de papel e problemas de pizza com metades e quartos.", p: "Dobre, corte e descubra: o que é maior, a metade ou o quarto?",
+    ps: ["Dobrem uma folha ao meio: cada parte é 1/2.", "Dobrem de novo: cada parte é 1/4.", "Pintem 1/2 de uma folha e 1/4 de outra. Comparem.", "Resolvam: se uma pizza tem 4 pedaços e comi 2, comi que parte?"],
+    j: { tipo: "escolha", rodadas: [q("Uma pizza tem 4 pedaços iguais. Quantos pedaços são a metade?", ["numero:2", "numero:1", "numero:4"], 0), q("Uma pizza tem 8 pedaços iguais. Quantos são a metade?", ["numero:2", "numero:4", "numero:6"], 1), q("Um bolo foi cortado em 4 pedaços iguais. Quantos pedaços são um quarto?", ["numero:4", "numero:2", "numero:1"], 2)] },
+    mat: ["Folhas de papel", "Lápis de cor"], f: ["tela", "brincadeira"], ad: "Para ampliar: dividam em 8 partes e comparem com 4.", pq: ["Quantos quartos formam uma metade?", "Por que um quarto é menor?"], mf: "Frações no papel!" }),
+  // 76
+  m({ s: "md-hora-de-que", t: "Hora de Quê?", i: [2, 4], m: 5, h: "Rotina e horas", o: "Relacionar momentos do dia a atividades.", d: "Hora de acordar, de comer e de dormir: a criança relaciona.", p: "Que hora é essa? Hora de quê?",
+    j: { tipo: "associar", pergunta: "Ligue cada momento ao que fazemos.", pares: [["sol-nascente", "escova"], ["sol", "bola"], ["lua", "cama"]] },
+    ad: "Fora da tela: mostre o relógio nas horas da rotina: \"são 8 horas, hora de dormir\".", pq: ["Que horas você acorda?", "Quando é hora de brincar?"], mf: "Rotina no relógio!" }),
+  m({ s: "md-que-horas-sao", t: "Que Horas São?", i: [5, 7], m: 10, h: "Leitura de horas", o: "Ler horas exatas e meias horas no relógio de ponteiros.", d: "Um relógio de papel para treinar horas cheias e meias horas.", p: "Faça o seu relógio e mostre que horas são!",
+    ps: ["Façam um relógio com um prato de papel, números e dois ponteiros (presos com tachinha ou percevejo, pelo adulto).", "Expliquem: ponteiro pequeno mostra a hora; o grande, os minutos.", "Mostrem horas da rotina: 7h, 12h, 8h30.", "A criança mostra a hora que você disser e vice-versa."],
+    mat: ["Prato de papel", "Papel para os ponteiros", "Percevejo (uso do adulto)"], seg: ["O adulto fixa o percevejo."], ad: "Para ampliar: calculem quanto tempo falta para o almoço.", pq: ["Onde fica o ponteiro grande na meia hora?", "Quanto tempo dura uma hora?"], mf: "Relógio dominado!" }),
+  // 77
+  m({ s: "md-mercadinho-final-pequeno", t: "Mercadinho da Família", i: [2, 4], m: 15, h: "Revisão: contar e comprar", o: "Usar contagem e moedas numa brincadeira de mercado.", d: "Encerramento da semana: um mercadinho com produtos, moedas e sacola.", p: "O mercadinho abriu! Vamos às compras?",
+    ps: ["Arrumem produtos com etiquetas de 1 a 3 moedas.", "A criança recebe 5 moedas e faz as compras.", "Contem juntos o que ela gastou e o que sobrou.", "Troquem: agora ela é o caixa."],
+    mat: ["Produtos da casa", "Etiquetas", "Tampinhas"], ad: "Fora da tela: no mercado de verdade, deixe a criança pegar e contar os itens da lista.", pq: ["O que você comprou?", "Sobrou moeda?"], mf: "Compras feitas! Mais uma semana de contas!" }),
+  m({ s: "md-mercadinho-final", t: "Supermercado da Família", i: [5, 7], m: 15, h: "Revisão: dinheiro e operações", o: "Planejar compras com orçamento, somar e calcular troco.", d: "Uma lista de compras com orçamento de 30 reais: a criança escolhe, soma e confere.", p: "Você tem 30 reais. Faça as compras sem estourar o orçamento!",
+    ps: ["Montem um mercado com preços de 2 a 15 reais.", "A criança escreve a lista e soma os preços.", "Se passar de 30, ela decide o que tirar.", "Pague e confira o troco."],
+    mat: ["Produtos da casa", "Etiquetas", "Notas de papel"], ad: "Para ampliar: incluam promoções e descontos simples.", pq: ["Quanto você gastou?", "O que você tirou da lista?"], mf: "Orçamento respeitado! Mais uma semana de contas!" }),
+  // 78
+  m({ s: "md-borboleta-espelho", t: "A Borboleta Espelho", i: [2, 4], m: 10, h: "Simetria", o: "Perceber que alguns desenhos têm os dois lados iguais.", d: "Pintura com dobra: tinta de um lado do papel, dobra e... borboleta!", p: "Vamos fazer uma borboleta mágica com dobra?",
+    ps: ["Dobrem uma folha ao meio e abram.", "A criança pinta com tinta só de um lado.", "Dobrem de novo e apertem.", "Abram: os dois lados ficaram iguais! Isso é simetria."],
+    mat: ["Papel", "Tinta guache"], ad: "Fora da tela: procurem coisas com dois lados iguais: borboleta, rosto, folha.", pq: ["Os dois lados ficaram iguais?", "O que mais tem dois lados iguais?"], mf: "Borboleta simétrica!" }),
+  m({ s: "md-simetria", t: "Simetria", i: [5, 7], m: 10, h: "Eixo de simetria", o: "Identificar eixos de simetria e completar figuras simétricas.", d: "Encontrar formas simétricas e completar a outra metade de desenhos.", p: "Complete o outro lado igualzinho, como num espelho!",
+    ps: ["Usem um espelho pequeno sobre figuras para ver a simetria.", "Desenhem metade de uma casa, coração ou foguete num papel quadriculado.", "A criança completa a outra metade.", "Conversem: quais letras do alfabeto são simétricas?"],
+    j: { tipo: "escolha", rodadas: [q("Qual destas figuras tem os dois lados iguais?", ["forma:coracao:vermelho", "sapato", "chave"], 0), q("Qual é simétrica?", ["passaro", "borboleta", "tartaruga"], 1)] },
+    mat: ["Papel quadriculado", "Espelho pequeno"], f: ["tela", "brincadeira"], ad: "Para ampliar: procurem o eixo de simetria nas letras do nome.", pq: ["O seu rosto é simétrico?", "Onde fica o eixo do coração?"], mf: "Simetria perfeita!" }),
+  // 79
+  m({ s: "md-figuras-com-formas", t: "Figuras com Formas", i: [2, 4], m: 10, h: "Compor figuras", o: "Montar figuras juntando formas.", d: "Com formas de papel, a criança monta uma casa, um sol, um trem.", p: "Vamos montar uma casa só com formas?",
+    ps: ["Recorte quadrados, triângulos e círculos de papel colorido.", "Mostrem: um quadrado e um triângulo viram uma casa.", "A criança monta outras figuras.", "Colem num papel e deem nome."],
+    mat: ["Papel colorido", "Tesoura (uso do adulto)", "Cola"], ad: "Fora da tela: montem figuras com blocos de montar.", pq: ["Que formas você usou na casa?", "O que mais dá para montar?"], mf: "Artista das formas!" }),
+  m({ s: "md-tangram", t: "Tangram", i: [5, 7], m: 15, h: "Composição geométrica", o: "Montar figuras com as 7 peças do tangram.", d: "O clássico quebra-cabeça chinês: um quadrado vira gato, barco, casa...", p: "Com 7 peças, crie um gato, um barco ou o que imaginar!",
+    ps: ["Recortem um tangram de papel (desenhe as 7 peças num quadrado: 2 triângulos grandes, 1 médio, 2 pequenos, 1 quadrado e 1 paralelogramo).", "Montem primeiro o quadrado original.", "Depois tentem um gato, uma casa e um barco.", "A criança inventa uma figura nova e dá um nome."],
+    mat: ["Papel colorido", "Régua", "Tesoura (uso do adulto)"], ad: "Para ampliar: um monta, desenha só o contorno, e o outro tenta reproduzir.", pq: ["Quantos triângulos tem o tangram?", "Qual figura foi mais difícil?"], mf: "Mestre do tangram!" }),
+  // 80
+  m({ s: "md-rola-ou-nao-rola", t: "Rola ou Não Rola?", i: [2, 4], m: 10, h: "Formas com volume", o: "Perceber que objetos redondos rolam e os com faces planas não.", d: "Testar objetos numa rampa: quais rolam? Quais escorregam?", p: "Vamos testar: esse rola ou não rola?",
+    ps: ["Montem uma rampa com um livro inclinado.", "Testem: bola, caixinha, lata, bloco.", "A criança separa o que rola e o que não rola.", "Conversem: por que a bola rola?"],
+    mat: ["Um livro", "Objetos variados"], ad: "Fora da tela: no parquinho, observem o que rola no escorregador.", pq: ["O que rolou?", "Por que a caixa não rola?"], mf: "Cientista das formas!" }),
+  m({ s: "md-solidos", t: "Os Sólidos", i: [5, 7], m: 10, h: "Sólidos geométricos", o: "Reconhecer esfera, cubo, cilindro e pirâmide e contar faces.", d: "Caça aos sólidos na casa: caixas, latas, bolas, e contar faces.", p: "Encontre na casa uma esfera, um cubo e um cilindro!",
+    ps: ["Mostrem os nomes: esfera (bola), cubo (dado), cilindro (lata), paralelepípedo (caixa).", "A criança procura um de cada na casa.", "Contem as faces do cubo e da caixa.", "Carimbem as faces com tinta: que forma aparece?"],
+    mat: ["Objetos da casa", "Tinta e papel (opcional)"], ad: "Para ampliar: montem um cubo de papel a partir de uma planificação.", pq: ["Quantas faces tem um cubo?", "Que forma deixa o carimbo da lata?"], mf: "Sólidos encontrados!" }),
+  // 81
+  m({ s: "md-torre-mais-alta", t: "A Torre Mais Alta", i: [2, 4], m: 10, h: "Construir e contar", o: "Construir torres contando os blocos.", d: "Quantos blocos a torre aguenta antes de cair?", p: "Vamos construir a torre mais alta da casa?",
+    ps: ["Construam uma torre contando cada bloco.", "Quando cair, anotem quantos blocos tinha.", "Tentem de novo com uma base maior.", "Comparem as alturas."],
+    mat: ["Blocos de montar"], ad: "Fora da tela: usem copos plásticos empilhados.", pq: ["Quantos blocos a torre aguentou?", "O que ajudou a torre a ficar em pé?"], mf: "Engenheiro da torre!" }),
+  m({ s: "md-construcao-por-instrucao", t: "Construção por Instrução", i: [5, 7], m: 15, h: "Visualização e comunicação espacial", o: "Construir uma estrutura seguindo instruções e criar instruções para outros.", d: "Um constrói escondido e dita as instruções; o outro tenta construir igual.", p: "Construa e explique tão bem que o outro faça igualzinho!",
+    ps: ["Cada um com 8 blocos iguais (mesmas cores).", "A criança constrói escondida atrás de um livro.", "Ela dita as instruções: \"bloco vermelho deitado, azul em cima à direita\".", "Comparem: ficaram iguais? Troquem de papel."],
+    mat: ["Dois conjuntos iguais de blocos"], ad: "Para ampliar: desenhem a construção vista de frente, de cima e de lado.", pq: ["Que palavra ajudou mais?", "O que ficou diferente?"], mf: "Construção idêntica!" }),
+  // 82
+  m({ s: "md-robo-de-brinquedo", t: "Robô de Brinquedo", i: [2, 4], m: 10, h: "Sequência de comandos", o: "Dar comandos simples para mover alguém: frente, pare, vira.", d: "O adulto vira robô e a criança dá comandos para chegar ao brinquedo.", p: "Você manda no robô! Para onde ele vai?",
+    ps: ["Combinem os comandos: frente, para, vira.", "O adulto só anda com comandos.", "A criança guia o robô até um brinquedo.", "Troquem de papel."],
+    ad: "Fora da tela: usem cartões com setas para os comandos.", pq: ["Que comando você usou mais?", "O robô chegou?"], mf: "Robô programado!" }),
+  m({ s: "md-programar-o-robo", t: "Programar o Robô", i: [5, 7], m: 10, h: "Pensamento computacional", o: "Planejar uma sequência de comandos (algoritmo) e corrigir erros.", d: "Labirintos para resolver planejando antes, e um robô humano programado com setas.", p: "Planeje o código antes de mover o robô!",
+    ps: ["No labirinto da tela, a criança planeja o caminho antes de tocar.", "Depois, num chão quadriculado (azulejos ou fita), escreva setas num papel como \"programa\".", "Um adulto-robô executa exatamente o programa.", "Se der errado, procurem o \"bug\" e corrijam."],
+    j: { tipo: "labirinto", personagem: "carro", chegada: "estrela", grades: [["S..#....", ".#.#.##.", ".#...#..", ".####.#.", "......#.", "#.####..", "#......C"], ["S.#.....", ".##.###.", "....#...", "##.##.#.", "...#..#.", ".#.#.##.", ".#...#.C"]] },
+    mat: ["Fita crepe (opcional)", "Papel e lápis"], f: ["tela", "brincadeira"], ad: "Para ampliar: usem um comando de repetição: \"3x frente\".", pq: ["O que é um bug?", "Qual foi o programa mais curto?"], mf: "Programador do futuro!" }),
+  // 83
+  m({ s: "md-labirinto-do-ratinho", t: "O Caminho da Tartaruga", i: [2, 4], m: 5, h: "Planejar caminhos", o: "Encontrar o caminho num labirinto simples.", d: "Labirintos curtinhos para levar a tartaruga até a flor.", p: "Leve a tartaruga até a flor!",
+    j: { tipo: "labirinto", personagem: "tartaruga", chegada: "flor", grades: [["S..", "##.", "C.."], ["S.#", "#..", "#.C"]], gradesPorIdade: { 2: 1 } },
+    ad: "Fora da tela: façam um caminho com almofadas para atravessar.", pq: ["Para onde a tartaruga foi?", "Qual caminho foi mais difícil?"], mf: "A tartaruga chegou!" }),
+  m({ s: "md-labirintos-dificeis", t: "Labirintos Difíceis", i: [5, 7], m: 10, h: "Planejamento e persistência", o: "Resolver labirintos grandes com becos sem saída.", d: "Labirintos maiores, com caminhos falsos, para pensar antes de andar.", p: "Cuidado com os becos sem saída! Planeje antes!",
+    ps: ["Olhem o labirinto inteiro antes de começar.", "Dica: comece pelo final e volte até o início.", "Se entrar num beco, volte com calma."],
+    j: { tipo: "labirinto", personagem: "coelho", chegada: "cenoura", grades: [["S.#.....", ".##.###.", "....#...", "##.##.#.", "...#..#.", ".#.#.##.", ".#...#.C"], ["S..#....", ".#.#.##.", ".#...#..", ".####.#.", "......#.", "#.####..", "#......C"]] },
+    ad: "Para ampliar: desenhem um labirinto para a família resolver.", pq: ["Que estratégia você usou?", "Começar pelo fim ajuda?"], mf: "Saída encontrada!" }),
+  // 84
+  m({ s: "md-exposicao-das-formas", t: "Exposição das Formas", i: [2, 4], m: 10, h: "Revisão de formas", o: "Mostrar para a família as formas que aprendeu.", d: "A criança monta uma exposição com objetos de cada forma e apresenta.", p: "Hoje tem exposição! Mostre as formas que você conhece!",
+    ps: ["Separem objetos redondos, quadrados e triangulares.", "Montem uma mesa de exposição.", "A criança apresenta cada objeto e diz a forma.", "A família visita e aplaude."],
+    mat: ["Objetos da casa"], ad: "Fora da tela: fotografem a exposição e mandem para os avós.", pq: ["Qual forma você mais gosta?", "O que é redondo na exposição?"], mf: "Exposição de sucesso! Mais uma semana de formas!" }),
+  m({ s: "md-mostra-de-geometria", t: "Mostra de Geometria", i: [5, 7], m: 15, h: "Revisão de geometria", o: "Apresentar construções geométricas: tangram, sólidos, simetria e mapas.", d: "A criança organiza uma mostra com o que criou na semana e explica cada trabalho.", p: "Sua mostra de geometria vai abrir! Prepare as explicações!",
+    ps: ["Reúnam os trabalhos da semana: tangram, simetria, sólidos, mapa.", "Para cada um, a criança escreve uma etiqueta com o nome.", "Ela guia a visita explicando cada peça.", "Os visitantes fazem uma pergunta."],
+    mat: ["Trabalhos da semana", "Papel para etiquetas"], ad: "Para ampliar: incluam um desafio para os visitantes resolverem.", pq: ["Qual trabalho você mais gostou?", "Que pergunta te fizeram?"], mf: "Mostra inaugurada! Mais uma semana de formas!" }),
+  // 85
+  m({ s: "md-o-que-nao-combina", t: "O Que Não Combina?", i: [2, 4], m: 5, h: "Lógica", o: "Encontrar o elemento que não pertence ao grupo.", d: "Três frutas e uma bola: o que não combina?", p: "Um deles não combina com os outros. Qual?",
+    j: { tipo: "escolha", rodadas: [q("Qual não é fruta?", ["maca", "banana", "bola"], 2), q("Qual não é bicho?", ["carro", "gato", "pato"], 0), q("Qual não voa?", ["passaro", "tartaruga", "borboleta"], 1)] },
+    ad: "Fora da tela: misture uma meia entre os talheres e peça para ela achar.", pq: ["Por que a bola não combina?", "Invente um para mim!"], mf: "Lógica certeira!" }),
+  m({ s: "md-enigmas-logicos", t: "Enigmas Lógicos", i: [5, 7], m: 10, h: "Raciocínio lógico", o: "Resolver enigmas com pistas e eliminação.", d: "Enigmas curtos para pensar com calma e explicar o raciocínio.", p: "Pense bem, elimine as opções e resolva o enigma!",
+    j: { tipo: "escolha", rodadas: [q("O elefante é maior que o leão. O leão é maior que o gato. Quem é o menor?", ["elefante", "leao", "gato"], 2), q("Na fila, o gato está antes do cachorro e depois do pato. Quem é o primeiro?", ["gato", "pato", "cachorro"], 1), q("Tenho 3 frutas: uma não é vermelha, uma não é amarela, e a uva é roxa. Qual é a vermelha?", ["uva", "banana", "maca"], 2)] },
+    ps: ["Leiam o enigma devagar, duas vezes.", "Usem objetos ou desenhos para representar.", "A criança explica como chegou na resposta."],
+    ad: "Para ampliar: inventem um enigma com a família como personagens.", pq: ["Qual enigma foi mais difícil?", "Desenhar ajudou?"], mf: "Enigmas resolvidos!" }),
+  // 86
+  m({ s: "md-duas-coisas-acontecem", t: "Primeiro Isso, Depois Aquilo", i: [2, 4], m: 5, h: "Problemas em sequência", o: "Acompanhar duas mudanças seguidas numa quantidade.", d: "Chegaram 2 patos, depois foi embora 1. Quantos ficaram?", p: "Preste atenção: duas coisas vão acontecer!",
+    j: { tipo: "escolha", rodadas: [q("Tinha 1 pato. Chegaram 2. Depois foi embora 1. Quantos ficaram?", ["grupo:pato:2", "grupo:pato:3"], 0), q("Tinha 2 bolas. Ganhei 2. Perdi 1. Quantas ficaram?", ["grupo:bola:4", "grupo:bola:3"], 1)] },
+    ad: "Fora da tela: façam a historinha com brinquedos de verdade.", pq: ["O que aconteceu primeiro?", "Quantos ficaram no fim?"], mf: "Acompanhou tudo!" }),
+  m({ s: "md-problemas-em-duas-etapas", t: "Problemas em Duas Etapas", i: [5, 7], m: 10, h: "Resolução de problemas", o: "Resolver problemas que pedem duas operações.", d: "Problemas com duas partes: primeiro uma conta, depois outra.", p: "Atenção: esse problema tem duas partes!",
+    j: { tipo: "escolha", rodadas: [q("Tinha 10 figurinhas. Ganhei 5 e dei 3. Com quantas fiquei?", ["numero:12", "numero:13", "numero:8"], 0), q("Na festa havia 8 crianças. Chegaram 6 e saíram 4. Quantas ficaram?", ["numero:9", "numero:10", "numero:18"], 1), q("Comprei 2 pacotes com 5 biscoitos e comi 3. Quantos sobraram?", ["numero:8", "numero:6", "numero:7"], 2), q("Tenho 20 reais. Gastei 6 no lanche e 4 no gibi. Quanto sobrou?", ["numero:10", "numero:14", "numero:12"], 0)] },
+    ad: "Para ampliar: escrevam as duas contas separadas antes de responder.", pq: ["Qual foi a primeira conta?", "Como você organizou?"], mf: "Duas etapas, um campeão!" }),
+  // 87
+  m({ s: "md-trilha-do-dado", t: "Trilha do Dado", i: [2, 4], m: 15, h: "Contar casas", o: "Jogar um dado e andar o número de casas contando.", d: "Uma trilha simples no chão com um dado grande.", p: "Jogue o dado e ande as casinhas contando!",
+    ps: ["Façam uma trilha de 15 casas com papéis no chão.", "Joguem o dado e contem os pontinhos.", "Andem a mesma quantidade de casas, contando em voz alta.", "Todos chegam juntos no fim (jogo cooperativo)."],
+    mat: ["Papéis para as casas", "Um dado"], ad: "Fora da tela: usem o tabuleiro da trilha do caderno Aprendendo a Conviver.", pq: ["Quantas casas você andou?", "Quanto falta para chegar?"], mf: "Chegamos todos juntos!" }),
+  m({ s: "md-tabuleiro-matematico", t: "Tabuleiro Matemático", i: [5, 7], m: 15, h: "Jogo com operações", o: "Criar e jogar um tabuleiro com desafios de matemática nas casas.", d: "A criança cria um jogo de tabuleiro com casas de desafio (somas, dobros, formas).", p: "Crie o seu jogo de tabuleiro matemático!",
+    ps: ["Desenhem uma trilha de 30 casas numa cartolina.", "Em algumas casas, escrevam desafios: \"quanto é 6+7?\", \"diga um número par\".", "Joguem com dado: quem cai no desafio, resolve.", "Ajustem as regras depois da primeira partida."],
+    mat: ["Cartolina", "Lápis de cor", "Dado e tampinhas"], ad: "Para ampliar: incluam casas de \"volte 3\" e \"avance 2\".", pq: ["Qual desafio ficou mais legal?", "Que regra vocês mudaram?"], mf: "Jogo inventado e jogado!" }),
+  // 88
+  m({ s: "md-tesouro-dos-numeros", t: "O Tesouro dos Números", i: [2, 4], m: 15, h: "Revisão em movimento", o: "Seguir pistas com números, formas e posições.", d: "Pistas simples levam a um tesouro: \"vá até o círculo\", \"conte 5 passos\".", p: "Siga as pistas e encontre o tesouro!",
+    ps: ["Esconda um \"tesouro\" (um brinquedo ou lanche).", "Prepare 4 pistas com figuras e números.", "A criança segue cada pista com ajuda.", "Comemorem ao encontrar!"],
+    ad: "Fora da tela: repitam com pistas novas no fim de semana.", pq: ["Qual pista foi mais difícil?", "Onde estava o tesouro?"], mf: "Tesouro encontrado!" }),
+  m({ s: "md-caca-ao-tesouro-final", t: "Caça ao Tesouro Final", i: [5, 7], m: 15, h: "Revisão do programa", o: "Resolver pistas que usam tudo o que aprendeu: operações, formas, medidas e códigos.", d: "Uma caça ao tesouro com 6 pistas matemáticas preparada pela família.", p: "A última grande caçada! Cada pista é um desafio!",
+    ps: ["Prepare 6 pistas: uma conta, um código de setas, uma medida, uma forma, um padrão e um enigma.", "Cada resposta leva ao esconderijo da próxima pista.", "A criança resolve e explica cada uma.", "O tesouro final pode ser um certificado ou um lanche especial."],
+    ad: "Para ampliar: a criança prepara uma caça ao tesouro para a família.", pq: ["Qual pista foi mais difícil?", "Que conteúdo você usou mais?"], mf: "Tesouro conquistado!" }),
+  // 89
+  m({ s: "md-minha-historia-de-numeros", t: "Minha História de Números", i: [2, 4], m: 10, h: "Criar com números", o: "Criar uma historinha com números e quantidades.", d: "A criança inventa uma história com bichos que chegam e vão embora, e conta com brinquedos.", p: "Invente uma história com números para mim!",
+    ps: ["Separem alguns brinquedos.", "Comece: \"Era uma vez 2 ursos...\". A criança continua.", "Ela faz bichos chegarem e irem embora.", "Contem quantos ficaram no fim."],
+    mat: ["Brinquedos"], ad: "Fora da tela: desenhem a história.", pq: ["Quantos bichos tinha no começo?", "E no fim?"], mf: "Que história numérica!" }),
+  m({ s: "md-criar-um-problema", t: "Criar um Problema", i: [5, 7], m: 10, h: "Formulação de problemas", o: "Criar problemas matemáticos com enunciado claro e resposta.", d: "A criança vira autora de problemas e desafia a família.", p: "Agora você cria os problemas! A família resolve!",
+    ps: ["Escolham um tema: festa, zoológico, mercado.", "A criança cria um problema com números e uma pergunta.", "Ela confere a resposta antes de desafiar.", "A família resolve, e ela corrige!"],
+    mat: ["Papel e lápis"], ad: "Para ampliar: criem um problema de duas etapas.", pq: ["Qual é a pergunta do seu problema?", "Alguém errou? Por quê?"], mf: "Autor de problemas!" }),
+  // 90
+  m({ s: "md-festa-dos-numeros", t: "A Festa dos Números", i: [2, 4], m: 15, h: "Celebração", o: "Celebrar o programa com brincadeiras de números e formas.", d: "Encerramento: festa com amarelinha, boliche e um bolo dividido em partes iguais.", p: "Hoje é a festa dos números! Vamos comemorar!",
+    ps: ["Montem estações: amarelinha, boliche, caça às formas.", "Em cada estação, a criança brinca e conta.", "Dividam um bolo ou fruta em partes iguais para todos.", "Entreguem um diploma de pequeno matemático."],
+    ad: "Fora da tela: guardem a festa em fotos e relembrem depois.", pq: ["Qual brincadeira foi a mais legal?", "O que você aprendeu?"], mf: "90 dias de matemática! Você é um pequeno matemático!" }),
+  m({ s: "md-festa-da-matematica", t: "Festa da Matemática", i: [5, 7], m: 15, h: "Celebração e revisão", o: "Mostrar para a família o que aprendeu com jogos e desafios criados por ela.", d: "Encerramento do programa: a criança organiza uma festa com os jogos criados nos 90 dias.", p: "90 dias de matemática! Hora de comemorar e mostrar tudo!",
+    ps: ["Reúnam o tabuleiro, a mostra de geometria, os problemas criados.", "A criança organiza estações com seus jogos.", "A família visita cada estação.", "Encerrem com um brinde e um diploma."],
+    ad: "Para ampliar: convidem amigos para jogar os jogos criados.", pq: ["Do que você mais se orgulha?", "Que jogo foi o preferido da família?"], mf: "Parabéns! 90 dias de Matemática Divertida!" }),
+];

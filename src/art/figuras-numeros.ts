@@ -14,9 +14,9 @@ const ALGARISMOS: Record<string, string> = {
   "9": "M36 24 C35 33 28 36 20 36 C10 36 4 30 4 21 C4 11 11 4 20 4 C30 4 36 11 36 24 C36 42 30 56 10 54",
 };
 
-export const NUMERO_MAXIMO = 20;
+export const NUMERO_MAXIMO = 99;
 
-/** Número de 0 a 20 dentro de um cartão claro, igual na tela e no PDF. */
+/** Número de 0 a 99 dentro de um cartão claro, igual na tela e no PDF. */
 export function numero(n: number): Drawing {
   const digitos = String(n).split("");
   const largura = digitos.length * 40 + (digitos.length - 1) * 8;

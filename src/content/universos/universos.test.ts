@@ -27,7 +27,8 @@ describe("universos", () => {
     const slugs = TODAS.map((a) => a.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const s of slugs) expect(ATIVIDADES.some((a) => a.slug === s), s).toBe(false);
-    expect(TODAS.length).toBe(72);
+    for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    expect(TODAS.length).toBe(364);
   });
 
   it.each(TODAS.map((a) => [a.slug, a] as const))("%s está completa e coerente", (_, a) => verificarAtividade(a));
@@ -37,7 +38,7 @@ describe("universos", () => {
     const usados = new Set<string>();
     if (u.programa) {
       expect(u.programa.dias.map((d) => d.dia)).toEqual(u.programa.dias.map((_, k) => k + 1));
-      expect(u.programa.dias.length).toBeLessThanOrEqual(u.programa.totalDias);
+      expect(u.programa.dias.length, "programa completo").toBe(u.programa.totalDias);
       for (const d of u.programa.dias) for (const t of ["exploradores", "descobridores"] as const) {
         const a = itemDoUniverso(u, d.itens[t]);
         expect(a?.trilha, `${u.sku} dia ${d.dia} ${t}`).toBe(t);
@@ -45,13 +46,15 @@ describe("universos", () => {
       }
     }
     if (u.mundos) {
-      expect(u.mundos.lista.length + u.mundos.planejados.length).toBe(u.mundos.total);
+      expect(u.mundos.lista.length, "todos os mundos prontos").toBe(u.mundos.total);
       for (const m of u.mundos.lista) for (const t of ["exploradores", "descobridores"] as const) for (const s of m.itens[t]) {
         expect(itemDoUniverso(u, s)?.trilha, s).toBe(t);
         usados.add(s);
       }
     }
     expect(usados.size, "toda atividade do universo aparece no programa ou num mundo").toBe(u.atividades.length);
+    const titulos = u.atividades.map((a) => a.titulo);
+    expect(titulos.filter((t, k) => titulos.indexOf(t) !== k), "títulos repetidos").toEqual([]);
     for (const a of u.atividades) expect(trilhaDaIdade(a.idadeMax)).toBe(a.trilha);
   });
 

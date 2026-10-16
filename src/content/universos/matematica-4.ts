@@ -1,0 +1,153 @@
+import { curta, q } from "./item";
+
+const m = curta("logica");
+
+export const TEMAS_MATEMATICA_4 = [
+  "Contar de 2 em 2", "De 5 em 5 e de 10 em 10", "Quem sou eu?", "Grade lógica",
+  "Contar até 20", "Dezenas e unidades", "Par ou ímpar", "Números na rua", "Ordem dos números", "Estimar", "Desafio dos números grandes",
+  "Tracinhos", "Gráfico de colunas", "Pesquisa da família", "Mais e menos frequente", "Duas regras", "Possível ou impossível", "Relatório do cientista",
+  "Moedas e notas",
+];
+
+/** Matemática Divertida, dias 53 a 71 (intercalado: 2–4 anos, 5–7 anos). */
+export const ATIVIDADES_MATEMATICA_4 = [
+  // 53
+  m({ s: "md-pares-de-olhos", t: "Olhos, Mãos e Pés", i: [2, 4], m: 5, h: "Contar de 2 em 2", o: "Contar coisas que vêm em pares.", d: "Quantos olhos tem a família? Contamos de dois em dois, com ajuda.", p: "Cada pessoa tem dois olhos! Vamos contar todos?",
+    ps: ["Reúnam a família (ou bichinhos de pelúcia).", "Contem os olhos de cada um: dois, quatro, seis...", "Contem as mãos e os pés do mesmo jeito.", "Comparem com contar de um em um."],
+    ad: "Fora da tela: contem os sapatos na porta de dois em dois.", pq: ["Quantos olhos tem a família toda?", "O que mais vem em dois?"], mf: "Pares contados!" }),
+  m({ s: "md-de-dois-em-dois", t: "De Dois em Dois", i: [5, 7], m: 5, h: "Contagem salteada", o: "Contar de 2 em 2 até 20 e usar para contar coleções rapidamente.", d: "Contar pares de meias, sapatos e olhos de 2 em 2.", p: "Dois, quatro, seis... conte de dois em dois!",
+    j: { tipo: "escolha", rodadas: [q("Quantos olhos têm 4 gatos?", ["numero:8", "numero:6", "numero:4"], 0, "grupo:gato:4"), q("Quantos sapatos em 5 pares?", ["numero:7", "numero:10", "numero:12"], 1), q("Quantas orelhas têm 6 coelhos?", ["numero:10", "numero:14", "numero:12"], 2), q("De 2 em 2: 10, 12, 14, ... Qual vem depois?", ["numero:16", "numero:15", "numero:18"], 0)] },
+    ad: "Para ampliar: contem até 30 de 2 em 2 pulando corda.", pq: ["Por que contar de 2 em 2 é mais rápido?", "Quantos dedos tem 3 mãos?"], mf: "Contagem dupla!" }),
+  // 54
+  m({ s: "md-mao-inteira", t: "Mão Inteira", i: [2, 4], m: 5, h: "Grupos de 5", o: "Reconhecer o grupo de 5 como \"uma mão inteira\".", d: "Cinco dedos, cinco estrelas: a criança encontra os grupos de cinco.", p: "Onde tem uma mão inteira de coisas?",
+    j: { tipo: "escolha", rodadas: [q("Onde tem 5, uma mão inteira?", ["grupo:estrela:5", "grupo:estrela:3"], 0), q("E agora?", ["grupo:flor:4", "grupo:flor:5"], 1), q("E estes?", ["grupo:peixe:5", "grupo:peixe:2"], 0)] },
+    ad: "Fora da tela: carimbe as mãos com tinta e contem os dedos.", pq: ["Quantos dedos tem uma mão?", "Quantos tem duas?"], mf: "Mão cheia!" }),
+  m({ s: "md-de-cinco-e-dez", t: "De 5 em 5 e de 10 em 10", i: [5, 7], m: 5, h: "Contagem salteada", o: "Contar de 5 em 5 e de 10 em 10 até 100.", d: "Mãos e pacotes de 10: contagens rápidas para números grandes.", p: "Cinco, dez, quinze... e dez, vinte, trinta!",
+    j: { tipo: "escolha", rodadas: [q("Quantos dedos têm 3 mãos?", ["numero:15", "numero:13", "numero:10"], 0), q("De 5 em 5: 5, 10, 15, ... Qual vem depois?", ["numero:16", "numero:20", "numero:25"], 1), q("Quantos dedos têm 4 mãos?", ["numero:16", "numero:18", "numero:20"], 2)] },
+    ps: ["Contem de 5 em 5 mostrando mãos abertas.", "Resolvam as perguntas da tela.", "Depois, contem de 10 em 10 até 100 em voz alta, batendo palmas a cada dezena."],
+    ad: "Para ampliar: contem moedas de 5 e de 10 centavos.", pq: ["Quantos dedos tem a família inteira?", "Quanto é dez dezenas?"], mf: "Contagem turbo!" }),
+  // 55
+  m({ s: "md-quem-sou-eu-pequeno", t: "Quem Sou Eu?", i: [2, 4], m: 5, h: "Lógica com pistas", o: "Usar duas pistas para descobrir uma figura.", d: "\"Sou redondo e vermelho. Quem sou eu?\"", p: "Escute as pistas e descubra quem sou eu!",
+    j: { tipo: "escolha", rodadas: [q("Sou um bicho e vivo na água. Quem sou?", ["gato", "peixe", "passaro"], 1), q("Sou uma fruta e sou amarela. Quem sou?", ["banana", "maca", "uva"], 0), q("Sou redondo, vermelho e não sou fruta. Quem sou?", ["maca", "forma:circulo:vermelho", "forma:quadrado:vermelho"], 1)] },
+    ad: "Fora da tela: dê pistas de um brinquedo do quarto para ela encontrar.", pq: ["Qual pista ajudou mais?", "Invente uma para mim!"], mf: "Descobriu tudo!" }),
+  m({ s: "md-quem-sou-eu-numero", t: "Que Número Sou Eu?", i: [5, 7], m: 5, h: "Raciocínio lógico", o: "Usar várias pistas numéricas para eliminar opções.", d: "Pistas como \"sou par, maior que 10 e menor que 14\".", p: "Leia as pistas e elimine os números errados!",
+    j: { tipo: "escolha", rodadas: [q("Sou maior que 5, menor que 8 e sou par. Quem sou?", ["numero:6", "numero:7", "numero:9"], 0), q("Sou ímpar e fico entre 10 e 12. Quem sou?", ["numero:10", "numero:11", "numero:12"], 1), q("Sou o dobro de 7. Quem sou?", ["numero:12", "numero:15", "numero:14"], 2), q("Somando 1 em mim, viro 20. Quem sou?", ["numero:19", "numero:21", "numero:18"], 0)] },
+    ad: "Para ampliar: a criança cria um número secreto com três pistas.", pq: ["Qual pista eliminou mais números?", "Que pistas você daria para o 15?"], mf: "Detetive dos números!" }),
+  // 56
+  m({ s: "md-cada-um-na-sua-casa", t: "Cada Um na Sua Casa", i: [2, 4], m: 5, h: "Classificação", o: "Classificar figuras por cor.", d: "Cada forma vai para a casa da sua cor.", p: "Cada forma volta para a casa da sua cor!",
+    j: { tipo: "classificar", pergunta: "Separe por cor.", grupos: [{ nome: "Vermelho", figura: "cor:vermelho" }, { nome: "Azul", figura: "cor:azul" }], itens: [{ figura: "forma:circulo:vermelho", grupo: 0 }, { figura: "forma:estrela:azul", grupo: 1 }, { figura: "forma:coracao:vermelho", grupo: 0 }, { figura: "forma:quadrado:azul", grupo: 1 }] },
+    ad: "Fora da tela: separem as peças de lego por cor.", pq: ["Qual grupo ficou maior?", "De que outra forma dá para separar?"], mf: "Tudo arrumado!" }),
+  m({ s: "md-grade-logica", t: "Grade Lógica", i: [5, 7], m: 10, h: "Raciocínio dedutivo", o: "Resolver um problema de lógica com pistas e uma tabela.", d: "Três crianças, três bichos: quem tem qual? Com pistas e uma grade para marcar.", p: "Use as pistas para descobrir o bicho de cada criança!",
+    ps: ["Desenhem uma tabela com Ana, Bia e Caio nas linhas e gato, peixe e sapo nas colunas.", "Leiam as pistas: \"Ana não tem gato\", \"Bia tem peixe\", \"Caio não tem sapo\".", "Marquem X no que não pode e ✓ no que é certo.", "Descubram juntos: quem tem cada bicho?"],
+    mat: ["Papel e lápis"], ad: "Para ampliar: a criança cria um problema de grade lógica para a família.", pq: ["Qual pista resolveu primeiro?", "Quem tem o gato?"], mf: "Lógica de detetive!" }),
+  // 57
+  m({ s: "md-contar-ate-dez-objetos", t: "Contar até 10", i: [2, 4], m: 5, h: "Contagem até 10", o: "Contar objetos até 10 apontando um a um.", d: "Grupos maiores para contar com calma.", p: "Vamos contar devagar, apontando um por um!",
+    j: { tipo: "escolha", rodadas: [q("Onde tem 5 joaninhas?", ["grupo:joaninha:5", "grupo:joaninha:4"], 0), q("Onde tem 6 estrelas?", ["grupo:estrela:5", "grupo:estrela:6"], 1), q("Onde tem 7 flores?", ["grupo:flor:7", "grupo:flor:9"], 0)], rodadasPorIdade: { 2: 1, 3: 2 } },
+    ad: "Fora da tela: contem os carrinhos até 10 enfileirando.", pq: ["Até quanto você sabe contar?", "Qual número vem depois do 7?"], mf: "Contou até longe!" }),
+  m({ s: "md-ate-cinquenta", t: "Até 50", i: [5, 7], m: 10, h: "Números até 50", o: "Ler, escrever e ordenar números até 50, percebendo as dezenas.", d: "Uma tabela de 1 a 50 para pintar padrões e descobrir números escondidos.", p: "Pinte a tabela e descubra os segredos dos números!",
+    ps: ["Desenhem uma tabela de 5 linhas e 10 colunas com os números de 1 a 50.", "Pintem todos os que terminam em 5 de uma cor e os que terminam em 0 de outra.", "Escondam alguns números com tampinhas e a criança descobre quais são.", "Perguntem: \"O que acontece quando descemos uma linha?\"."],
+    j: { tipo: "sequencia", rodadas: [{ pergunta: "Coloque em ordem crescente.", itens: ["numero:10", "numero:15", "numero:19", "numero:20"] }] },
+    mat: ["Papel quadriculado ou régua", "Lápis de cor"], f: ["tela", "brincadeira"], ad: "Para ampliar: completem a tabela até 100.", pq: ["Que padrão você viu?", "Que número fica embaixo do 23?"], mf: "Tabela decifrada!" }),
+  // 58
+  m({ s: "md-pacotes-de-dez", t: "Montinhos de Cinco", i: [2, 4], m: 10, h: "Agrupar", o: "Agrupar objetos em montinhos iguais para contar.", d: "Separar tampinhas em montinhos de 2 ou de 5.", p: "Vamos fazer montinhos iguais?",
+    ps: ["Deem 10 tampinhas grandes.", "Façam montinhos de 2 juntos.", "Contem os montinhos.", "Depois, façam montinhos de 5."],
+    mat: ["Tampinhas grandes"], seg: ["Use objetos que não caibam na boca."], ad: "Fora da tela: arrumem os brinquedos em grupos iguais.", pq: ["Quantos montinhos de 2?", "E de 5?"], mf: "Montinhos certinhos!" }),
+  m({ s: "md-dezenas-e-unidades", t: "Dezenas e Unidades", i: [5, 7], m: 10, h: "Valor posicional", o: "Representar números até 50 em dezenas e unidades.", d: "Palitos em amarrados de 10: 23 são 2 amarrados e 3 soltos.", p: "Cada amarrado tem 10. Monte o número com amarrados e soltinhos!",
+    ps: ["Façam amarrados de 10 palitos com elástico.", "Sorteiem um número de 11 a 50.", "A criança monta com amarrados (dezenas) e palitos soltos (unidades).", "Ela fala: \"2 dezenas e 3 unidades são 23\"."],
+    j: { tipo: "escolha", rodadas: [q("2 amarrados de 10 e 4 soltos. Que número é?", ["numero:24", "numero:6", "numero:42"], 0), q("1 amarrado de 10 e 7 soltos. Que número é?", ["numero:8", "numero:17", "numero:71"], 1), q("1 amarrado de 10 e nenhum solto. Que número é?", ["numero:1", "numero:11", "numero:10"], 2)] },
+    mat: ["Palitos de picolé ou canudos", "Elásticos"], f: ["tela", "brincadeira"], ad: "Para ampliar: montem números até 99.", pq: ["Quantas dezenas tem o 35?", "O que muda entre 24 e 42?"], mf: "Dezenas dominadas!" }),
+  // 59
+  m({ s: "md-todo-mundo-tem-par", t: "Todo Mundo Tem Par?", i: [2, 4], m: 5, h: "Formar pares", o: "Formar pares e perceber quando sobra um.", d: "Os bichos vão dançar em pares. Sobra alguém sozinho?", p: "Vamos formar pares para a dança!",
+    ps: ["Separe 3, 4 ou 5 bichinhos.", "A criança forma pares.", "Pergunte: \"Sobrou alguém sem par?\".", "Repitam com outras quantidades."],
+    mat: ["Bichinhos ou brinquedos"], ad: "Fora da tela: no parquinho, observem se todos conseguem par na gangorra.", pq: ["Com 4 bichos, sobra alguém?", "E com 5?"], mf: "Que dança animada!" }),
+  m({ s: "md-par-ou-impar", t: "Par ou Ímpar", i: [5, 7], m: 5, h: "Paridade", o: "Identificar números pares e ímpares até 20.", d: "Pares podem ser divididos em duplas sem sobrar. Ímpares deixam um sozinho.", p: "Forme duplas: sobrou alguém? Então é ímpar!",
+    j: { tipo: "classificar", pergunta: "Par ou ímpar?", grupos: [{ nome: "Par", figura: "grupo:sapato:2" }, { nome: "Ímpar", figura: "grupo:sapato:3" }], itens: [{ figura: "numero:4", grupo: 0 }, { figura: "numero:7", grupo: 1 }, { figura: "numero:10", grupo: 0 }, { figura: "numero:13", grupo: 1 }, { figura: "numero:16", grupo: 0 }, { figura: "numero:9", grupo: 1 }] },
+    ad: "Para ampliar: joguem par ou ímpar com as mãos e somem os dedos.", pq: ["O 18 é par ou ímpar?", "Como você descobre?"], mf: "Pares e ímpares separados!" }),
+  // 60
+  m({ s: "md-numeros-na-rua", t: "Números na Rua", i: [2, 4], m: 10, h: "Números no ambiente", o: "Perceber números no dia a dia: portas, ônibus, relógios.", d: "Num passeio, a criança caça números e fala os que conhece.", p: "Vamos caçar números no passeio!",
+    ps: ["Durante um passeio, procurem números.", "A criança aponta e você fala o número junto.", "Pergunte: \"Para que serve esse número?\".", "Em casa, desenhem um dos números encontrados."],
+    ad: "Fora da tela: procurem números nas embalagens do mercado.", pq: ["Onde você viu um número?", "Qual é o número da sua casa?"], mf: "Caçador de números!" }),
+  m({ s: "md-numeros-que-informam", t: "Números que Informam", i: [5, 7], m: 10, h: "Usos sociais do número", o: "Diferenciar números que contam, medem, ordenam e identificam.", d: "Uma pesquisa: para que servem os números da casa e da rua?", p: "Todo número tem uma missão. Qual é a de cada um?",
+    ps: ["Procurem 8 números pela casa e pela rua.", "Para cada um, a criança decide: conta, mede, ordena ou identifica?", "Façam uma tabela com as quatro missões.", "Conversem: e o número do telefone, serve para quê?"],
+    mat: ["Papel e lápis"], ad: "Para ampliar: inventem um número de identificação para cada brinquedo.", pq: ["O número da camisa do jogador conta ou identifica?", "Qual missão é a mais comum?"], mf: "Números com missão!" }),
+  // 61
+  m({ s: "md-fila-dos-numeros", t: "A Fila dos Números", i: [2, 4], m: 5, h: "Ordem até 5", o: "Organizar números de 1 a 5 em ordem.", d: "Os números se perderam! A criança coloca em fila.", p: "Ajude os números a fazer fila!",
+    j: { tipo: "sequencia", rodadas: [{ pergunta: "Coloque em ordem: 1, 2, 3.", itens: ["numero:1", "numero:2", "numero:3"] }, { pergunta: "Agora até o 4.", itens: ["numero:1", "numero:2", "numero:3", "numero:4"] }] },
+    ad: "Fora da tela: escreva números em papéis e peça para ela colocar em ordem no chão.", pq: ["Quem é o primeiro da fila?", "E o último?"], mf: "Fila organizada!" }),
+  m({ s: "md-ordem-ate-cinquenta", t: "Maior e Menor até 50", i: [5, 7], m: 5, h: "Comparar números", o: "Comparar e ordenar números até 50 usando dezenas.", d: "Comparar números grandes olhando primeiro as dezenas.", p: "Olhe primeiro a dezena para saber quem é maior!",
+    j: { tipo: "escolha", rodadas: [q("Qual é o maior?", ["numero:19", "numero:12"], 0), q("Qual é o menor?", ["numero:20", "numero:18"], 1), q("Qual é o maior?", ["numero:15", "numero:20", "numero:9"], 1), q("Qual fica entre 13 e 15?", ["numero:16", "numero:12", "numero:14"], 2)] },
+    ad: "Para ampliar: joguem \"maior ganha\" com cartas de números até 50.", pq: ["O que você olha primeiro para comparar?", "Quem é maior: 31 ou 13?"], mf: "Comparador expert!" }),
+  // 62
+  m({ s: "md-poucos-ou-muitos", t: "Poucos ou Muitos?", i: [2, 4], m: 5, h: "Estimar", o: "Perceber à primeira vista onde há poucos e onde há muitos.", d: "Sem contar: onde tem muitos? Onde tem poucos?", p: "Olhe rapidinho: poucos ou muitos?",
+    j: { tipo: "escolha", rodadas: [q("Onde tem muitos?", ["grupo:estrela:2", "grupo:estrela:9"], 1), q("Onde tem poucos?", ["grupo:uva:1", "grupo:uva:8"], 0), q("Onde tem muitos?", ["grupo:peixe:10", "grupo:peixe:3"], 0)] },
+    ad: "Fora da tela: num pote de feijões, pergunte se tem poucos ou muitos.", pq: ["O que tem muito na sua casa?", "E pouco?"], mf: "Olhar de estimador!" }),
+  m({ s: "md-estimativas", t: "Quantos Será que Tem?", i: [5, 7], m: 10, h: "Estimativa", o: "Estimar quantidades e conferir contando, aproximando cada vez mais.", d: "Um pote com objetos: cada um estima, depois contam juntos.", p: "Sem contar: quantos você acha que tem no pote?",
+    ps: ["Encham um pote transparente com objetos (entre 15 e 40).", "Cada um anota sua estimativa.", "Contem em montinhos de 10.", "Vejam quem chegou mais perto e repitam com outro pote, usando o que aprenderam."],
+    mat: ["Pote transparente", "Objetos pequenos (feijão, macarrão)"], seg: ["Supervisione objetos pequenos."], ad: "Para ampliar: estimem quantos passos até a porta e confiram.", pq: ["Sua estimativa foi perto?", "O que ajudou a estimar melhor?"], mf: "Estimativas afiadas!" }),
+  // 63
+  m({ s: "md-desafio-dos-dez", t: "Desafio até 10", i: [2, 4], m: 10, h: "Revisão de números", o: "Revisar contagem, ordem e comparação até 10.", d: "Missões rápidas pela casa com números até 10.", p: "Missões de número! Está pronto?",
+    ps: ["Missão 1: traga 3 colheres.", "Missão 2: pule 5 vezes.", "Missão 3: encontre 2 coisas vermelhas.", "Missão 4: conte as janelas da sala."],
+    ad: "Fora da tela: deixe a criança criar missões para você.", pq: ["Qual missão foi mais legal?", "Quantas missões você completou?"], mf: "Missões completas! Mais uma semana de números!" }),
+  m({ s: "md-desafio-dos-numeros-grandes", t: "Desafio dos Números Grandes", i: [5, 7], m: 10, h: "Revisão de números até 50", o: "Revisar sequência, dezenas, par e ímpar e estimativa.", d: "Cartas de desafio com números grandes para fazer em família.", p: "Sorteie um desafio dos números grandes!",
+    ps: ["Sorteiem um desafio.", "A criança resolve explicando como pensou.", "Quem quiser, cria um desafio novo.", "Comemorem cada desafio vencido."],
+    j: { tipo: "cartas", titulo: "Desafio", cartas: ["Conte de 10 em 10 até 100.", "Quantas dezenas tem o número 40?", "Diga 5 números ímpares maiores que 20.", "Qual número vem antes do 30?", "Estime quantos livros tem na estante e conte.", "Monte o número 34 com palitos."] },
+    f: ["brincadeira"], ad: "Para ampliar: cronometrem os desafios e tentem melhorar o próprio tempo.", pq: ["Qual desafio foi mais difícil?", "Que desafio você criou?"], mf: "Números grandes vencidos! Mais uma semana de números!" }),
+  // 64
+  m({ s: "md-marcando-tracinhos", t: "Marcando Tracinhos", i: [2, 4], m: 5, h: "Registrar contagens", o: "Fazer um tracinho para cada objeto contado.", d: "A criança faz um tracinho para cada bola que entrar no cesto.", p: "Cada vez que a bola entrar, faça um tracinho!",
+    ps: ["Joguem bolas de meia num cesto.", "A cada acerto, a criança faz um tracinho no papel.", "No fim, contem os tracinhos.", "Comparem com a próxima rodada."],
+    mat: ["Bolas de meia", "Um cesto", "Papel e giz"], ad: "Fora da tela: façam tracinhos para contar os dias de chuva.", pq: ["Quantos tracinhos você fez?", "Qual rodada teve mais?"], mf: "Contagem registrada!" }),
+  m({ s: "md-tabela-de-tracinhos", t: "Tabela de Tracinhos", i: [5, 7], m: 10, h: "Coleta de dados", o: "Registrar dados com tracinhos agrupados de 5 em 5.", d: "Contar os carros que passam na rua por cor, com tracinhos de 5 em 5.", p: "Seja um cientista: conte e registre os carros que passam!",
+    ps: ["Mostre o tracinho de 5: quatro risquinhos e um cortando.", "Observem a rua (ou uma imagem) por 5 minutos.", "Marquem os carros por cor numa tabela de tracinhos.", "Contem de 5 em 5 e descubram a cor mais comum."],
+    mat: ["Papel e lápis"], ad: "Para ampliar: repitam em outro horário e comparem.", pq: ["Qual cor apareceu mais?", "Por que agrupar de 5 em 5 ajuda?"], mf: "Dados coletados!" }),
+  // 65
+  m({ s: "md-grafico-de-blocos", t: "Gráfico de Blocos", i: [2, 4], m: 10, h: "Comparar em colunas", o: "Comparar quantidades montando torres.", d: "Uma torre para cada tipo de fruta da fruteira: qual torre é mais alta?", p: "Vamos fazer torres para saber qual fruta tem mais?",
+    ps: ["Separem frutas (ou brinquedos) por tipo.", "Para cada fruta, coloquem um bloco na torre daquele tipo.", "Comparem as alturas das torres.", "Qual tem mais? Qual tem menos?"],
+    mat: ["Blocos de montar", "Frutas ou brinquedos"], ad: "Fora da tela: façam torres com os sapatos de cada pessoa.", pq: ["Qual torre ficou mais alta?", "O que isso quer dizer?"], mf: "Gráfico de torres!" }),
+  m({ s: "md-grafico-de-colunas", t: "Gráfico de Colunas", i: [5, 7], m: 10, h: "Gráficos", o: "Construir e ler um gráfico de colunas simples.", d: "Os dados da tabela de tracinhos viram um gráfico de colunas no papel quadriculado.", p: "Transforme os seus dados num gráfico!",
+    ps: ["Usem a tabela de tracinhos (ou façam uma pesquisa rápida).", "Desenhem uma linha para cada categoria embaixo.", "Pintem um quadradinho para cada unidade.", "Leiam o gráfico: qual é a maior coluna? Quantos a mais que a menor?"],
+    mat: ["Papel quadriculado", "Lápis de cor"], ad: "Para ampliar: deem título e legenda ao gráfico, como num jornal.", pq: ["O que o gráfico mostra?", "Quanto a maior coluna tem a mais?"], mf: "Gráfico de cientista!" }),
+  // 66
+  m({ s: "md-qual-voce-prefere", t: "Qual Você Prefere?", i: [2, 4], m: 5, h: "Pesquisa simples", o: "Perguntar preferências e contar as respostas.", d: "A criança pergunta para a família qual fruta preferem e conta.", p: "Vamos perguntar para todo mundo qual fruta preferem?",
+    ps: ["Escolham duas opções: banana ou maçã?", "A criança pergunta para cada pessoa.", "Para cada resposta, coloca uma tampinha no prato daquela fruta.", "Contem os pratos."],
+    mat: ["Dois pratos", "Tampinhas"], ad: "Fora da tela: perguntem aos amigos da escola.", pq: ["Qual fruta ganhou?", "Qual você prefere?"], mf: "Pesquisa feita!" }),
+  m({ s: "md-pesquisa-da-familia", t: "Pesquisa da Família", i: [5, 7], m: 15, h: "Pesquisa e gráfico", o: "Planejar uma pesquisa, coletar respostas e apresentar em gráfico.", d: "A criança cria uma pergunta, entrevista família e amigos e mostra o resultado.", p: "Você é o pesquisador! Qual vai ser a sua pergunta?",
+    ps: ["Escolham uma pergunta com 3 ou 4 opções.", "Entrevistem pelo menos 8 pessoas (podem ser por mensagem).", "Registrem com tracinhos e façam o gráfico de colunas.", "A criança apresenta: \"A maioria prefere...\"."],
+    mat: ["Papel quadriculado", "Lápis"], ad: "Para ampliar: comparem o resultado entre adultos e crianças.", pq: ["Qual opção ganhou?", "O resultado te surpreendeu?"], mf: "Pesquisa concluída!" }),
+  // 67
+  m({ s: "md-qual-aparece-mais", t: "Qual Aparece Mais?", i: [2, 4], m: 5, h: "Frequência", o: "Perceber qual figura aparece mais vezes.", d: "Uma fileira com figuras repetidas: qual aparece mais?", p: "Olhe bem: qual aparece mais vezes?",
+    j: { tipo: "escolha", rodadas: [q("Na fileira tem 3 sóis e 1 lua. Quem aparece mais?", ["sol", "lua"], 0), q("Tem 2 gatos e 4 peixes. Quem aparece mais?", ["gato", "peixe"], 1), q("Tem 5 flores e 2 joaninhas. Quem aparece mais?", ["flor", "joaninha"], 0)] },
+    ad: "Fora da tela: contem quantos carros vermelhos e azuis passam.", pq: ["O que aparece mais no seu quarto?", "Como você soube?"], mf: "Olho atento!" }),
+  m({ s: "md-mais-e-menos-frequente", t: "Mais e Menos Frequente", i: [5, 7], m: 10, h: "Análise de dados", o: "Identificar a categoria mais e menos frequente e comparar.", d: "Lançar um dado 20 vezes e descobrir qual número saiu mais.", p: "Jogue o dado 20 vezes. Qual número vai sair mais?",
+    ps: ["Antes de começar, a criança aposta qual número sairá mais.", "Joguem o dado 20 vezes e marquem com tracinhos.", "Façam o gráfico.", "Conversem: a aposta acertou? E se jogássemos de novo?"],
+    mat: ["Um dado", "Papel e lápis"], ad: "Para ampliar: joguem dois dados e somem. Qual soma sai mais?", pq: ["Qual número saiu mais?", "Daria igual se jogássemos de novo?"], mf: "Dados analisados!" }),
+  // 68
+  m({ s: "md-grandes-e-pequenos", t: "Grandes e Pequenos", i: [2, 4], m: 5, h: "Classificar por tamanho", o: "Separar figuras em grandes e pequenas.", d: "Os bichos grandes de um lado e os pequenos do outro.", p: "Bichos grandes aqui, pequenos ali!",
+    j: { tipo: "classificar", pergunta: "Grande ou pequeno?", grupos: [{ nome: "Grandes", figura: "elefante" }, { nome: "Pequenos", figura: "joaninha" }], itens: [{ figura: "vaca", grupo: 0 }, { figura: "borboleta", grupo: 1 }, { figura: "leao", grupo: 0 }, { figura: "passaro", grupo: 1 }] },
+    ad: "Fora da tela: separem os brinquedos por tamanho.", pq: ["Qual bicho é o maior?", "E o menor?"], mf: "Separados certinho!" }),
+  m({ s: "md-duas-regras", t: "Duas Regras de Uma Vez", i: [5, 7], m: 10, h: "Classificação com dois critérios", o: "Classificar usando dois critérios ao mesmo tempo (cor e forma).", d: "Formas que são azuis E círculos? Uma tabela com duas regras.", p: "Agora tem duas regras ao mesmo tempo! Consegue?",
+    j: { tipo: "classificar", pergunta: "Círculos azuis, círculos vermelhos, estrelas azuis ou estrelas vermelhas?", grupos: [{ nome: "Círculo azul", figura: "forma:circulo:azul" }, { nome: "Círculo vermelho", figura: "forma:circulo:vermelho" }, { nome: "Estrela azul", figura: "forma:estrela:azul" }, { nome: "Estrela vermelha", figura: "forma:estrela:vermelho" }], itens: [{ figura: "forma:circulo:azul", grupo: 0 }, { figura: "forma:estrela:vermelho", grupo: 3 }, { figura: "forma:circulo:vermelho", grupo: 1 }, { figura: "forma:estrela:azul", grupo: 2 }] },
+    ad: "Para ampliar: separem roupas por tipo e por cor numa tabela.", pq: ["Qual regra você olhou primeiro?", "Que outras duas regras dá para usar?"], mf: "Classificação dupla!" }),
+  // 69
+  m({ s: "md-pode-acontecer", t: "Pode Acontecer?", i: [2, 4], m: 5, h: "Possível e impossível", o: "Pensar se algo pode ou não acontecer de verdade.", d: "O elefante pode voar? A criança decide se é possível.", p: "Isso pode acontecer de verdade?",
+    ps: ["Faça perguntas engraçadas: \"O peixe pode andar de bicicleta?\".", "A criança responde sim ou não e explica.", "Alternem com coisas possíveis: \"Pode chover amanhã?\".", "Ela inventa uma pergunta maluca."],
+    ad: "Fora da tela: leiam livros de fantasia e conversem sobre o que é de verdade.", pq: ["O que é impossível?", "O que pode acontecer amanhã?"], mf: "Pensamento esperto!" }),
+  m({ s: "md-certo-possivel-impossivel", t: "Certo, Possível ou Impossível", i: [5, 7], m: 10, h: "Noções de probabilidade", o: "Classificar eventos em certos, possíveis e impossíveis.", d: "Cartas com acontecimentos para a criança classificar e justificar.", p: "Isso é certo, possível ou impossível? Explique!",
+    ps: ["Sorteiem uma carta.", "A criança classifica e explica o porquê.", "Discutam quando alguém discordar.", "No fim, ela cria uma carta para cada categoria."],
+    j: { tipo: "cartas", titulo: "Acontecimento", cartas: ["Amanhã o sol vai nascer.", "Vai chover hoje.", "Um gato vai falar português.", "Ao jogar um dado, vai sair 7.", "Vou comer alguma coisa hoje.", "Ao jogar uma moeda, vai sair cara."] },
+    f: ["brincadeira"], ad: "Para ampliar: joguem uma moeda 10 vezes e contem caras e coroas.", pq: ["O que é certo de acontecer?", "Por que sair 7 num dado é impossível?"], mf: "Pensamento de cientista!" }),
+  // 70
+  m({ s: "md-o-que-descobrimos", t: "O Que Descobrimos?", i: [2, 4], m: 10, h: "Comunicar resultados", o: "Contar para alguém o resultado de uma pesquisa feita em família.", d: "A criança mostra as torres ou tampinhas da pesquisa e conta o que descobriu.", p: "Conte para a vovó o que descobrimos na pesquisa!",
+    ps: ["Retomem a pesquisa da semana (fruta preferida).", "A criança mostra os pratos ou as torres.", "Ela conta: \"A banana ganhou!\".", "Ligue para alguém e deixe ela contar."],
+    ad: "Fora da tela: façam uma pesquisa nova com a escola.", pq: ["O que você descobriu?", "Para quem você contou?"], mf: "Cientista comunicador! Mais uma semana de dados!" }),
+  m({ s: "md-relatorio-do-cientista", t: "Relatório do Cientista", i: [5, 7], m: 15, h: "Apresentar dados", o: "Montar um pôster com pergunta, dados, gráfico e conclusão.", d: "A criança organiza uma das pesquisas da semana num pôster e apresenta.", p: "Monte o seu pôster de cientista e apresente!",
+    ps: ["Escolham uma pesquisa da semana.", "No pôster: pergunta, tabela, gráfico e conclusão.", "A criança apresenta para a família.", "A plateia faz uma pergunta sobre os dados."],
+    mat: ["Cartolina ou folhas", "Lápis de cor"], ad: "Para ampliar: apresentem para a turma da escola.", pq: ["Qual é a conclusão?", "Que pergunta a plateia fez?"], mf: "Relatório aprovado! Mais uma semana de dados!" }),
+  // 71
+  m({ s: "md-moedinhas", t: "Moedinhas", i: [2, 4], m: 5, h: "Dinheiro de brinquedo", o: "Conhecer que usamos dinheiro para comprar e contar moedas.", d: "Brincar de cofrinho: colocar moedas contando uma por uma.", p: "Vamos encher o cofrinho contando as moedas?",
+    ps: ["Usem moedas de brinquedo ou tampinhas.", "A criança coloca uma por vez no cofrinho, contando.", "Conversem: \"Para que serve o dinheiro?\".", "Abram o cofrinho e contem de novo."],
+    mat: ["Cofrinho ou pote", "Moedas de brinquedo ou tampinhas"], seg: ["Moedas de verdade só com supervisão: são pequenas e podem ir à boca."], ad: "Fora da tela: deixe a criança entregar o dinheiro na padaria.", pq: ["Quantas moedas você guardou?", "O que você queria comprar?"], mf: "Cofrinho cheio!" }),
+  m({ s: "md-moedas-e-notas", t: "Moedas e Notas", i: [5, 7], m: 10, h: "Sistema monetário", o: "Reconhecer valores de moedas e notas e compor quantias até 20 reais.", d: "Com dinheiro de brinquedo, a criança forma quantias de jeitos diferentes.", p: "Monte 10 reais de três jeitos diferentes!",
+    ps: ["Façam notas de papel de 2, 5, 10 e 20 e moedas de 1 real.", "Sorteiem uma quantia (de 5 a 20).", "A criança monta a quantia de dois ou três jeitos.", "Conversem: qual jeito usa menos notas?"],
+    j: { tipo: "cartas", titulo: "Monte a quantia", cartas: ["7 reais", "10 reais", "12 reais", "15 reais", "18 reais", "20 reais"] },
+    mat: ["Papel para as notas", "Tesoura sem ponta"], f: ["brincadeira"], ad: "Para ampliar: usem moedas de 50 centavos.", pq: ["Quantas notas de 5 fazem 20?", "Qual jeito usou menos dinheiro?"], mf: "Contas no bolso!" }),
+];

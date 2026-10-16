@@ -56,12 +56,11 @@ Pagamento único de R$27 na Hotmart. O webhook da Hotmart libera o acesso; reemb
 - Os universos usam os perfis já cadastrados; o progresso fica separado por produto (`universe_progress`).
 - **Descubra Novos Universos:** uma sugestão discreta no Espaço da Família, marcada como comercial, com "Agora não" (some por 7 dias). Nada de anúncios durante as atividades.
 - **Admin** (`/admin`): editar nome, frase, descrição, preço exibido, imagem, ID e link de checkout e publicação; ver compras, permissões e métricas de 30 dias (cliques, compras pelo app, conversão, reembolsos, acessos ativos); conceder e revogar acesso manual. Avisa quando o valor pago difere do preço exibido.
-- **Conteúdo desta etapa:** 14 dias de cada programa (para as duas faixas de idade), 2 dos 8 mundos de inglês (Colors e Animals) e um PDF por universo. O inglês usa a voz em inglês do aparelho; sem essa voz, a palavra aparece escrita para o adulto ler.
+- **Conteúdo completo dos universos:** Pequenos Comunicadores com os 60 dias (120 atividades, uma por dia para cada faixa de idade) e 2 PDFs; Matemática Divertida com os 90 dias (180 atividades) e 3 PDFs; Little Geniuses com os 8 mundos (Colors, Animals, Food, Numbers, Toys, Nature, My House, Feelings; 64 atividades) e 3 PDFs. O inglês usa a voz em inglês do aparelho; sem essa voz, a palavra aparece escrita para o adulto ler.
 - **Novos universos:** uma linha em `products` mais um módulo em `src/content/universos/` com o mesmo SKU.
 
 ## Fora de escopo por enquanto
 
-- **Conteúdo restante dos universos:** dias 15 a 60 e 15 a 90 dos programas e os mundos Food, Numbers, Toys, Nature, My House e Feelings.
 - **Edição de atividades pela tela** no admin (hoje o conteúdo é publicado com o app).
 - **Checkout:** Hotmart já integrada; a decisão entre Hotmart e Wiapy fica para a fase final. Outra plataforma entra como um novo conector no mesmo sistema de liberação de acesso.
 - **Onda 3:** painel administrativo com edição de conteúdo pela tela, modo offline (service worker), auditoria de acessibilidade completa, testes ponta a ponta automatizados no navegador.

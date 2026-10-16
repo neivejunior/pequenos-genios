@@ -11,7 +11,7 @@ export const CADERNO_DA_CONVERSA: Caderno = {
   mundo: null,
   tipo: "caderno",
   universo: { sku: "pequenos_comunicadores", nome: "Pequenos Comunicadores", cor: COR_COMUNICADORES },
-  descricao: "Páginas para falar, contar, perguntar e apresentar, das semanas 1 e 2 do programa.",
+  descricao: "Páginas para falar, contar, perguntar e apresentar, dos dias 1 a 14 do programa.",
   objetivo: "Levar para o papel as conversas, histórias e apresentações do programa Pequenos Comunicadores.",
   comoUsar: [
     "Use junto com o dia do programa ou em qualquer momento tranquilo.",
@@ -43,7 +43,7 @@ export const CADERNO_DOS_NUMEROS: Caderno = {
   mundo: null,
   tipo: "caderno",
   universo: { sku: "matematica_divertida", nome: "Matemática Divertida", cor: COR_MATEMATICA },
-  descricao: "Contar, comparar, formas, padrões e primeiras contas, das semanas 1 e 2 do programa.",
+  descricao: "Contar, comparar, formas, padrões e primeiras contas, dos dias 1 a 14 do programa.",
   objetivo: "Praticar no papel a contagem, as formas, os padrões e as primeiras operações do programa Matemática Divertida.",
   comoUsar: ["Use objetos de verdade (tampinhas, feijões) para contar junto com a página.", "Para 2 a 4 anos, faça as páginas de contar até 5 e de formas.", "Para 5 a 7 anos, todas as páginas, com lápis e borracha."],
   materiais: ["Lápis e borracha", "Lápis de cor", "Tampinhas ou feijões para contar"],

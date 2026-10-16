@@ -38,38 +38,56 @@ function Programa({ universo, trilha, feitos }: { universo: Universo; trilha: Tr
     <section className="space-y-4">
       <div className="rounded-cartao bg-papel p-5 shadow-cartao">
         <h2 className="text-2xl">{programa.nome}</h2>
-        <p className="mb-3 text-tinta-suave">{prontos} de {programa.dias.length} dias disponíveis feitos. Os dias {programa.dias.length + 1} a {programa.totalDias} estão em preparação.</p>
+        <p className="mb-3 text-tinta-suave">
+          {prontos} de {programa.dias.length} dias feitos.{programa.dias.length < programa.totalDias && ` Os dias ${programa.dias.length + 1} a ${programa.totalDias} estão em preparação.`}
+          {proximo && ` Próximo: dia ${proximo.dia}.`}
+        </p>
         <BarraProgresso valor={prontos} total={programa.dias.length} cor={universo.cor.base} rotulo={`${programa.nome}: ${prontos} dias feitos`} />
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
-        {programa.dias.map((d) => {
-          const a = itemDoUniverso(universo, d.itens[trilha])!;
-          return <CartaoItem key={d.dia} universo={universo} atividade={a} rotulo={`Dia ${d.dia} · ${d.tema}${proximo?.dia === d.dia ? " · próximo" : ""}`} feito={feitos.has(a.slug)} />;
-        })}
-      </div>
+      {Array.from({ length: Math.ceil(programa.dias.length / 7) }, (_, w) => {
+        const semana = programa.dias.slice(w * 7, w * 7 + 7);
+        const feitosNaSemana = semana.filter((d) => feitos.has(d.itens[trilha])).length;
+        const atual = proximo ? semana.includes(proximo) : w === 0;
+        return (
+          <details key={w} open={atual} className="rounded-cartao bg-papel/60 p-3 shadow-cartao [&_summary]:list-none">
+            <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-2 font-bold">
+              <span>Semana {w + 1} <span className="font-normal text-tinta-suave">· dias {semana[0].dia} a {semana.at(-1)!.dia}</span></span>
+              <span className="text-sm" style={{ color: universo.cor.forte }}>{feitosNaSemana} de {semana.length}</span>
+            </summary>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              {semana.map((d) => {
+                const a = itemDoUniverso(universo, d.itens[trilha])!;
+                return <CartaoItem key={d.dia} universo={universo} atividade={a} rotulo={`Dia ${d.dia} · ${d.tema}${proximo?.dia === d.dia ? " · próximo" : ""}`} feito={feitos.has(a.slug)} />;
+              })}
+            </div>
+          </details>
+        );
+      })}
     </section>
   );
 }
 
 function Mundos({ universo, trilha, feitos }: { universo: Universo; trilha: Trilha; feitos: Map<string, number> }) {
   const mundos = universo.mundos!;
+  const atual = (mundos.lista.find((m) => m.itens[trilha].some((s) => !feitos.has(s))) ?? mundos.lista[0]).slug;
   return (
     <section className="space-y-6">
-      {mundos.lista.map((m) => (
-        <div key={m.slug} className="space-y-3">
-          <h2 className="flex items-center gap-3 text-2xl">
+      {mundos.lista.map((m, k) => (
+        <details key={m.slug} open={m.slug === atual} className="rounded-cartao bg-papel/60 p-3 shadow-cartao [&_summary]:list-none">
+          <summary className="flex min-h-12 cursor-pointer flex-wrap items-center gap-3 px-2">
             <span className="w-10"><Figura refFigura={m.figura} decorativa /></span>
-            <span lang="en">{m.nome}</span> <span className="text-lg text-tinta-suave">{m.nomePt}</span>
-          </h2>
-          <div className="grid gap-3 md:grid-cols-2">
+            <span className="titulo text-2xl" lang="en">{m.nome}</span> <span className="text-tinta-suave">{m.nomePt}</span>
+            <span className="ml-auto text-sm font-bold" style={{ color: universo.cor.forte }}>Mundo {k + 1} · {m.itens[trilha].filter((s) => feitos.has(s)).length} de {m.itens[trilha].length}</span>
+          </summary>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
             {m.itens[trilha].map((s) => {
               const a = itemDoUniverso(universo, s)!;
               return <CartaoItem key={s} universo={universo} atividade={a} rotulo={m.nome} feito={feitos.has(s)} />;
             })}
           </div>
-        </div>
+        </details>
       ))}
-      <div className="rounded-cartao border-2 border-dashed border-linha bg-papel p-5">
+      {mundos.planejados.length > 0 && <div className="rounded-cartao border-2 border-dashed border-linha bg-papel p-5">
         <h2 className="text-xl">Próximos mundos, em preparação</h2>
         <ul className="mt-3 flex flex-wrap gap-3">
           {mundos.planejados.map((m) => (
@@ -78,7 +96,7 @@ function Mundos({ universo, trilha, feitos }: { universo: Universo; trilha: Tril
             </li>
           ))}
         </ul>
-      </div>
+      </div>}
     </section>
   );
 }

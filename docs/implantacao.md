@@ -104,4 +104,3 @@ Ou, sem terminal, em `/admin → Permissões`. No banco local embutido (sem `DAT
 
 - Peça a revisão de um profissional para os Termos de uso e a Política de privacidade (`/termos`, `/privacidade`).
 - Preencha `EMPRESA_NOME`, `EMPRESA_DOCUMENTO` e `SUPPORT_EMAIL`.
-- Os universos adicionais têm só a primeira parte do conteúdo (14 dias de cada programa e 2 dos 8 mundos de inglês). A página de apresentação descreve o produto completo, então só ligue o checkout deles quando o conteúdo prometido estiver pronto, ou ajuste a descrição no admin.

@@ -51,6 +51,5 @@
 
 - Credenciais externas: banco, Resend, Hotmart, domínio, dados da empresa (ver `docs/implantacao.md`).
 - Revisão jurídica de Termos e Privacidade.
-- Conteúdo restante dos universos (programas e mundos de inglês).
 - Onda 3 (restante): modo offline, auditoria de acessibilidade, testes E2E automatizados e edição de atividades no admin.
 - Fase final: escolher a plataforma de checkout (Hotmart já integrada; Wiapy em avaliação).
