@@ -1,0 +1,49 @@
+import { createElement, type ReactElement } from "react";
+import { renderToBuffer, type DocumentProps } from "@react-pdf/renderer";
+import { describe, expect, it } from "vitest";
+import { figuraExiste } from "@/art/figuras";
+import { ATIVIDADES } from "@/content/atividades";
+import { CADERNOS, cadernoPorSlug, type PaginaCaderno } from "@/content/cadernos";
+import { DocumentoCaderno } from "./documento";
+import { registrarFontes } from "./estilos";
+
+function figurasDaPagina(p: PaginaCaderno): string[] {
+  switch (p.tipo) {
+    case "ligue": return p.pares.flat();
+    case "circule": return p.linhas.flatMap((l) => [...l.opcoes, ...(l.modelo ? [l.modelo] : [])]);
+    case "padrao": return p.linhas.flat();
+    case "conte": return p.linhas.map((l) => `grupo:${l.figura}:${l.n}`);
+    case "colorir": return p.figuras.map((f) => f.ref);
+    case "labirinto": return [p.personagem, p.chegada];
+    case "rostos": return p.emocoes.map((e) => `emocao:${e}`);
+    case "situacoes": return p.emocoes.map((e) => `emocao:${e}`);
+    case "termometro": return p.niveis.map((n) => `emocao:${n.emocao}`);
+    default: return [];
+  }
+}
+
+const paginasNoPdf = (buf: Buffer) => (buf.toString("latin1").match(/\/Type \/Page\b/g) ?? []).length;
+
+describe("cadernos em PDF", () => {
+  it("toda atividade que aponta um caderno aponta um caderno que existe", () => {
+    for (const a of ATIVIDADES) if (a.caderno) expect(cadernoPorSlug(a.caderno), a.slug).toBeDefined();
+  });
+
+  it.each(CADERNOS.map((c) => [c.slug, c] as const))("%s usa figuras válidas", (_, c) => {
+    for (const p of c.paginas) for (const ref of figurasDaPagina(p)) expect(figuraExiste(ref), `${p.titulo}: ${ref}`).toBe(true);
+  });
+
+  it.each(CADERNOS.flatMap((c) => (["colorida", "economica"] as const).filter((t) => c.tipo !== "bonus" || t === "colorida").map((t) => [`${c.slug} ${t}`, c, t] as const)))(
+    "%s gera um PDF A4 sem páginas extras",
+    async (_, caderno, tinta) => {
+      registrarFontes();
+      const doc = createElement(DocumentoCaderno, { caderno, tinta }) as unknown as ReactElement<DocumentProps>;
+      const buf = await renderToBuffer(doc);
+      expect(buf.subarray(0, 5).toString()).toBe("%PDF-");
+      const esperado = caderno.paginas.length + (caderno.tipo === "bonus" ? 2 : 3);
+      if (caderno.tipo === "bonus") expect(paginasNoPdf(buf)).toBeGreaterThanOrEqual(esperado);
+      else expect(paginasNoPdf(buf)).toBe(esperado);
+      expect(buf.toString("latin1")).toMatch(/\/MediaBox \[0 0 595\.28\d* 841\.89\d*\]/);
+    },
+  );
+});

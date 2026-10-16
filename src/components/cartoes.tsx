@@ -58,8 +58,8 @@ export function CartaoMundo({ mundo, feitas, total }: { mundo: Mundo; feitas?: n
       <span className="absolute top-3 right-3 w-16 transition-transform group-hover:rotate-6 group-hover:scale-110">
         <Figura refFigura={mundo.icone} decorativa />
       </span>
-      <span className="titulo relative text-xl leading-tight" style={{ color: mundo.cor.forte }}>{mundo.nome}</span>
-      <span className="relative mt-1 text-sm text-tinta-suave">{mundo.convite}</span>
+      <span className="titulo relative pr-16 text-xl leading-tight" style={{ color: mundo.cor.forte }}>{mundo.nome}</span>
+      <span className="relative mt-1 pr-20 text-sm text-tinta-suave">{mundo.convite}</span>
       {total ? <span className="relative mt-2 text-sm font-bold" style={{ color: mundo.cor.forte }}>{feitas} de {total} exploradas</span> : null}
     </Link>
   );
@@ -72,7 +72,7 @@ export function CapaCaderno({ caderno, className }: { caderno: Caderno; classNam
   return (
     <div className={cn("relative flex aspect-[210/297] flex-col overflow-hidden rounded-peca p-3 shadow-cartao", className)} style={{ background: cor.claro }} aria-hidden>
       <span className="absolute -right-6 -bottom-8 size-28 rounded-full" style={{ background: cor.base, opacity: 0.55 }} />
-      <span className="text-[0.6rem] font-bold tracking-wide" style={{ color: cor.forte }}>PEQUENOS GÊNIOS</span>
+      <span className="text-[0.65rem] font-bold" style={{ color: cor.forte }}>Pequenos Gênios</span>
       <span className="titulo mt-1 text-base leading-tight" style={{ color: cor.forte }}>{caderno.titulo}</span>
       <Mascote expressao={caderno.tipo === "bonus" ? "lendo" : caderno.mundo === "emocoes" ? "empatia" : "lupa"} decorativo className="relative mt-auto w-3/4 self-center" />
     </div>

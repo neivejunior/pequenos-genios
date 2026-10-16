@@ -44,3 +44,4 @@ next-env.d.ts
 
 # banco embarcado de desenvolvimento
 /.data/
+/pdfs/
