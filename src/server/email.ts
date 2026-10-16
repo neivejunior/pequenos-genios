@@ -56,3 +56,16 @@ export function welcomeEmail(loginUrl: string) {
 <p style="margin:24px 0"><a href="${safe}" style="background:#4A90E2;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:bold;display:inline-block">Acessar agora</a></p></div>`,
   };
 }
+
+export function universoLiberadoEmail(nome: string, url: string) {
+  const safeUrl = escape(url);
+  const safeNome = escape(nome);
+  return {
+    subject: `Novo universo desbloqueado: ${nome}`,
+    text: `Obrigado pela compra! O universo ${nome} já está liberado na sua conta do Pequenos Gênios.\n\nAcesse com o mesmo e-mail da sua conta: ${url}`,
+    html: `<div style="font-family:Arial,sans-serif;color:#263449;max-width:480px;margin:auto;padding:24px">
+<h1 style="font-size:22px;margin:0 0 12px">Novo universo desbloqueado!</h1>
+<p>O universo <strong>${safeNome}</strong> já está liberado na sua conta, com os mesmos perfis das crianças.</p>
+<p style="margin:24px 0"><a href="${safeUrl}" style="background:#4A90E2;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:bold;display:inline-block">Começar a explorar</a></p></div>`,
+  };
+}

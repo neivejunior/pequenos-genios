@@ -3,7 +3,8 @@ import { renderToBuffer, type DocumentProps } from "@react-pdf/renderer";
 import { describe, expect, it } from "vitest";
 import { figuraExiste } from "@/art/figuras";
 import { ATIVIDADES } from "@/content/atividades";
-import { CADERNOS, cadernoPorSlug, type PaginaCaderno } from "@/content/cadernos";
+import { CADERNOS as PRINCIPAIS, cadernoPorSlug, type PaginaCaderno } from "@/content/cadernos";
+import { TODOS_OS_CADERNOS_DE_UNIVERSOS } from "@/content/universos";
 import { CERTIFICADOS, nomeParaCertificado } from "@/content/certificados";
 import { DocumentoCertificado } from "./certificado";
 import { DocumentoCaderno } from "./documento";
@@ -28,6 +29,8 @@ function figurasDaPagina(p: PaginaCaderno): string[] {
     default: return [];
   }
 }
+
+const CADERNOS = [...PRINCIPAIS, ...TODOS_OS_CADERNOS_DE_UNIVERSOS];
 
 const paginasNoPdf = (buf: Buffer) => (buf.toString("latin1").match(/\/Type \/Page\b/g) ?? []).length;
 

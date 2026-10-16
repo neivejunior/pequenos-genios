@@ -1,6 +1,7 @@
 import { ANIMAIS } from "./figuras-animais";
 import { EXTRAS, NOMES_EXTRAS } from "./figuras-extras";
 import { CORES, EMOCAO_NOME, FORMA_NOME, forma, mancha, rosto, type Cor, type Emocao, type Forma } from "./figuras-formas";
+import { NUMERO_MAXIMO, numero } from "./figuras-numeros";
 import { OBJETOS } from "./figuras-objetos";
 import type { Drawing, V } from "./vector";
 
@@ -36,10 +37,10 @@ function dado(n: number): Drawing {
   };
 }
 
-/** Grupo de até 6 cópias pequenas de uma figura, para contar. */
+/** Grupo de até 10 cópias pequenas de uma figura, para contar. */
 function grupo(ref: FiguraRef, n: number): Drawing {
   const base = figura(ref).shapes;
-  const cols = n <= 2 ? n : n <= 4 ? 2 : 3;
+  const cols = n <= 2 ? n : n <= 4 ? 2 : n <= 9 ? 3 : 4;
   const rows = Math.ceil(n / cols);
   const cell = 100 / Math.max(cols, rows);
   const scale = (cell * 0.92) / 100;
@@ -64,6 +65,7 @@ function parseGrupo(ref: FiguraRef) {
 export function figura(ref: FiguraRef): Drawing {
   const [tipo, a, b] = ref.split(":");
   if (tipo === "dado") return dado(Number(a));
+  if (tipo === "numero") return numero(Number(a));
   if (tipo === "grupo") {
     const { inner, n } = parseGrupo(ref);
     return grupo(inner, n);
@@ -89,11 +91,12 @@ function silhueta(shapes: V[]): V[] {
   });
 }
 
-const NUMEROS = ["zero", "um", "dois", "três", "quatro", "cinco", "seis"];
+const NUMEROS = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
 
 export function figuraNome(ref: FiguraRef): string {
   const [tipo, a, b] = ref.split(":");
   if (tipo === "dado") return `dado com ${NUMEROS[Number(a)]}`;
+  if (tipo === "numero") return `número ${a}`;
   if (tipo === "sombra") return `sombra de ${figuraNome(ref.slice(7))}`;
   if (tipo === "grupo") {
     const { inner, n } = parseGrupo(ref);
@@ -110,10 +113,11 @@ export function figuraExiste(ref: FiguraRef): boolean {
     figura(ref);
     const [tipo, a, b] = ref.split(":");
     if (tipo === "dado") return Number(a) >= 1 && Number(a) <= 6;
+    if (tipo === "numero") return /^\d+$/.test(a) && Number(a) <= NUMERO_MAXIMO;
     if (tipo === "sombra") return figuraExiste(ref.slice(7));
     if (tipo === "grupo") {
       const { inner, n } = parseGrupo(ref);
-      return figuraExiste(inner) && n >= 1 && n <= 6;
+      return figuraExiste(inner) && n >= 1 && n <= 10;
     }
     if (tipo === "forma") return a in FORMA_NOME && (!b || b in CORES);
     if (tipo === "cor") return a in CORES;
@@ -125,3 +129,11 @@ export function figuraExiste(ref: FiguraRef): boolean {
 }
 
 export const TODAS_AS_FIGURAS: FiguraRef[] = [...Object.keys(ANIMAIS), ...Object.keys(OBJETOS), ...Object.keys(EXTRAS)];
+
+const FEMININAS = new Set([
+  "tartaruga", "joaninha", "vaca", "borboleta", "maca", "banana", "uva", "laranja", "cenoura", "bola", "casa", "lua", "nuvem",
+  "arvore", "flor", "estrela", "coroa", "chave", "cama", "colher", "mochila", "escova", "semente", "planta",
+]);
+
+/** Artigo definido do nome da figura ("o coelho", "a tartaruga"). */
+export const artigo = (ref: FiguraRef) => (FEMININAS.has(ref) ? "a" : "o");

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PlayerAtividade } from "@/components/atividade/player";
 import { atividadePorSlug } from "@/content/atividades";
 import { recomendar } from "@/lib/recomendacao";
-import { contextoFamilia } from "@/server/contexto";
+import { contextoPrincipal } from "@/server/contexto";
 
 export async function generateMetadata({ params }: PageProps<"/atividades/[slug]">): Promise<Metadata> {
   const a = atividadePorSlug((await params).slug);
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/atividades/[slug]
 export default async function AtividadePage({ params, searchParams }: PageProps<"/atividades/[slug]">) {
   const atividade = atividadePorSlug((await params).slug);
   if (!atividade) notFound();
-  const { crianca, historico } = await contextoFamilia();
+  const { crianca, historico } = await contextoPrincipal();
   const { dia } = await searchParams;
   const diaNum = Number(dia);
 

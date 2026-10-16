@@ -9,7 +9,7 @@ import { CADERNOS } from "@/content/cadernos";
 import { atividadeDoDia } from "@/content/jornada";
 import { MUNDO_POR_SLUG, MUNDOS } from "@/content/mundos";
 import { recomendar, sugestaoDeEquilibrio } from "@/lib/recomendacao";
-import { contextoFamilia } from "@/server/contexto";
+import { contextoPrincipal } from "@/server/contexto";
 import { progressoDaJornada } from "@/server/familia";
 
 export const metadata: Metadata = { title: "Início" };
@@ -22,7 +22,7 @@ function saudacao(agora: Date) {
 }
 
 export default async function InicioPage() {
-  const { crianca, historico } = await contextoFamilia();
+  const { crianca, historico } = await contextoPrincipal();
   const agora = new Date();
   const { trilha, dias } = await progressoDaJornada(crianca);
   const feitosNaJornada = [...dias.values()].filter((s) => s === "concluido").length;

@@ -6,22 +6,29 @@ import { BotaoLink, Etiqueta } from "@/components/ui";
 import { cadernoPorSlug, quantidadeDeAtividades } from "@/content/cadernos";
 import { MUNDO_POR_SLUG } from "@/content/mundos";
 import { TRILHA_FAIXA } from "@/content/tipos";
-import { requireUser } from "@/server/session";
+import { cadernoDeUniverso, PRODUTO_PRINCIPAL, universoPorSku } from "@/content/universos";
+import { exigirProduto } from "@/server/produtos";
+
+/** Cadernos do produto principal e materiais exclusivos dos universos. */
+const material = (slug: string) => cadernoPorSlug(slug) ?? cadernoDeUniverso(slug);
 
 export async function generateMetadata({ params }: PageProps<"/biblioteca/[slug]">): Promise<Metadata> {
-  return { title: cadernoPorSlug((await params).slug)?.titulo ?? "Caderno" };
+  return { title: material((await params).slug)?.titulo ?? "Caderno" };
 }
 
 export default async function CadernoPage({ params }: PageProps<"/biblioteca/[slug]">) {
-  await requireUser();
-  const caderno = cadernoPorSlug((await params).slug);
+  const caderno = material((await params).slug);
   if (!caderno) notFound();
+  await exigirProduto(caderno.universo?.sku ?? PRODUTO_PRINCIPAL);
   const mundo = caderno.mundo ? MUNDO_POR_SLUG[caderno.mundo] : null;
+  const universo = caderno.universo ? universoPorSku(caderno.universo.sku) : null;
   const base = `/api/pdf/${caderno.slug}`;
 
   return (
     <div className="space-y-6">
-      <Link href="/biblioteca" className="font-bold text-azul-forte underline">Voltar à biblioteca</Link>
+      {universo
+        ? <Link href={`/universos/${universo.slug}`} className="font-bold text-azul-forte underline">Voltar ao {caderno.universo!.nome}</Link>
+        : <Link href="/biblioteca" className="font-bold text-azul-forte underline">Voltar à biblioteca</Link>}
       <div className="grid gap-6 md:grid-cols-[14rem_1fr]">
         <CapaCaderno caderno={caderno} className="mx-auto w-48 md:w-full" />
         <div>
@@ -29,6 +36,7 @@ export default async function CadernoPage({ params }: PageProps<"/biblioteca/[sl
           <div className="mt-3 flex flex-wrap gap-2">
             <Etiqueta>{caderno.trilha === "todas" ? "Para a família" : TRILHA_FAIXA[caderno.trilha]}</Etiqueta>
             {mundo && <Etiqueta cor={mundo.cor.forte} fundo={mundo.cor.claro}>{mundo.nome}</Etiqueta>}
+            {caderno.universo && <Etiqueta cor={caderno.universo.cor.forte} fundo={caderno.universo.cor.claro}>{caderno.universo.nome}</Etiqueta>}
             <Etiqueta>{caderno.tipo === "bonus" ? `${caderno.paginas.length + 2} páginas` : `${quantidadeDeAtividades(caderno)} atividades`}</Etiqueta>
             <Etiqueta>A4</Etiqueta>
           </div>

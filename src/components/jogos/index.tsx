@@ -5,6 +5,7 @@ import { JogoCartas, JogoEmocoes, JogoRespiracao } from "./abertos";
 import { JogoAssociar } from "./associar";
 import { JogoClassificar } from "./classificar";
 import { JogoHistoria } from "./historia";
+import { JogoFlashcards, JogoOuvir } from "./ingles";
 import { JogoQuebraCabeca } from "./quebracabeca";
 import { JogoCores } from "./cores";
 import { JogoEscolha } from "./escolha";
@@ -32,5 +33,7 @@ export function JogoInterativo({ jogo, idade, aoTerminar }: { jogo: Jogo; idade:
     case "associar": return <JogoAssociar jogo={jogo} {...p} />;
     case "quebracabeca": return <JogoQuebraCabeca jogo={jogo} {...p} />;
     case "historia": return <JogoHistoria jogo={jogo} aoTerminar={aoTerminar} />;
+    case "flashcards": return <JogoFlashcards jogo={jogo} {...p} />;
+    case "ouvir": return <JogoOuvir jogo={jogo} {...p} />;
   }
 }

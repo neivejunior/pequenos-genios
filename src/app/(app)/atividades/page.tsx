@@ -7,7 +7,7 @@ import { ATIVIDADES, serveParaIdade } from "@/content/atividades";
 import { MUNDOS } from "@/content/mundos";
 import { trilhaDaIdade, type Formato, type MundoSlug, type Trilha } from "@/content/tipos";
 import { cn } from "@/lib/utils";
-import { contextoFamilia } from "@/server/contexto";
+import { contextoPrincipal } from "@/server/contexto";
 
 export const metadata: Metadata = { title: "Atividades" };
 
@@ -36,7 +36,7 @@ function Chip({ ativo, href, children }: { ativo: boolean; href: string; childre
 const normalizar = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export default async function AtividadesPage({ searchParams }: PageProps<"/atividades">) {
-  const { crianca, historico } = await contextoFamilia();
+  const { crianca, historico } = await contextoPrincipal();
   const sp = await searchParams;
   const texto = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
   const faixa = typeof sp.faixa === "string" ? sp.faixa : "crianca";

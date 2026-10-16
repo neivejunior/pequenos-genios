@@ -9,7 +9,7 @@ import { atividadesDoMundo, serveParaIdade } from "@/content/atividades";
 import { CADERNOS } from "@/content/cadernos";
 import { MUNDO_POR_SLUG } from "@/content/mundos";
 import { TRILHA_FAIXA, trilhaDaIdade, type MundoSlug } from "@/content/tipos";
-import { contextoFamilia } from "@/server/contexto";
+import { contextoPrincipal } from "@/server/contexto";
 
 const EXPRESSAO: Record<MundoSlug, GenioExpressao> = {
   palavras: "lendo", logica: "pensando", memoria: "lupa", emocoes: "empatia", amizade: "boas-vindas", ideias: "estrela",
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/mundos/[mundo]">)
 export default async function MundoPage({ params }: PageProps<"/mundos/[mundo]">) {
   const mundo = MUNDO_POR_SLUG[(await params).mundo as MundoSlug];
   if (!mundo) notFound();
-  const { crianca, historico } = await contextoFamilia();
+  const { crianca, historico } = await contextoPrincipal();
   const trilha = trilhaDaIdade(crianca.age);
   const daTrilha = atividadesDoMundo(mundo.slug, trilha);
   const outraTrilha = atividadesDoMundo(mundo.slug).filter((a) => a.trilha !== trilha);

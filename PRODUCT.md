@@ -43,8 +43,26 @@ Pagamento único de R$27 na Hotmart. O webhook da Hotmart libera o acesso; reemb
 - Narração pela voz do aparelho (só aparece se houver voz em português).
 - Manifest e ícones para adicionar à tela inicial.
 
+## Plataforma modular: universos de aprendizagem (Onda 3, parte 1)
+
+- Quatro produtos com permissões independentes, conferidas no servidor (páginas, ações, PDFs e certificados):
+  - `pequenos_genios` (R$27, principal);
+  - `pequenos_comunicadores` (R$47, programa de 60 dias);
+  - `matematica_divertida` (R$67, programa de 90 dias);
+  - `little_geniuses` (R$97, 8 mundos de inglês).
+- **Universos de Aprendizagem** (`/universos`): quatro cards com estado liberado, bloqueado, aguardando pagamento ou pagamento não aprovado.
+- **Apresentação** (`/universos/<slug>/conhecer`): benefícios, o que inclui, prévias, preço e botão para o checkout externo. Antes, a confirmação de um adulto (uma multiplicação), válida por 30 minutos.
+- **Desbloqueio:** intenção de compra registrada e enviada no `sck` → webhook da Hotmart com Hottok → libera só aquele SKU → "Novo universo desbloqueado!" com o Gênio comemorando e "COMEÇAR A EXPLORAR".
+- Os universos usam os perfis já cadastrados; o progresso fica separado por produto (`universe_progress`).
+- **Descubra Novos Universos:** uma sugestão discreta no Espaço da Família, marcada como comercial, com "Agora não" (some por 7 dias). Nada de anúncios durante as atividades.
+- **Admin** (`/admin`): editar nome, frase, descrição, preço exibido, imagem, ID e link de checkout e publicação; ver compras, permissões e métricas de 30 dias (cliques, compras pelo app, conversão, reembolsos, acessos ativos); conceder e revogar acesso manual. Avisa quando o valor pago difere do preço exibido.
+- **Conteúdo desta etapa:** 14 dias de cada programa (para as duas faixas de idade), 2 dos 8 mundos de inglês (Colors e Animals) e um PDF por universo. O inglês usa a voz em inglês do aparelho; sem essa voz, a palavra aparece escrita para o adulto ler.
+- **Novos universos:** uma linha em `products` mais um módulo em `src/content/universos/` com o mesmo SKU.
+
 ## Fora de escopo por enquanto
 
+- **Conteúdo restante dos universos:** dias 15 a 60 e 15 a 90 dos programas e os mundos Food, Numbers, Toys, Nature, My House e Feelings.
+- **Edição de atividades pela tela** no admin (hoje o conteúdo é publicado com o app).
 - **Checkout:** Hotmart já integrada; a decisão entre Hotmart e Wiapy fica para a fase final. Outra plataforma entra como um novo conector no mesmo sistema de liberação de acesso.
 - **Onda 3:** painel administrativo com edição de conteúdo pela tela, modo offline (service worker), auditoria de acessibilidade completa, testes ponta a ponta automatizados no navegador.
 
@@ -77,7 +95,7 @@ Next.js 16 (App Router), TypeScript, Tailwind 4, Drizzle + PostgreSQL, Zod, Pino
 
 ## Próxima entrega
 
-Onda 3: painel administrativo, modo offline, auditoria de acessibilidade e testes E2E. Na fase final, a plataforma de checkout escolhida.
+Completar o conteúdo dos universos; depois o restante da Onda 3 (modo offline, auditoria de acessibilidade e testes E2E automatizados). Na fase final, a plataforma de checkout escolhida.
 
 ## Manutenção
 

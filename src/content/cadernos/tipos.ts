@@ -44,4 +44,6 @@ export type Caderno = {
   paginas: PaginaCaderno[];
   despedida: string;
   continuidade: string[];
+  /** Material exclusivo de um universo adicional: só baixa quem tem o produto. */
+  universo?: { sku: string; nome: string; cor: { base: string; forte: string; claro: string } };
 };

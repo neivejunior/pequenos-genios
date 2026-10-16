@@ -9,7 +9,7 @@ export function isAdminEmail(email: string) {
   return getAdminEmails().includes(normalizeEmail(email));
 }
 
-/** Pode entrar quem tem um acesso ativo (compra ou concessão manual) ou é administrador. */
+/** Pode entrar quem tem algum acesso ativo (a qualquer produto) ou é administrador. */
 export async function hasActiveAccess(email: string) {
   const normalized = normalizeEmail(email);
   if (isAdminEmail(normalized)) return true;
@@ -19,4 +19,13 @@ export async function hasActiveAccess(email: string) {
     .where(and(eq(accessEntitlements.email, normalized), eq(accessEntitlements.status, "active")))
     .limit(1);
   return rows.length > 0;
+}
+
+/** Produtos com acesso ativo para este e-mail. Cada produto tem a sua própria permissão. */
+export async function skusAtivos(email: string): Promise<Set<string>> {
+  const rows = await getDb()
+    .selectDistinct({ sku: accessEntitlements.sku })
+    .from(accessEntitlements)
+    .where(and(eq(accessEntitlements.email, normalizeEmail(email)), eq(accessEntitlements.status, "active")));
+  return new Set(rows.map((r) => r.sku));
 }

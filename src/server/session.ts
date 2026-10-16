@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { isProduction } from "@/lib/env";
+import { isAdminEmail } from "./access";
 import { deleteSession, findSessionUser, SESSION_DAYS, type SessionUser } from "./auth";
 
 export const SESSION_COOKIE = "pg_sessao";
@@ -34,8 +35,9 @@ export async function requireUser(): Promise<SessionUser> {
   return session.user;
 }
 
+/** Administrador: e-mail em ADMIN_EMAILS agora (não só no último login). */
 export async function requireAdmin(): Promise<SessionUser> {
   const user = await requireUser();
-  if (user.role !== "admin") redirect("/inicio");
+  if (user.role !== "admin" || !isAdminEmail(user.email)) redirect("/inicio");
   return user;
 }

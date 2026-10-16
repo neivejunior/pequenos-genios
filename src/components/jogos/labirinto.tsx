@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { figuraNome } from "@/art/figuras";
+import { artigo, figuraNome } from "@/art/figuras";
 import type { Jogo } from "@/content/tipos";
 import { Figura } from "@/components/figura";
 import { cn } from "@/lib/utils";
@@ -69,7 +69,7 @@ export function JogoLabirinto({ jogo, idade, aoTerminar }: PropsJogo<J>) {
   return (
     <div className="space-y-5">
       <Rodadas atual={i} total={grades.length} />
-      <h2 className="text-2xl sm:text-3xl">Leve o {nome} até a {figuraNome(jogo.chegada)}</h2>
+      <h2 className="text-2xl sm:text-3xl">Leve {artigo(jogo.personagem)} {nome} até {artigo(jogo.chegada)} {figuraNome(jogo.chegada)}</h2>
       <div
         role="grid"
         tabIndex={0}

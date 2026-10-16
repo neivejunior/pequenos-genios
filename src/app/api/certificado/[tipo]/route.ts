@@ -4,13 +4,16 @@ import { logger } from "@/lib/logger";
 import { gerarCertificado } from "@/pdf/gerar";
 import { findSessionUser } from "@/server/auth";
 import { obterCrianca } from "@/server/familia";
+import { produtosLiberados } from "@/server/produtos";
 import { SESSION_COOKIE } from "@/server/session";
+import { PRODUTO_PRINCIPAL } from "@/content/universos";
 
 /** Certificado de participação para uma criança da própria família: /api/certificado/jornada?crianca=<id>. */
 export async function GET(request: Request, { params }: RouteContext<"/api/certificado/[tipo]">) {
   const sessao = await findSessionUser((await cookies()).get(SESSION_COOKIE)?.value);
   if (sessao.status !== "ok") return new Response("Faça login para baixar o certificado.", { status: 401 });
 
+  if (!(await produtosLiberados(sessao.user)).has(PRODUTO_PRINCIPAL)) return new Response("Certificado não encontrado.", { status: 404 });
   const certificado = certificadoPorTipo((await params).tipo);
   const crianca = await obterCrianca(sessao.user.id, new URL(request.url).searchParams.get("crianca") ?? "");
   if (!certificado || !crianca) return new Response("Certificado não encontrado.", { status: 404 });

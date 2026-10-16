@@ -24,12 +24,14 @@
 | Arquivo | Cobre |
 |---|---|
 | `src/content/conteudo.test.ts` | 180 atividades completas, 30 por mundo e 15 por trilha, ao menos 14 mecânicas, figuras existentes, respostas válidas, labirintos com saída, jornada de 30 dias por trilha e adequada a cada idade de 2 a 7 |
-| `src/server/hotmart.test.ts` | Hottok obrigatório, liberação, idempotência, reembolso, chargeback, evento atrasado, outra compra ativa, filtro de produto, payload inválido, sem dados pessoais no log de eventos |
+| `src/server/hotmart.test.ts` | Hottok obrigatório, liberação, idempotência, reembolso, chargeback, evento atrasado, outra compra ativa, filtro de produto, payload inválido, sem dados pessoais no log de eventos; com vários produtos: libera só o SKU comprado, valor pago, intenção de checkout (`sck`) liga a compra à conta, pendente e recusado não liberam, reembolso de um universo não mexe no principal |
 | `src/server/auth.test.ts` | link de uso único, expiração, resposta neutra para não clientes, limite de pedidos, administrador, revogação, logout, produção sem e-mail não exibe link |
 | `src/server/familia.test.ts` | perfis por idade, isolamento entre responsáveis, histórico, favoritos, jornada, exclusão em cascata, troca de trilha, limite de crianças, resumo da família e downloads só do próprio responsável |
 | `src/lib/recomendacao.test.ts` | recomendação por idade exata, objetivos, tempo e histórico; frase de equilíbrio sem avaliar a criança |
 | `src/pdf/pdf.test.ts` | todos os cadernos e bônus geram PDF A4 válido, nas duas versões, sem páginas extras; figuras e referências válidas; certificados em A4 deitado com nome sanitizado |
 | `src/content/historias/historias.test.ts` | 30 histórias, 15 por trilha, 5 por mundo, uma pergunta cada, figuras válidas |
+| `src/content/universos/universos.test.ts` | os 4 produtos do banco têm conteúdo; 72 atividades dos universos completas, sem colidir com o principal; programas e mundos por trilha; PDFs exclusivos |
+| `src/server/produtos.test.ts` | estados (bloqueado, liberado, aguardando, recusado, despublicado), "novo universo" uma vez, exigência do produto no servidor, checkout com `sck`, sem link sem checkout, progresso separado e só da própria família |
 | `src/lib/conquistas.test.ts` | conquistas por atividades distintas, mundos, repetição, favoritos e jornada |
 | `src/lib/*.test.ts`, `src/db` | ambiente e logger do toolkit |
 

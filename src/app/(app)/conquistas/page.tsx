@@ -4,13 +4,13 @@ import { Figura } from "@/components/figura";
 import { Mascote } from "@/components/mascote";
 import { BarraProgresso, TituloPagina } from "@/components/ui";
 import { calcularConquistas } from "@/lib/conquistas";
-import { contextoFamilia } from "@/server/contexto";
+import { contextoPrincipal } from "@/server/contexto";
 import { progressoDaJornada } from "@/server/familia";
 
 export const metadata: Metadata = { title: "Conquistas" };
 
 export default async function ConquistasPage() {
-  const { crianca, historico } = await contextoFamilia();
+  const { crianca, historico } = await contextoPrincipal();
   const { dias } = await progressoDaJornada(crianca);
   const diasJornada = [...dias.values()].filter((s) => s === "concluido").length;
   const conquistas = calcularConquistas({ ...historico, diasJornada });

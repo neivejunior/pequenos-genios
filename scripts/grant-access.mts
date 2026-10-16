@@ -1,5 +1,5 @@
 // Grants manual access to an e-mail (support cases, tests, gifts).
-// Usage: pnpm acesso:conceder pessoa@exemplo.com
+// Usage: pnpm acesso:conceder pessoa@exemplo.com [sku]   (sku padrão: pequenos_genios)
 // Uses DATABASE_URL when set; otherwise the local embedded database.
 import nextEnv from "@next/env";
 import { PGlite } from "@electric-sql/pglite";
@@ -17,12 +17,18 @@ if (!email.success) {
   process.exit(1);
 }
 
+const sku = z.string().regex(/^[a-z0-9_]{2,40}$/).safeParse(process.argv[3] ?? "pequenos_genios");
+if (!sku.success) {
+  console.error("Produto inválido. Exemplos: pequenos_genios, pequenos_comunicadores, matematica_divertida, little_geniuses");
+  process.exit(1);
+}
+
 const url = process.env.DATABASE_URL;
 const pool = url ? new Pool({ connectionString: url, max: 1 }) : undefined;
 const lite = url ? undefined : new PGlite(".data/pglite");
 const db = pool ? drizzlePg({ client: pool }) : drizzlePglite({ client: lite! });
 
-await db.insert(accessEntitlements).values({ email: email.data, source: "manual", status: "active" });
-console.log(`Acesso liberado para ${email.data}.`);
+await db.insert(accessEntitlements).values({ email: email.data, sku: sku.data, source: "manual", status: "active" });
+console.log(`Acesso a ${sku.data} liberado para ${email.data}.`);
 await pool?.end();
 await lite?.close();

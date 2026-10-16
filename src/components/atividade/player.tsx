@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { concluirAtividade, favoritarAtividade, marcarDiaJornada } from "@/app/acoes/familia";
+import { concluirItemUniverso } from "@/app/acoes/universos";
 import { Figura } from "@/components/figura";
 import { JogoInterativo } from "@/components/jogos";
 import { FRASES, sortear } from "@/components/jogos/comum";
@@ -21,14 +22,19 @@ function ideiaParaContinuar(a: Atividade) {
 }
 
 type Etapa = "apresentacao" | "instrucoes" | "jogando" | "guia" | "conclusao";
-type Props = { atividade: Atividade; favorita: boolean; vezes: number; proxima: { slug: string; titulo: string } | null; dia?: number };
+/** Quando a atividade é de um universo adicional: cores, links e progresso daquele universo. */
+export type ContextoUniverso = { sku: string; slug: string; nome: string; cor: { base: string; forte: string; claro: string } };
+type Props = {
+  atividade: Atividade; favorita: boolean; vezes: number; proxima: { slug: string; titulo: string } | null; dia?: number;
+  universo?: ContextoUniverso;
+};
 
 export function PlayerAtividade(props: Props) {
   const { narracao } = useFamilia();
   return <ProvedorNarracao ativo={narracao}><Player {...props} /></ProvedorNarracao>;
 }
 
-function Player({ atividade, favorita: favInicial, vezes, proxima, dia }: Props) {
+function Player({ atividade, favorita: favInicial, vezes, proxima, dia, universo }: Props) {
   const { crianca } = useFamilia();
   const { parar } = useNarracao();
   const [etapa, setEtapa] = useState<Etapa>("apresentacao");
@@ -37,7 +43,11 @@ function Player({ atividade, favorita: favInicial, vezes, proxima, dia }: Props)
   const [registro, setRegistro] = useState<"salvando" | "ok" | "erro" | null>(null);
   const [mensagemFim] = useState(() => sortear(FRASES.fim));
   const [, startTransition] = useTransition();
-  const mundo = MUNDO_POR_SLUG[atividade.mundo];
+  const mundoBase = MUNDO_POR_SLUG[atividade.mundo];
+  const mundo = universo
+    ? { cor: universo.cor, nome: universo.nome, href: `/universos/${universo.slug}` }
+    : { cor: mundoBase.cor, nome: mundoBase.nome, href: `/mundos/${mundoBase.slug}` };
+  const hrefAtividade = (slug: string) => (universo ? `/universos/${universo.slug}/${slug}` : `/atividades/${slug}`);
   const naTela = Boolean(atividade.jogo) && atividade.formatos.includes("tela");
 
   const ir = (e: Etapa) => { parar(); setEtapa(e); window.scrollTo({ top: 0 }); };
@@ -46,8 +56,8 @@ function Player({ atividade, favorita: favInicial, vezes, proxima, dia }: Props)
     ir("conclusao");
     setRegistro("salvando");
     startTransition(async () => {
-      const r = await concluirAtividade(crianca.id, atividade.slug);
-      if (dia) await marcarDiaJornada(crianca.id, dia, "concluido");
+      const r = universo ? await concluirItemUniverso(crianca.id, universo.sku, atividade.slug) : await concluirAtividade(crianca.id, atividade.slug);
+      if (dia && !universo) await marcarDiaJornada(crianca.id, dia, "concluido");
       setRegistro(r.ok ? "ok" : "erro");
     });
   };
@@ -86,8 +96,8 @@ function Player({ atividade, favorita: favInicial, vezes, proxima, dia }: Props)
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <Botao tamanho="lg" onClick={() => { setRodada((r) => r + 1); ir(naTela ? "jogando" : "guia"); setRegistro(null); }}>Brincar novamente</Botao>
-          {proxima && <BotaoLink tamanho="lg" variante="suave" href={`/atividades/${proxima.slug}`}>Outra atividade</BotaoLink>}
-          <BotaoLink tamanho="lg" variante="secundario" href="/inicio">Voltar ao início</BotaoLink>
+          {proxima && <BotaoLink tamanho="lg" variante="suave" href={hrefAtividade(proxima.slug)}>{universo ? "Próxima atividade" : "Outra atividade"}</BotaoLink>}
+          <BotaoLink tamanho="lg" variante="secundario" href={universo ? mundo.href : "/inicio"}>{universo ? `Voltar ao ${universo.nome}` : "Voltar ao início"}</BotaoLink>
         </div>
       </section>
     );
@@ -161,7 +171,7 @@ function Player({ atividade, favorita: favInicial, vezes, proxima, dia }: Props)
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
           <Mascote expressao="apresentando" className="w-32 self-center sm:w-40" decorativo />
           <div className="flex-1">
-            <Link href={`/mundos/${mundo.slug}`} className="font-bold underline" style={{ color: mundo.cor.forte }}>{mundo.nome}</Link>
+            <Link href={mundo.href} className="font-bold underline" style={{ color: mundo.cor.forte }}>{mundo.nome}</Link>
             <h1 className="mt-1 text-3xl sm:text-4xl">{atividade.titulo}</h1>
             <p className="mt-2 text-lg">{atividade.descricao}</p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -183,9 +193,11 @@ function Player({ atividade, favorita: favInicial, vezes, proxima, dia }: Props)
 
       <div className="mt-6 flex flex-wrap gap-3">
         <Botao tamanho="lg" className="flex-1" onClick={() => ir(naTela ? "instrucoes" : "guia")}>{naTela ? "Começar" : "Ver o passo a passo"}</Botao>
-        <Botao tamanho="lg" variante="secundario" aria-pressed={favorita} onClick={alternarFavorita}>
-          <span aria-hidden className={favorita ? "text-coral" : ""}>{favorita ? "♥" : "♡"}</span> {favorita ? "Favorita" : "Favoritar"}
-        </Botao>
+        {!universo && (
+          <Botao tamanho="lg" variante="secundario" aria-pressed={favorita} onClick={alternarFavorita}>
+            <span aria-hidden className={favorita ? "text-coral" : ""}>{favorita ? "♥" : "♡"}</span> {favorita ? "Favorita" : "Favoritar"}
+          </Botao>
+        )}
       </div>
       {naTela && atividade.formatos.includes("brincadeira") && (
         <Botao variante="suave" className="mt-3 w-full" onClick={() => ir("guia")}>Prefiro a versão sem tela</Botao>

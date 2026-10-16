@@ -52,7 +52,8 @@ function Rodape({ caderno }: { caderno: Caderno }) {
 
 export function DocumentoCaderno({ caderno, tinta }: { caderno: Caderno; tinta: Tinta }) {
   const mundo = caderno.mundo ? MUNDO_POR_SLUG[caderno.mundo] : null;
-  const cor = mundo?.cor ?? { base: "#4A90E2", forte: "#1F63B4", claro: "#E3EFFC" };
+  const cor = caderno.universo?.cor ?? mundo?.cor ?? { base: "#4A90E2", forte: "#1F63B4", claro: "#E3EFFC" };
+  const selo = caderno.universo?.nome ?? mundo?.nome;
   const ctx: Ctx = { tinta, cor };
   const colorida = tinta === "colorida";
   const faixa = caderno.trilha === "todas" ? "Para a família" : `Para crianças de ${TRILHA_FAIXA[caderno.trilha]}`;
@@ -66,7 +67,7 @@ export function DocumentoCaderno({ caderno, tinta }: { caderno: Caderno; tinta: 
         <View style={{ padding: 64, flex: 1 }}>
           <Text style={{ fontFamily: "Fredoka", fontWeight: 600, fontSize: 16, color: tituloCor }}>Pequenos Gênios</Text>
           <Text style={{ fontFamily: "Fredoka", fontWeight: 700, fontSize: 46, lineHeight: 1.05, marginTop: 40, color: tituloCor }}>{caderno.titulo}</Text>
-          <Text style={{ fontSize: 16, marginTop: 14, fontWeight: 700 }}>{faixa}{mundo ? ` · ${mundo.nome}` : ""}</Text>
+          <Text style={{ fontSize: 16, marginTop: 14, fontWeight: 700 }}>{faixa}{selo ? ` · ${selo}` : ""}</Text>
           <Text style={{ fontSize: 13, marginTop: 8, color: SUAVE, maxWidth: 380 }}>{caderno.descricao}</Text>
           <View style={{ marginTop: "auto", alignItems: "center" }}>
             <VetorPdf desenho={genioDrawing(caderno.tipo === "bonus" ? "lendo" : caderno.mundo === "emocoes" ? "empatia" : "lupa")} largura={290} tinta={tinta} />

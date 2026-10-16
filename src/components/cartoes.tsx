@@ -23,6 +23,8 @@ export function iconeDaAtividade(a: Atividade): FiguraRef {
   if (j?.tipo === "associar") return j.pares[0][0];
   if (j?.tipo === "quebracabeca") return j.figuras[0];
   if (j?.tipo === "historia") return j.paginas[0].figuras[0];
+  if (j?.tipo === "flashcards") return j.cartas[0].figura;
+  if (j?.tipo === "ouvir") return j.rodadas[0].opcoes[j.rodadas[0].certa];
   return MUNDO_POR_SLUG[a.mundo].icone;
 }
 
@@ -71,7 +73,7 @@ export function CartaoMundo({ mundo, feitas, total }: { mundo: Mundo; feitas?: n
 /** Capa do caderno desenhada na tela, igual à primeira página do PDF. */
 export function CapaCaderno({ caderno, className }: { caderno: Caderno; className?: string }) {
   const mundo = caderno.mundo ? MUNDO_POR_SLUG[caderno.mundo] : null;
-  const cor = mundo?.cor ?? { base: "#4A90E2", forte: "#1F63B4", claro: "#E3EFFC" };
+  const cor = caderno.universo?.cor ?? mundo?.cor ?? { base: "#4A90E2", forte: "#1F63B4", claro: "#E3EFFC" };
   return (
     <div className={cn("relative flex aspect-[210/297] flex-col overflow-hidden rounded-peca p-3 shadow-cartao", className)} style={{ background: cor.claro }} aria-hidden>
       <span className="absolute -right-6 -bottom-8 size-28 rounded-full" style={{ background: cor.base, opacity: 0.55 }} />

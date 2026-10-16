@@ -29,6 +29,7 @@ export default async function PerfilPage({ searchParams }: PageProps<"/perfil">)
           <h2 className="text-2xl">Crianças</h2>
           <div className="flex flex-wrap gap-2">
             <BotaoLink href="/familia" variante="secundario">Espaço da Família</BotaoLink>
+            <BotaoLink href="/universos" variante="secundario">Universos de Aprendizagem</BotaoLink>
             {criancas.length < MAX_CRIANCAS && <BotaoLink href="/boas-vindas?nova=1" variante="suave">Adicionar criança</BotaoLink>}
           </div>
         </div>

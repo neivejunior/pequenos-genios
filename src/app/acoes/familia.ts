@@ -8,6 +8,8 @@ import {
   alternarFavorito, atualizarCrianca, criarCrianca, escolherCrianca, excluirCrianca, marcarDia, perfilSchema,
   registrarConclusao, salvarPreferencias,
 } from "@/server/familia";
+import { PRODUTO_PRINCIPAL } from "@/content/universos/tipos";
+import { exigirProduto } from "@/server/produtos";
 import { requireUser } from "@/server/session";
 
 export type EstadoPerfil = { tipo: "inicial" } | { tipo: "ok"; id: string } | { tipo: "erro"; mensagem: string; campo?: string };
@@ -71,7 +73,7 @@ export async function trocarCrianca(form: FormData) {
 }
 
 export async function concluirAtividade(childId: string, slug: string) {
-  const user = await requireUser();
+  const user = await exigirProduto(PRODUTO_PRINCIPAL);
   if (!idSchema.safeParse(childId).success) return { ok: false };
   const ok = await registrarConclusao(user.id, childId, slug);
   revalidatePath("/", "layout");
@@ -79,7 +81,7 @@ export async function concluirAtividade(childId: string, slug: string) {
 }
 
 export async function favoritarAtividade(childId: string, slug: string) {
-  const user = await requireUser();
+  const user = await exigirProduto(PRODUTO_PRINCIPAL);
   if (!idSchema.safeParse(childId).success) return { favorito: null };
   const favorito = await alternarFavorito(user.id, childId, slug);
   revalidatePath("/", "layout");
@@ -87,7 +89,7 @@ export async function favoritarAtividade(childId: string, slug: string) {
 }
 
 export async function marcarDiaJornada(childId: string, dia: number, status: "concluido" | "pulado" | "pendente") {
-  const user = await requireUser();
+  const user = await exigirProduto(PRODUTO_PRINCIPAL);
   if (!idSchema.safeParse(childId).success || !["concluido", "pulado", "pendente"].includes(status)) return { ok: false };
   const ok = await marcarDia(user.id, childId, dia, status);
   revalidatePath("/jornada");

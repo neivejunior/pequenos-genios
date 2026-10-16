@@ -7,7 +7,7 @@ import { ATIVIDADES, atividadePorSlug } from "@/content/atividades";
 import { CADERNOS } from "@/content/cadernos";
 import { MUNDOS } from "@/content/mundos";
 import { cn } from "@/lib/utils";
-import { contextoFamilia } from "@/server/contexto";
+import { contextoPrincipal } from "@/server/contexto";
 
 export const metadata: Metadata = { title: "Minha Biblioteca" };
 
@@ -25,7 +25,7 @@ function Chip({ ativo, href, children }: { ativo: boolean; href: string; childre
 }
 
 export default async function BibliotecaPage({ searchParams }: PageProps<"/biblioteca">) {
-  const { historico } = await contextoFamilia();
+  const { historico } = await contextoPrincipal();
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
   const idade = typeof sp.idade === "string" ? sp.idade : "todas";

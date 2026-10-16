@@ -7,7 +7,7 @@ import { BarraProgresso, Botao } from "@/components/ui";
 import { atividadeDoDia, JORNADA_NOME } from "@/content/jornada";
 import { MUNDO_POR_SLUG } from "@/content/mundos";
 import { TRILHA_NOME } from "@/content/tipos";
-import { contextoFamilia } from "@/server/contexto";
+import { contextoPrincipal } from "@/server/contexto";
 import { iniciarJornada, progressoDaJornada } from "@/server/familia";
 import { requireUser } from "@/server/session";
 import { Calendario, type DiaJornada } from "./calendario";
@@ -23,7 +23,7 @@ async function comecar(form: FormData) {
 }
 
 export default async function JornadaPage() {
-  const { crianca } = await contextoFamilia();
+  const { crianca } = await contextoPrincipal();
   const { trilha, dias: progresso } = await progressoDaJornada(crianca);
 
   const dias: DiaJornada[] = Array.from({ length: 30 }, (_, k) => {

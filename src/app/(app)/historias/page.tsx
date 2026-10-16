@@ -5,7 +5,7 @@ import { BotaoLink, TituloPagina } from "@/components/ui";
 import { figurasDaHistoria, HISTORIAS, type Historia } from "@/content/historias";
 import { MUNDOS } from "@/content/mundos";
 import { TRILHA_FAIXA, trilhaDaIdade, type Trilha } from "@/content/tipos";
-import { contextoFamilia } from "@/server/contexto";
+import { contextoPrincipal } from "@/server/contexto";
 
 export const metadata: Metadata = { title: "Histórias" };
 
@@ -25,7 +25,7 @@ function CartaoHistoria({ historia }: { historia: Historia }) {
 }
 
 export default async function HistoriasPage() {
-  const { crianca } = await contextoFamilia();
+  const { crianca } = await contextoPrincipal();
   const minha = trilhaDaIdade(crianca.age);
   const ordem: Trilha[] = minha === "exploradores" ? ["exploradores", "descobridores"] : ["descobridores", "exploradores"];
 

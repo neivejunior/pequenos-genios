@@ -50,6 +50,12 @@ export const orders = pgTable("orders", {
   transactionId: varchar("transaction_id", { length: 80 }).notNull(),
   buyerEmail: varchar("buyer_email", { length: 254 }).notNull(),
   productId: varchar("product_id", { length: 40 }),
+  /** Produto interno (SKU) a que o pedido se refere, quando identificado. */
+  sku: varchar("sku", { length: 40 }),
+  /** Conta associada pela intenção de checkout (pode diferir do e-mail do comprador). */
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  /** Valor pago informado pelo provedor, em centavos (para conferir o preço exibido). */
+  paidCents: integer("paid_cents"),
   status: varchar("status", { length: 24 }).notNull(),
   lastEventAt: timestamp("last_event_at", { withTimezone: true }).notNull(),
   createdAt: createdAt(),
@@ -60,13 +66,44 @@ export const orders = pgTable("orders", {
 export const accessEntitlements = pgTable("access_entitlements", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: varchar("email", { length: 254 }).notNull(),
+  /** Produto liberado. Cada produto tem a sua própria permissão. */
+  sku: varchar("sku", { length: 40 }).notNull().default("pequenos_genios"),
   orderId: uuid("order_id").references(() => orders.id, { onDelete: "set null" }),
   source: varchar("source", { length: 20 }).notNull(),
   status: varchar("status", { length: 12 }).notNull(),
   grantedAt: timestamp("granted_at", { withTimezone: true }).notNull().defaultNow(),
   revokedAt: timestamp("revoked_at", { withTimezone: true }),
   revokeReason: varchar("revoke_reason", { length: 40 }),
-}, (t) => [index("entitlements_email_idx").on(t.email), uniqueIndex("entitlements_order_idx").on(t.orderId)]);
+  /** Quando o responsável viu a mensagem "Novo universo desbloqueado!". */
+  celebratedAt: timestamp("celebrated_at", { withTimezone: true }),
+}, (t) => [index("entitlements_email_idx").on(t.email, t.sku), uniqueIndex("entitlements_order_idx").on(t.orderId)]);
+
+/**
+ * Produtos à venda (universos). O conteúdo fica no código; aqui ficam os dados comerciais editáveis no admin.
+ * Novos universos entram com uma linha nova e um módulo de conteúdo com o mesmo SKU.
+ */
+export const products = pgTable("products", {
+  sku: varchar("sku", { length: 40 }).primaryKey(),
+  name: varchar("name", { length: 80 }).notNull(),
+  tagline: varchar("tagline", { length: 160 }).notNull(),
+  description: varchar("description", { length: 1200 }).notNull(),
+  priceCents: integer("price_cents").notNull(),
+  checkoutUrl: varchar("checkout_url", { length: 500 }),
+  hotmartProductId: varchar("hotmart_product_id", { length: 40 }),
+  imageUrl: varchar("image_url", { length: 500 }),
+  enabled: boolean("enabled").notNull().default(true),
+  sortOrder: smallint("sort_order").notNull().default(0),
+  updatedAt: updatedAt(),
+}, (t) => [uniqueIndex("products_hotmart_idx").on(t.hotmartProductId), check("products_price_check", sql`${t.priceCents} >= 0`)]);
+
+/** Clique em "Desbloquear": liga o checkout externo à conta, sem guardar dados de pagamento. */
+export const checkoutIntents = pgTable("checkout_intents", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  sku: varchar("sku", { length: 40 }).notNull(),
+  orderId: uuid("order_id").references(() => orders.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+}, (t) => [index("checkout_intents_user_idx").on(t.userId, t.sku), index("checkout_intents_sku_idx").on(t.sku, t.createdAt)]);
 
 /** Eventos recebidos por webhook, para idempotência e auditoria mínima (sem payload bruto). */
 export const webhookEvents = pgTable("webhook_events", {
@@ -117,6 +154,15 @@ export const journeyProgress = pgTable("journey_progress", {
   updatedAt: updatedAt(),
 }, (t) => [primaryKey({ columns: [t.childId, t.track, t.day] }), check("journey_day_check", sql`${t.day} between 1 and 30`)]);
 
+/** Progresso nos universos adicionais, separado do histórico do produto principal. */
+export const universeProgress = pgTable("universe_progress", {
+  childId: uuid("child_id").notNull().references(() => childProfiles.id, { onDelete: "cascade" }),
+  sku: varchar("sku", { length: 40 }).notNull(),
+  itemSlug: varchar("item_slug", { length: 80 }).notNull(),
+  times: smallint("times").notNull().default(1),
+  completedAt: timestamp("completed_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.childId, t.sku, t.itemSlug] })]);
+
 export const pdfDownloads = pgTable("pdf_downloads", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
@@ -127,3 +173,4 @@ export const pdfDownloads = pgTable("pdf_downloads", {
 
 export type User = typeof users.$inferSelect;
 export type ChildProfile = typeof childProfiles.$inferSelect;
+export type Product = typeof products.$inferSelect;

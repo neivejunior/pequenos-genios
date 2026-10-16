@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ListaCertificados } from "@/components/certificados";
-import { BarraProgresso, TituloPagina } from "@/components/ui";
 import { atividadePorSlug } from "@/content/atividades";
 import { cadernoPorSlug } from "@/content/cadernos";
+import { cadernoDeUniverso } from "@/content/universos";
 import { MUNDOS } from "@/content/mundos";
 import { TRILHA_NOME, trilhaDaIdade } from "@/content/tipos";
 import { calcularConquistas, medir } from "@/lib/conquistas";
+import { cookies } from "next/headers";
+import { ocultarSugestoes } from "@/app/acoes/universos";
+import { Mascote } from "@/components/mascote";
+import { BarraProgresso, Botao, BotaoLink, TituloPagina } from "@/components/ui";
 import { requireUser } from "@/server/session";
 import { downloadsRecentes, resumoDaFamilia } from "@/server/familia";
+import { SUGESTAO_COOKIE, universosParaSugerir, type ProdutoComEstado } from "@/server/produtos";
 
 export const metadata: Metadata = { title: "Espaço da Família" };
 
@@ -95,14 +100,45 @@ function ResumoCrianca({ resumo }: { resumo: Resumo }) {
   );
 }
 
+/** Objetivo escolhido no perfil → universo que combina com ele. */
+const AFINIDADE: Record<string, string> = { fala: "pequenos_comunicadores", logica: "matematica_divertida", atencao: "matematica_divertida" };
+
+/** Sugestão comercial discreta, só aqui na área dos responsáveis, uma por vez e com "Agora não". */
+function DescubraNovosUniversos({ sugestao, total }: { sugestao: ProdutoComEstado; total: number }) {
+  const { produto, universo } = sugestao;
+  return (
+    <section aria-labelledby="descubra" className="rounded-bolha border-2 border-dashed border-linha bg-papel p-5 sm:p-6">
+      <p className="text-sm font-bold text-tinta-suave">Sugestão comercial para os responsáveis</p>
+      <h2 id="descubra" className="mt-1 text-2xl">Descubra Novos Universos</h2>
+      <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Mascote expressao={universo.mascote} className="w-20 shrink-0" decorativo />
+        <div className="flex-1">
+          <strong className="block text-lg">{produto.name}</strong>
+          <p className="text-tinta-suave">{produto.tagline}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <BotaoLink href={`/universos/${universo.slug}/conhecer`} variante="secundario">Conhecer</BotaoLink>
+          {total > 1 && <BotaoLink href="/universos" variante="suave">Ver os {total}</BotaoLink>}
+          <form action={ocultarSugestoes}><Botao type="submit" variante="suave">Agora não</Botao></form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default async function FamiliaPage() {
   const user = await requireUser();
-  const [resumos, downloads] = await Promise.all([resumoDaFamilia(user.id), downloadsRecentes(user.id)]);
+  const [resumos, downloads, sugeriveis, jar] = await Promise.all([resumoDaFamilia(user.id), downloadsRecentes(user.id), universosParaSugerir(user), cookies()]);
+  const objetivos = resumos.flatMap((r) => r.crianca.goals);
+  const preferido = objetivos.map((o) => AFINIDADE[o]).find((sku) => sugeriveis.some((s) => s.produto.sku === sku && s.estado === "bloqueado"));
+  const disponiveis = sugeriveis.filter((s) => s.estado === "bloqueado");
+  const sugestao = jar.get(SUGESTAO_COOKIE) ? undefined : disponiveis.find((s) => s.produto.sku === preferido) ?? disponiveis[0];
 
   return (
     <div className="space-y-6">
       <TituloPagina titulo="Espaço da Família" subtitulo="Um resumo do que cada criança tem vivido. Cada uma no seu ritmo, sem comparações." />
       {resumos.map((r) => <ResumoCrianca key={r.crianca.id} resumo={r} />)}
+      {sugestao && <DescubraNovosUniversos sugestao={sugestao} total={disponiveis.length} />}
       <section className="rounded-bolha bg-papel p-5 shadow-cartao sm:p-7">
         <h2 className="mb-2 text-2xl">Materiais baixados</h2>
         {downloads.length ? (
@@ -110,7 +146,7 @@ export default async function FamiliaPage() {
             {downloads.map((d, i) => (
               <li key={i} className="flex justify-between gap-3">
                 <Link href={`/biblioteca/${d.slug}`} className="font-semibold text-azul-forte hover:underline">
-                  {cadernoPorSlug(d.slug)?.titulo ?? d.slug}{d.versao === "economica" ? " (econômica)" : ""}
+                  {(cadernoPorSlug(d.slug) ?? cadernoDeUniverso(d.slug))?.titulo ?? d.slug}{d.versao === "economica" ? " (econômica)" : ""}
                 </Link>
                 <span className="shrink-0 text-sm text-tinta-suave">{data(d.em)}</span>
               </li>
