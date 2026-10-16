@@ -46,3 +46,12 @@ export function getEmailConfig() {
   const from = process.env.EMAIL_FROM;
   return apiKey && from ? { apiKey, from } : null;
 }
+
+/** Identificação de quem opera o produto, usada nos termos, na privacidade e na ajuda. */
+export function getOperador() {
+  return {
+    nome: process.env.EMPRESA_NOME?.trim() || null,
+    documento: process.env.EMPRESA_DOCUMENTO?.trim() || null,
+    email: process.env.SUPPORT_EMAIL?.trim() || null,
+  };
+}

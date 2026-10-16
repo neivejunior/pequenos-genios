@@ -16,8 +16,7 @@ export const MEMORIA: Atividade[] = [
       "Jogue junto, revezando a vez, para a criança ver como você lembra.",
     ],
     materiais: [],
-    formatos: ["tela", "imprimivel"],
-    caderno: "minha-memoria-divertida",
+    formatos: ["tela"],
     jogo: { tipo: "memoria", figuras: ["gato", "cachorro", "peixe", "passaro", "sapo", "coelho"], pares: { 2: 2, 3: 3, 4: 4 } },
     seguranca: [],
     adaptacoes: [
@@ -153,8 +152,7 @@ export const MEMORIA: Atividade[] = [
       "No fim, o jogo mostra quantas jogadas foram. Comparem só com a própria vez anterior.",
     ],
     materiais: [],
-    formatos: ["tela", "imprimivel"],
-    caderno: "missoes-de-memoria",
+    formatos: ["tela"],
     jogo: {
       tipo: "memoria",
       figuras: ["gato", "maca", "carro", "flor", "sol", "urso", "balao", "peixe", "uva", "guarda-chuva"],
@@ -163,7 +161,7 @@ export const MEMORIA: Atividade[] = [
     seguranca: [],
     adaptacoes: [
       "Para facilitar: menos pares, e todos animais.",
-      "Para ampliar: imprima o kit de cartas e jogue com a família na mesa.",
+      "Para ampliar: desenhem pares de figuras em papelzinhos e joguem com a família na mesa.",
     ],
     perguntas: ["Que estratégia ajudou você?", "Qual carta você esqueceu mais vezes?"],
     mensagemFinal: "Memória de campeão de cartas!",
@@ -183,7 +181,6 @@ export const MEMORIA: Atividade[] = [
     ],
     materiais: [],
     formatos: ["tela"],
-    caderno: "missoes-de-memoria",
     jogo: {
       tipo: "sumiu",
       modo: "mudou",

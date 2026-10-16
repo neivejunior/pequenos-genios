@@ -8,5 +8,6 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     restoreMocks: true,
     testTimeout: 30_000,
+    env: { LOG_LEVEL: "silent" },
   },
 });
