@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { trocarCrianca } from "@/app/acoes/familia";
-import { CORES_IDADE } from "./perfil-campos";
+import { CORES_IDADE } from "@/lib/cores-idade";
 
 type C = { id: string; nickname: string; age: number };
 
