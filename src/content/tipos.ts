@@ -23,7 +23,7 @@ export type Jogo =
   | { tipo: "memoria"; figuras: FiguraRef[]; pares: PorIdade<number> }
   | {
       tipo: "escolha";
-      rodadas: { pergunta: string; opcoes: FiguraRef[]; certa: number; dica?: string; tamanhos?: number[] }[];
+      rodadas: { pergunta: string; opcoes: FiguraRef[]; certa: number; dica?: string; tamanhos?: number[]; modelo?: FiguraRef }[];
       rodadasPorIdade?: PorIdade<number>;
     }
   | { tipo: "sequencia"; rodadas: { pergunta: string; itens: FiguraRef[] }[]; rodadasPorIdade?: PorIdade<number> }

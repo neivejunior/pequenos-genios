@@ -19,8 +19,54 @@ const NOMES: Record<string, string> = {
   "blocos-1": "um bloco", "blocos-2": "dois blocos", "blocos-3": "três blocos", "sol-nascente": "sol nascendo",
 };
 
+const DADO: Record<number, [number, number][]> = {
+  1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[28, 28], [50, 50], [72, 72]],
+  4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
+  6: [[30, 26], [70, 26], [30, 50], [70, 50], [30, 74], [70, 74]],
+};
+
+function dado(n: number): Drawing {
+  return {
+    viewBox: "0 0 100 100",
+    shapes: [
+      { t: "rect", x: 10, y: 10, w: 80, h: 80, rx: 16, fill: "#fff", stroke: "#263449", sw: 3 },
+      ...(DADO[n] ?? []).map(([cx, cy]) => ({ t: "circle" as const, cx, cy, r: 8, fill: "#263449" })),
+    ],
+  };
+}
+
+/** Grupo de até 6 cópias pequenas de uma figura, para contar. */
+function grupo(ref: FiguraRef, n: number): Drawing {
+  const base = figura(ref).shapes;
+  const cols = n <= 2 ? n : n <= 4 ? 2 : 3;
+  const rows = Math.ceil(n / cols);
+  const cell = 100 / Math.max(cols, rows);
+  const scale = (cell * 0.92) / 100;
+  const offX = (100 - cols * cell) / 2;
+  const offY = (100 - rows * cell) / 2;
+  return {
+    viewBox: "0 0 100 100",
+    shapes: Array.from({ length: n }, (_, i) => ({
+      t: "g" as const,
+      transform: `translate(${offX + (i % cols) * cell + cell * 0.04} ${offY + Math.floor(i / cols) * cell + cell * 0.04}) scale(${scale})`,
+      children: base,
+    })),
+  };
+}
+
+/** "grupo:<figura>:<n>" — a figura interna pode ter ":" (ex.: grupo:forma:estrela:amarelo:6). */
+function parseGrupo(ref: FiguraRef) {
+  const parts = ref.split(":");
+  return { inner: parts.slice(1, -1).join(":"), n: Number(parts[parts.length - 1]) };
+}
+
 export function figura(ref: FiguraRef): Drawing {
   const [tipo, a, b] = ref.split(":");
+  if (tipo === "dado") return dado(Number(a));
+  if (tipo === "grupo") {
+    const { inner, n } = parseGrupo(ref);
+    return grupo(inner, n);
+  }
   if (tipo === "forma") return { viewBox: "0 0 100 100", shapes: forma(a as Forma, (b ?? "azul") as Cor) };
   if (tipo === "cor") return { viewBox: "0 0 100 100", shapes: mancha(a as Cor) };
   if (tipo === "emocao") return { viewBox: "0 0 100 100", shapes: rosto(a as Emocao) };
@@ -29,8 +75,15 @@ export function figura(ref: FiguraRef): Drawing {
   return { viewBox: "0 0 100 100", shapes };
 }
 
+const NUMEROS = ["zero", "um", "dois", "três", "quatro", "cinco", "seis"];
+
 export function figuraNome(ref: FiguraRef): string {
   const [tipo, a, b] = ref.split(":");
+  if (tipo === "dado") return `dado com ${NUMEROS[Number(a)]}`;
+  if (tipo === "grupo") {
+    const { inner, n } = parseGrupo(ref);
+    return `${NUMEROS[n]} desenhos de ${figuraNome(inner)}`;
+  }
   if (tipo === "forma") return b ? `${FORMA_NOME[a as Forma]} ${CORES[b as Cor].nome}` : FORMA_NOME[a as Forma];
   if (tipo === "cor") return CORES[a as Cor].nome;
   if (tipo === "emocao") return `carinha de ${EMOCAO_NOME[a as Emocao]}`;
@@ -41,6 +94,11 @@ export function figuraExiste(ref: FiguraRef): boolean {
   try {
     figura(ref);
     const [tipo, a, b] = ref.split(":");
+    if (tipo === "dado") return Number(a) >= 1 && Number(a) <= 6;
+    if (tipo === "grupo") {
+      const { inner, n } = parseGrupo(ref);
+      return figuraExiste(inner) && n >= 1 && n <= 6;
+    }
     if (tipo === "forma") return a in FORMA_NOME && (!b || b in CORES);
     if (tipo === "cor") return a in CORES;
     if (tipo === "emocao") return a in EMOCAO_NOME;

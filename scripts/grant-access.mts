@@ -7,7 +7,7 @@ import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
 import { drizzle as drizzlePg } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { z } from "zod";
-import { accessEntitlements } from "../src/db/schema/index.ts";
+import { accessEntitlements } from "../src/db/schema";
 
 nextEnv.loadEnvConfig(process.cwd());
 
