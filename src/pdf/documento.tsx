@@ -7,6 +7,10 @@ import { Lista, type Ctx } from "./comum";
 import { s, SUAVE } from "./estilos";
 import { PaginaColorir, PaginaConte, PaginaCircule, PaginaLabirinto, PaginaLigue, PaginaPadrao } from "./paginas-desafios";
 import { PaginaDesenhe, PaginaLista, PaginaRostos, PaginaSituacoes, PaginaTermometro, PaginaTexto } from "./paginas-conversa";
+import {
+  PaginaCalendario, PaginaCartasRecortar, PaginaCopie, PaginaDiferencas, PaginaEscreva, PaginaHistoria, PaginaMapa, PaginaNumerar,
+  PaginaQuadroConquistas, PaginaRabiscos, PaginaTrilha,
+} from "./paginas-oficina";
 import { VetorPdf, type Tinta } from "./vetor";
 
 function Conteudo({ pagina, ctx }: { pagina: PaginaCaderno; ctx: Ctx }) {
@@ -23,6 +27,17 @@ function Conteudo({ pagina, ctx }: { pagina: PaginaCaderno; ctx: Ctx }) {
     case "lista": return <PaginaLista pagina={pagina} ctx={ctx} />;
     case "termometro": return <PaginaTermometro pagina={pagina} ctx={ctx} />;
     case "texto": return <PaginaTexto pagina={pagina} ctx={ctx} />;
+    case "numerar": return <PaginaNumerar pagina={pagina} ctx={ctx} />;
+    case "escreva": return <PaginaEscreva pagina={pagina} ctx={ctx} />;
+    case "copie": return <PaginaCopie pagina={pagina} ctx={ctx} />;
+    case "diferencas": return <PaginaDiferencas pagina={pagina} ctx={ctx} />;
+    case "trilha": return <PaginaTrilha pagina={pagina} ctx={ctx} />;
+    case "rabiscos": return <PaginaRabiscos pagina={pagina} ctx={ctx} />;
+    case "mapa": return <PaginaMapa pagina={pagina} ctx={ctx} />;
+    case "cartas-recortar": return <PaginaCartasRecortar pagina={pagina} ctx={ctx} />;
+    case "calendario": return <PaginaCalendario pagina={pagina} ctx={ctx} />;
+    case "quadro-conquistas": return <PaginaQuadroConquistas pagina={pagina} ctx={ctx} />;
+    case "historia": return <PaginaHistoria pagina={pagina} ctx={ctx} />;
   }
 }
 

@@ -7,7 +7,7 @@ type Base = { titulo: string; instrucao: string };
 /** Tipos de página dos cadernos em PDF. Cada um vira um layout próprio no gerador. */
 export type PaginaCaderno =
   | (Base & { tipo: "ligue"; pares: [FiguraRef, FiguraRef][] })
-  | (Base & { tipo: "circule"; linhas: { modelo?: FiguraRef; opcoes: FiguraRef[]; tamanhos?: number[] }[] })
+  | (Base & { tipo: "circule"; linhas: { modelo?: FiguraRef; opcoes: FiguraRef[]; tamanhos?: number[]; pergunta?: string }[] })
   | (Base & { tipo: "labirinto"; grade: string[]; personagem: FiguraRef; chegada: FiguraRef })
   | (Base & { tipo: "padrao"; linhas: FiguraRef[][] })
   | (Base & { tipo: "conte"; linhas: { figura: FiguraRef; n: number }[] })
@@ -17,7 +17,18 @@ export type PaginaCaderno =
   | (Base & { tipo: "situacoes"; itens: string[]; emocoes: Emocao[] })
   | (Base & { tipo: "lista"; itens: string[]; quadro?: string })
   | (Base & { tipo: "termometro"; niveis: { emocao: Emocao; texto: string }[] })
-  | (Base & { tipo: "texto"; secoes: { titulo: string; paragrafos: string[] }[] });
+  | (Base & { tipo: "texto"; secoes: { titulo: string; paragrafos: string[] }[] })
+  | (Base & { tipo: "numerar"; linhas: FiguraRef[][] })
+  | (Base & { tipo: "escreva"; itens: string[]; linhas?: number })
+  | (Base & { tipo: "copie"; linhas: FiguraRef[][] })
+  | (Base & { tipo: "diferencas"; a: FiguraRef[]; b: FiguraRef[] })
+  | (Base & { tipo: "trilha"; casas: number; inicio: FiguraRef; chegada: FiguraRef; surpresas?: Record<number, string> })
+  | (Base & { tipo: "rabiscos"; formas: ("circulo" | "onda" | "zigue" | "espiral" | "curva" | "pontos")[] })
+  | (Base & { tipo: "mapa"; centro: string; baloes: string[] })
+  | (Base & { tipo: "cartas-recortar"; cartas: { figura: FiguraRef; texto?: string }[] })
+  | (Base & { tipo: "calendario"; dias: { dia: number; tema: string }[] })
+  | (Base & { tipo: "quadro-conquistas"; semanas: number; itens: string[] })
+  | (Base & { tipo: "historia"; figuras: FiguraRef[]; paragrafos: string[]; perguntas: string[]; conversa: string });
 
 export type Caderno = {
   slug: string;

@@ -32,6 +32,16 @@ export function PaginaRostos({ pagina, ctx }: P<"rostos">) {
 }
 
 export function PaginaDesenhe({ pagina, ctx }: P<"desenhe">) {
+  if (pagina.quadros.length === 4) {
+    return (
+      <View>
+        <Cabecalho titulo={pagina.titulo} instrucao={pagina.instrucao} ctx={ctx} expressao="estrela" />
+        <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" }}>
+          {pagina.quadros.map((q) => <View key={q} style={{ width: (LARGURA_UTIL - 14) / 2 }}><Moldura rotulo={q} altura={270} ctx={ctx} /></View>)}
+        </View>
+      </View>
+    );
+  }
   const altura = pagina.quadros.length === 1 ? 560 : 560 / pagina.quadros.length - 8;
   return (
     <View>

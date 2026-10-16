@@ -31,15 +31,19 @@ export function PaginaLigue({ pagina, ctx }: P<"ligue">) {
 
 export function PaginaCircule({ pagina, ctx }: P<"circule">) {
   const max = Math.max(...pagina.linhas.map((l) => l.opcoes.length));
-  const tamanho = Math.min(118, (LARGURA_UTIL - 140) / max - 12);
+  const comPergunta = pagina.linhas.some((l) => l.pergunta);
+  const tamanho = Math.min(comPergunta ? 96 : 118, (LARGURA_UTIL - 140) / Math.max(max, 3) - 12, max > 4 ? (LARGURA_UTIL - 12 * (max - 1)) / max : 999);
   return (
     <View>
       <Cabecalho titulo={pagina.titulo} instrucao={pagina.instrucao} ctx={ctx} expressao="lupa" />
       <View style={{ gap: 24, marginTop: 6 }}>
         {pagina.linhas.map((l, i) => (
-          <View key={i} wrap={false} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingBottom: 18, borderBottomWidth: i < pagina.linhas.length - 1 ? 1 : 0, borderColor: "#EADFCD" }}>
+          <View key={i} wrap={false} style={{ paddingBottom: 16, borderBottomWidth: i < pagina.linhas.length - 1 ? 1 : 0, borderColor: "#EADFCD" }}>
+            {l.pergunta ? <Text style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>{i + 1}. {l.pergunta}</Text> : null}
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
             {l.modelo ? <><CaixaFigura refFigura={l.modelo} tamanho={tamanho} ctx={ctx} tracejada /><Text style={{ fontSize: 22, color: SUAVE }}>›</Text></> : null}
             {l.opcoes.map((o, k) => <CaixaFigura key={k} refFigura={o} tamanho={tamanho} ctx={ctx} escala={l.tamanhos?.[k] ?? 1} />)}
+            </View>
           </View>
         ))}
       </View>

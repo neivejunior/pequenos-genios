@@ -18,6 +18,11 @@ function figurasDaPagina(p: PaginaCaderno): string[] {
     case "rostos": return p.emocoes.map((e) => `emocao:${e}`);
     case "situacoes": return p.emocoes.map((e) => `emocao:${e}`);
     case "termometro": return p.niveis.map((n) => `emocao:${n.emocao}`);
+    case "numerar": case "copie": return p.linhas.flat();
+    case "diferencas": return [...p.a, ...p.b];
+    case "trilha": return [p.inicio, p.chegada];
+    case "cartas-recortar": return p.cartas.map((c) => c.figura);
+    case "historia": return p.figuras;
     default: return [];
   }
 }
