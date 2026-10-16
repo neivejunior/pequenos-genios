@@ -75,14 +75,15 @@ export function PaginaSituacoes({ pagina, ctx }: P<"situacoes">) {
 }
 
 export function PaginaLista({ pagina, ctx }: P<"lista">) {
+  const longa = pagina.itens.length > 12;
   return (
     <View>
       <Cabecalho titulo={pagina.titulo} instrucao={pagina.instrucao} ctx={ctx} expressao="lendo" />
-      <View style={{ gap: 10, marginBottom: 18 }}>
+      <View style={{ gap: longa ? 6 : 10, marginBottom: 18 }}>
         {pagina.itens.map((item) => (
           <View key={item} style={{ flexDirection: "row", alignItems: "center", gap: 12 }} wrap={false}>
-            <View style={{ width: 24, height: 24, borderWidth: 2, borderColor: "#263449", borderRadius: 6 }} />
-            <Text style={{ fontSize: 15, flex: 1 }}>{item}</Text>
+            <View style={{ width: longa ? 20 : 24, height: longa ? 20 : 24, borderWidth: 2, borderColor: "#263449", borderRadius: 6 }} />
+            <Text style={{ fontSize: longa ? 13 : 15, flex: 1 }}>{item}</Text>
           </View>
         ))}
       </View>

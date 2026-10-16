@@ -1,5 +1,6 @@
 import { DESAFIOS_DOS_PEQUENOS_GENIOS, PEQUENOS_DETETIVES } from "./logica";
 import { EU_ENTENDO_MEUS_SENTIMENTOS, MEU_MUNDO_DE_EMOCOES } from "./emocoes";
+import { BONUS } from "./bonus";
 import { GUIA_DOS_PAIS } from "./guia-dos-pais";
 import { APRENDENDO_A_CONVIVER, PEQUENOS_LIDERES_GENTIS } from "./amizade";
 import { EU_CONSIGO, INVENTORES_DE_IDEIAS } from "./ideias";
@@ -16,7 +17,7 @@ export const CADERNOS: Caderno[] = [
   MEU_MUNDO_DE_EMOCOES, EU_ENTENDO_MEUS_SENTIMENTOS,
   APRENDENDO_A_CONVIVER, PEQUENOS_LIDERES_GENTIS,
   EU_CONSIGO, INVENTORES_DE_IDEIAS,
-  GUIA_DOS_PAIS,
+  GUIA_DOS_PAIS, ...BONUS,
 ];
 
 export function cadernoPorSlug(slug: string) {

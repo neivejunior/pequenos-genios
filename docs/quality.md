@@ -23,19 +23,21 @@
 
 | Arquivo | Cobre |
 |---|---|
-| `src/content/conteudo.test.ts` | 60 atividades completas, 10 por mundo e 5 por trilha, figuras existentes, respostas válidas, labirintos com saída, jornada de 30 dias por trilha e adequada a cada idade de 2 a 7 |
+| `src/content/conteudo.test.ts` | 180 atividades completas, 30 por mundo e 15 por trilha, ao menos 14 mecânicas, figuras existentes, respostas válidas, labirintos com saída, jornada de 30 dias por trilha e adequada a cada idade de 2 a 7 |
 | `src/server/hotmart.test.ts` | Hottok obrigatório, liberação, idempotência, reembolso, chargeback, evento atrasado, outra compra ativa, filtro de produto, payload inválido, sem dados pessoais no log de eventos |
 | `src/server/auth.test.ts` | link de uso único, expiração, resposta neutra para não clientes, limite de pedidos, administrador, revogação, logout, produção sem e-mail não exibe link |
-| `src/server/familia.test.ts` | perfis por idade, isolamento entre responsáveis, histórico, favoritos, jornada, exclusão em cascata, troca de trilha, limite de crianças |
+| `src/server/familia.test.ts` | perfis por idade, isolamento entre responsáveis, histórico, favoritos, jornada, exclusão em cascata, troca de trilha, limite de crianças, resumo da família e downloads só do próprio responsável |
 | `src/lib/recomendacao.test.ts` | recomendação por idade exata, objetivos, tempo e histórico; frase de equilíbrio sem avaliar a criança |
-| `src/pdf/pdf.test.ts` | todos os cadernos geram PDF A4 válido, nas duas versões, sem páginas extras; figuras e referências válidas |
+| `src/pdf/pdf.test.ts` | todos os cadernos e bônus geram PDF A4 válido, nas duas versões, sem páginas extras; figuras e referências válidas; certificados em A4 deitado com nome sanitizado |
+| `src/content/historias/historias.test.ts` | 30 histórias, 15 por trilha, 5 por mundo, uma pergunta cada, figuras válidas |
+| `src/lib/conquistas.test.ts` | conquistas por atividades distintas, mundos, repetição, favoritos e jornada |
 | `src/lib/*.test.ts`, `src/db` | ambiente e logger do toolkit |
 
 Os testes de banco usam PGlite em memória com as migrations reais (SQL de verdade, sem mocks de banco).
 
 ### Verificação manual feita na Onda 1
 
-Navegador headless (Chromium), 390×844 e 1280×900: login, boas-vindas completa, início, catálogo, mundo, jornada, perfil, biblioteca, abertura das 60 atividades sem erros de console, partida completa de uma atividade com registro no histórico e na jornada, rota de PDF (200 com sessão, 401 sem sessão, 404 inexistente). Revisão visual das páginas de todos os cadernos rasterizados.
+Navegador headless (Chromium), 390×844 e 1280×900: login, boas-vindas completa, início, catálogo, mundo, jornada, perfil, biblioteca, abertura das 180 atividades sem erros de console, histórias, conquistas, Espaço da Família, certificados, partida completa de uma atividade com registro no histórico e na jornada, rota de PDF (200 com sessão, 401 sem sessão, 404 inexistente). Revisão visual das páginas de todos os cadernos rasterizados.
 
 ## Revisão após implementação ou correção
 

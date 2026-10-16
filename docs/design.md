@@ -28,7 +28,7 @@ Universo infantil premium, acolhedor e organizado. O ponto marcante é o **Gêni
 - Celular primeiro: barra inferior com 5 áreas; a partir de 768 px vira coluna lateral.
 - Alvos de toque de no mínimo 44 px; botões principais com 48–56 px.
 - Contraste conferido (WCAG AA): texto principal 12:1, secundário 5,2:1 sobre o creme; textos de mundo ≥ 4,5:1 sobre os fundos claros; botão principal `#2C72C9` com branco 4,8:1.
-- Revisão visual feita em 390 px (celular) e 1280 px (desktop) com capturas de todas as telas e das 60 atividades.
+- Revisão visual feita em 390 px (celular) e 1280 px (desktop) com capturas de todas as telas e das 180 atividades, histórias, conquistas e Espaço da Família.
 
 ## Manutenção
 

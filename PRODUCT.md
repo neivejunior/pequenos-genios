@@ -18,28 +18,34 @@ O produto oferece oportunidades de brincar e praticar habilidades. **Não** mede
 
 Pagamento único de R$27 na Hotmart. O webhook da Hotmart libera o acesso; reembolso, estorno ou cancelamento revogam. Sem assinatura, sem anúncios, sem bloqueio de conteúdo incluído.
 
-## Fluxos da versão inicial (Onda 1)
+## Fluxos (Ondas 1 e 2)
 
 1. **Acesso:** compra aprovada na Hotmart → webhook validado libera o e-mail → responsável pede o link em `/entrar` → confirma em `/entrar/verificar` → sessão de 30 dias.
 2. **Boas-vindas:** 6 telas (boas-vindas, apelido, idade 2–7, habilidades, tempo, pronto). A idade define a trilha: Pequenos Exploradores (2–4) ou Grandes Descobridores (5–7).
 3. **Início:** missão de hoje, jornada, seis mundos, sugestões, continuar de onde parou, cadernos.
 4. **Atividade:** apresentação → instruções → jogo (ou passo a passo guiado) → conclusão com registro no histórico.
 5. **Jornada de 30 dias** por trilha, ajustada à idade exata, com marcar, pular, desfazer e repetir.
-6. **Biblioteca:** cadernos em PDF A4 (colorido e econômico) com pré-visualização e download.
-7. **Perfil:** crianças (criar, editar, trocar, excluir com o histórico), narração, movimento reduzido, sair.
+6. **Biblioteca:** cadernos em PDF A4 (colorido e econômico) e bônus, com pré-visualização e download.
+7. **Histórias:** 30 histórias originais para ler na tela (com uma pergunta no caminho) ou imprimir.
+8. **Conquistas:** derivadas do histórico da criança, sem pontos nem ranking, e certificados de participação com o apelido.
+9. **Espaço da Família:** resumo descritivo por criança (atividades, mundos, jornada, recentes, favoritas, certificados) e materiais baixados.
+10. **Perfil:** crianças (criar, editar, trocar, excluir com o histórico), narração, movimento reduzido, sair.
 
-## MVP entregue (Onda 1)
+## Entregue (Ondas 1 e 2)
 
-- 60 atividades completas (10 por mundo, 5 por trilha), com objetivo, passo a passo, materiais, adaptações, dicas por idade, perguntas, segurança e mensagem final.
-- 11 mecânicas reutilizáveis: escolha, padrão, memória, sequência, classificar, labirinto, o que sumiu/mudou, sequência de cores, emoções (aberta), respiração guiada e cartas sorteadas.
+- 180 atividades completas (30 por mundo, 15 por trilha), com objetivo, passo a passo, materiais, adaptações, dicas por idade, perguntas, segurança e mensagem final.
+- 14 mecânicas reutilizáveis: escolha, padrão, memória, sequência (também de memória), classificar, labirinto, o que sumiu/mudou, sequência de cores, emoções (aberta), respiração guiada, cartas sorteadas, associar pares, quebra-cabeça e história ilustrada.
 - Mascote Gênio original em SVG, com 12 expressões, e biblioteca própria de figuras.
-- 4 cadernos (Pequenos Detetives, Meu Mundo de Emoções, Desafios dos Pequenos Gênios, Eu Entendo Meus Sentimentos) + Guia dos Pais.
+- 12 cadernos (2 por mundo, um por trilha) + Guia dos Pais.
+- Bônus em PDF: Calendário dos 30 Dias, 30 Histórias para Ler e Conversar, Baralho das Emoções, 50 Perguntas para Conversar, Quadro das Pequenas Conquistas e Kit Jogo da Memória.
+- Certificados de participação (jornada e cada mundo), gerados sob demanda com o apelido da criança.
+- 14 conquistas derivadas do histórico.
 - Narração pela voz do aparelho (só aparece se houver voz em português).
 - Manifest e ícones para adicionar à tela inicial.
 
-## Fora de escopo nesta onda
+## Fora de escopo por enquanto
 
-- **Onda 2:** completar 180 atividades, os 12 cadernos, os demais bônus (calendário imprimível, baralho das emoções, 50 perguntas, quadro de conquistas, 30 histórias, kit de memória, certificados), conquistas e Espaço da Família completo.
+- **Checkout:** Hotmart já integrada; a decisão entre Hotmart e Wiapy fica para a fase final. Outra plataforma entra como um novo conector no mesmo sistema de liberação de acesso.
 - **Onda 3:** painel administrativo com edição de conteúdo pela tela, modo offline (service worker), auditoria de acessibilidade completa, testes ponta a ponta automatizados no navegador.
 
 ## Requisitos
@@ -60,18 +66,18 @@ Next.js 16 (App Router), TypeScript, Tailwind 4, Drizzle + PostgreSQL, Zod, Pino
 - **Pendente (externo):** credenciais de banco, Resend, Hottok e ID do produto na Hotmart; domínio; nome/CNPJ e e-mail de suporte para Termos e Privacidade (`EMPRESA_*`, `SUPPORT_EMAIL`).
 - **Pendente (jurídico):** revisão dos Termos de uso e da Política de privacidade por um profissional.
 
-## Critérios de aceitação da Onda 1
+## Critérios de aceitação (Ondas 1 e 2)
 
 - Responsável com compra aprovada entra; sem compra, não entra; após reembolso, perde o acesso.
 - Cadastra criança com qualquer idade de 2 a 7; a experiência muda ao trocar de criança.
-- Seis mundos disponíveis; 60 atividades completas; jogos funcionam e podem ser repetidos.
+- Seis mundos disponíveis; 180 atividades completas; jogos funcionam e podem ser repetidos.
 - Jornada de 30 dias funciona por trilha e idade.
 - Cadernos baixam como PDF A4 verdadeiro, sem páginas em branco ou extras.
 - Lint, tipos, testes e build passam (`pnpm check`).
 
 ## Próxima entrega
 
-Onda 2: atividades 61–180, cadernos restantes e bônus, conquistas e Espaço da Família.
+Onda 3: painel administrativo, modo offline, auditoria de acessibilidade e testes E2E. Na fase final, a plataforma de checkout escolhida.
 
 ## Manutenção
 

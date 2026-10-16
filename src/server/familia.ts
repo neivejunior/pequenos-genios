@@ -144,3 +144,19 @@ export async function marcarDia(userId: string, childId: string, dia: number, st
 export async function registrarDownload(userId: string, documentSlug: string, variant: string) {
   await getDb().insert(pdfDownloads).values({ userId, documentSlug, variant });
 }
+
+/** Materiais em PDF baixados pela família, do mais recente para o mais antigo. */
+export async function downloadsRecentes(userId: string, limite = 10) {
+  return getDb().select({ slug: pdfDownloads.documentSlug, versao: pdfDownloads.variant, em: pdfDownloads.createdAt })
+    .from(pdfDownloads).where(eq(pdfDownloads.userId, userId)).orderBy(desc(pdfDownloads.createdAt)).limit(limite);
+}
+
+/** Resumo por criança para o Espaço da Família. Só lê crianças do próprio responsável. */
+export async function resumoDaFamilia(userId: string) {
+  const criancas = await listarCriancas(userId);
+  return Promise.all(criancas.map(async (crianca) => {
+    const [historico, jornada] = await Promise.all([historicoDaCrianca(crianca.id), progressoDaJornada(crianca)]);
+    const diasJornada = [...jornada.dias.values()].filter((s) => s === "concluido").length;
+    return { crianca, historico, diasJornada };
+  }));
+}

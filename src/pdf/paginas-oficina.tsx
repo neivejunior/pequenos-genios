@@ -275,12 +275,12 @@ export function PaginaHistoria({ pagina, ctx }: P<"historia">) {
     <View>
       <Text style={{ fontFamily: "Fredoka", fontWeight: 600, fontSize: 24, color: ctx.tinta === "colorida" ? ctx.cor.forte : "#263449" }}>{pagina.titulo}</Text>
       <View style={{ flexDirection: "row", justifyContent: "center", gap: 18, marginVertical: 14, padding: 10, borderRadius: 18, backgroundColor: fundo(ctx, ctx.cor.claro) }}>
-        {pagina.figuras.map((f, k) => <VetorPdf key={k} desenho={figura(f)} largura={96} tinta={ctx.tinta} />)}
+        {pagina.figuras.map((f, k) => <VetorPdf key={k} desenho={figura(f)} largura={120} tinta={ctx.tinta} />)}
       </View>
-      {pagina.paragrafos.map((p) => <Text key={p} style={{ fontSize: 14, lineHeight: 1.6, marginBottom: 8 }}>{p}</Text>)}
+      {pagina.paragrafos.map((p) => <Text key={p} style={{ fontSize: 15.5, lineHeight: 1.65, marginBottom: 10 }}>{p}</Text>)}
       <View wrap={false} style={{ marginTop: 8, padding: 12, borderRadius: 14, borderWidth: 1.5, borderColor: "#EADFCD" }}>
         <Text style={{ fontFamily: "Fredoka", fontWeight: 600, fontSize: 14, marginBottom: 4 }}>Para conversar</Text>
-        {pagina.perguntas.map((q) => <Text key={q} style={{ fontSize: 12, marginBottom: 2 }}>• {q}</Text>)}
+        {pagina.perguntas.map((q) => <Text key={q} style={{ fontSize: 13, marginBottom: 3 }}>• {q}</Text>)}
         <Text style={{ fontSize: 11.5, marginTop: 6, color: SUAVE }}>{pagina.conversa}</Text>
       </View>
     </View>

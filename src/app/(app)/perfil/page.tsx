@@ -27,7 +27,10 @@ export default async function PerfilPage({ searchParams }: PageProps<"/perfil">)
       <section>
         <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl">Crianças</h2>
-          {criancas.length < MAX_CRIANCAS && <BotaoLink href="/boas-vindas?nova=1" variante="suave">Adicionar criança</BotaoLink>}
+          <div className="flex flex-wrap gap-2">
+            <BotaoLink href="/familia" variante="secundario">Espaço da Família</BotaoLink>
+            {criancas.length < MAX_CRIANCAS && <BotaoLink href="/boas-vindas?nova=1" variante="suave">Adicionar criança</BotaoLink>}
+          </div>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">
           {criancas.map((c) => (

@@ -93,4 +93,20 @@ describe("perfis infantis", () => {
     for (let i = 0; i < 6; i++) await f.criarCrianca(mae, { ...perfil, nickname: `C${i}` });
     await expect(f.criarCrianca(mae, perfil)).rejects.toThrow();
   });
+
+  it("o resumo da família mostra só as crianças e os downloads do próprio responsável", async () => {
+    const id = await f.criarCrianca(mae, perfil);
+    await f.criarCrianca(estranho, { ...perfil, nickname: "Outro" });
+    const slug = (await import("@/content/atividades")).ATIVIDADES[0].slug;
+    await f.registrarConclusao(mae, id, slug);
+    await f.marcarDia(mae, id, 1, "concluido");
+    await f.registrarDownload(mae, "eu-consigo", "colorida");
+    await f.registrarDownload(estranho, "inventores-de-ideias", "colorida");
+
+    const resumo = await f.resumoDaFamilia(mae);
+    expect(resumo.map((r) => r.crianca.nickname)).toEqual(["Maria"]);
+    expect(resumo[0].historico.conclusoes.map((c) => c.slug)).toEqual([slug]);
+    expect(resumo[0].diasJornada).toBe(1);
+    expect((await f.downloadsRecentes(mae)).map((d) => d.slug)).toEqual(["eu-consigo"]);
+  });
 });

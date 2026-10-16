@@ -16,7 +16,7 @@ src/
     boas-vindas/, entrar/, ajuda/, termos/, privacidade/, acesso-encerrado/
   art/                  arte vetorial em dados: mascote Gênio (12 expressões) e figuras
   components/           UI (ui.tsx, cartoes.tsx, navegação), jogos/ (11 mecânicas), atividade/ (player, narração)
-  content/              conteúdo pedagógico: atividades/, mundos, jornada, cadernos/
+  content/              conteúdo pedagógico: atividades/, mundos, jornada, cadernos/ (inclui bônus), historias/, certificados
   db/                   schema Drizzle e conexão única
   lib/                  env, logger, recomendação, utilidades
   pdf/                  documento e layouts de página dos cadernos

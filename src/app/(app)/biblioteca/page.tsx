@@ -63,13 +63,18 @@ export default async function BibliotecaPage({ searchParams }: PageProps<"/bibli
         <div className="flex flex-wrap gap-2">{FORMATOS.map((x) => <Chip key={x.id} ativo={formato === x.id} href={link({ formato: x.id })}>{x.nome}</Chip>)}</div>
       </div>
 
+      <Link href="/historias" className="flex items-center gap-4 rounded-cartao bg-amarelo-claro p-4 shadow-cartao hover:underline">
+        <Mascote expressao="lendo" className="w-16 shrink-0" decorativo />
+        <span><strong className="block text-xl">30 histórias para ler juntos</strong><span className="text-tinta-suave">Na tela, página por página, ou impressas em PDF.</span></span>
+      </Link>
+
       {formato !== "interativo" && (
         <section>
           <h2 className="mb-3 text-2xl">Cadernos e guias em PDF</h2>
           {cadernos.length ? (
             <div className="grid gap-4 md:grid-cols-2">{cadernos.map((c) => <CartaoCaderno key={c.slug} caderno={c} />)}</div>
           ) : (
-            <p className="flex items-center gap-3 rounded-cartao bg-papel p-4 shadow-cartao"><Mascote expressao="lupa" className="w-14" decorativo />Nenhum caderno com esses filtros. Os cadernos de Palavras, Memória, Amizade e Ideias chegam na próxima atualização.</p>
+            <p className="flex items-center gap-3 rounded-cartao bg-papel p-4 shadow-cartao"><Mascote expressao="lupa" className="w-14" decorativo />Nenhum caderno com esses filtros. Tente outra idade ou outro mundo.</p>
           )}
         </section>
       )}

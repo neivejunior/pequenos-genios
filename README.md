@@ -37,4 +37,4 @@ Outros comandos:
 
 ## Próxima entrega
 
-Onda 2: completar as 180 atividades, os 12 cadernos, os bônus e as conquistas.
+Onda 3: painel administrativo, modo offline, auditoria de acessibilidade e testes E2E. Na fase final, a plataforma de checkout (Hotmart ou Wiapy).

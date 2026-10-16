@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import { figuraExiste } from "@/art/figuras";
 import { ATIVIDADES } from "@/content/atividades";
 import { CADERNOS, cadernoPorSlug, type PaginaCaderno } from "@/content/cadernos";
+import { CERTIFICADOS, nomeParaCertificado } from "@/content/certificados";
+import { DocumentoCertificado } from "./certificado";
 import { DocumentoCaderno } from "./documento";
 import { registrarFontes } from "./estilos";
 
@@ -51,4 +53,20 @@ describe("cadernos em PDF", () => {
       expect(buf.toString("latin1")).toMatch(/\/MediaBox \[0 0 595\.28\d* 841\.89\d*\]/);
     },
   );
+});
+
+describe("certificados", () => {
+  it("limpa o nome antes de imprimir", () => {
+    expect(nomeParaCertificado("  Ana\u0000   Clara  ")).toBe("Ana Clara");
+    expect(nomeParaCertificado("<b>Léo</b>")).toBe("bLéo/b");
+    expect(nomeParaCertificado("x".repeat(50))).toHaveLength(30);
+  });
+
+  it.each(CERTIFICADOS.map((c) => [c.tipo, c] as const))("%s gera uma página A4 deitada", async (_, certificado) => {
+    registrarFontes();
+    const doc = createElement(DocumentoCertificado, { certificado, nome: "Ana Clara", data: new Date("2026-10-16T12:00:00Z") }) as unknown as ReactElement<DocumentProps>;
+    const buf = await renderToBuffer(doc);
+    expect(paginasNoPdf(buf)).toBe(1);
+    expect(buf.toString("latin1")).toMatch(/\/MediaBox \[0 0 841\.89\d* 595\.28\d*\]/);
+  });
 });

@@ -76,7 +76,7 @@ export function CapaCaderno({ caderno, className }: { caderno: Caderno; classNam
     <div className={cn("relative flex aspect-[210/297] flex-col overflow-hidden rounded-peca p-3 shadow-cartao", className)} style={{ background: cor.claro }} aria-hidden>
       <span className="absolute -right-6 -bottom-8 size-28 rounded-full" style={{ background: cor.base, opacity: 0.55 }} />
       <span className="text-[0.65rem] font-bold" style={{ color: cor.forte }}>Pequenos Gênios</span>
-      <span className="titulo mt-1 text-base leading-tight" style={{ color: cor.forte }}>{caderno.titulo}</span>
+      <span className="titulo mt-1 text-base leading-tight [overflow-wrap:anywhere] [hyphens:auto]" lang="pt-BR" style={{ color: cor.forte }}>{caderno.titulo}</span>
       <Mascote expressao={caderno.tipo === "bonus" ? "lendo" : caderno.mundo === "emocoes" ? "empatia" : "lupa"} decorativo className="relative mt-auto w-3/4 self-center" />
     </div>
   );
@@ -92,7 +92,7 @@ export function CartaoCaderno({ caderno }: { caderno: Caderno }) {
         <span className="titulo text-lg leading-snug">{caderno.titulo}</span>
         <span className="mt-1 line-clamp-3 text-sm text-tinta-suave">{caderno.descricao}</span>
         <span className="mt-auto pt-2 text-sm font-bold text-azul-forte">
-          {caderno.tipo === "bonus" ? "Guia em PDF" : `${quantidadeDeAtividades(caderno)} atividades em PDF`}
+          {caderno.tipo === "bonus" ? "Bônus em PDF" : `${quantidadeDeAtividades(caderno)} atividades em PDF`}
         </span>
       </span>
     </Link>

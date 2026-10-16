@@ -38,7 +38,7 @@ export default async function InicioPage() {
   const continuar = [...new Set([...historico.favoritos, ...historico.conclusoes.map((c) => c.slug)])]
     .map(atividadePorSlug).filter((a) => a !== undefined).slice(0, 4);
   const concluidas = new Set(historico.conclusoes.map((c) => c.slug));
-  const cadernos = CADERNOS.filter((c) => c.trilha === trilha || c.trilha === "todas");
+  const cadernos = CADERNOS.filter((c) => c.trilha === trilha);
   const dica = sugestaoDeEquilibrio(historico);
 
   return (
@@ -80,6 +80,19 @@ export default async function InicioPage() {
           </BotaoLink>
         </div>
       </section>
+
+      <nav aria-label="Atalhos da família" className="grid gap-3 sm:grid-cols-3">
+        {[
+          { href: "/conquistas", titulo: `Conquistas de ${crianca.nickname}`, texto: "O que vocês já viveram juntos", expressao: "estrela" as const },
+          { href: "/historias", titulo: "Histórias", texto: "30 histórias para ler juntos", expressao: "lendo" as const },
+          { href: "/familia", titulo: "Espaço da Família", texto: "Resumo de cada criança", expressao: "empatia" as const },
+        ].map((x) => (
+          <Link key={x.href} href={x.href} className="flex items-center gap-3 rounded-cartao bg-papel p-4 shadow-cartao hover:-translate-y-0.5">
+            <Mascote expressao={x.expressao} className="w-12 shrink-0" decorativo />
+            <span><strong className="block">{x.titulo}</strong><span className="text-sm text-tinta-suave">{x.texto}</span></span>
+          </Link>
+        ))}
+      </nav>
 
       {dica && <p className="rounded-cartao border-2 border-dashed border-linha bg-papel p-4 font-semibold">{dica}</p>}
 

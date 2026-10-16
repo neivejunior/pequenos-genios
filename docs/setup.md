@@ -39,7 +39,7 @@
 | Testes | Validado | 8 arquivos, 125 testes passando (PGlite em memória com migrations reais) |
 | Build de produção sem credenciais | Validado | `next build`: 23 rotas |
 | Produção sem banco | Validado | `next start`: `/entrar` 200, `/inicio` → `/entrar`, webhook sem Hottok 503, PDF sem sessão 401, manifest 200 |
-| Fluxos no navegador (390 px e 1280 px) | Validado em desenvolvimento | Login, boas-vindas, início, 60 atividades abertas sem erro de console, partida completa com registro, jornada, perfil, biblioteca |
+| Fluxos no navegador (390 px e 1280 px) | Validado em desenvolvimento | Login, boas-vindas, início, 180 atividades abertas sem erro de console, histórias, conquistas, Espaço da Família, certificado (200 com sessão, 404 para criança de outra família), partida completa com registro, jornada, perfil, biblioteca |
 | PDFs | Validado | 9 arquivos A4 gerados e revisados visualmente; teste de contagem de páginas |
 | Envio de e-mail (Resend) | Configurado sem execução | Pendente: `RESEND_API_KEY` e domínio verificado |
 | Webhook Hotmart real | Configurado sem execução | Pendente: Hottok e teste pelo painel da Hotmart |
@@ -51,5 +51,5 @@
 
 - Credenciais externas: banco, Resend, Hotmart, domínio, dados da empresa (ver `docs/implantacao.md`).
 - Revisão jurídica de Termos e Privacidade.
-- Onda 2: atividades 61–180, cadernos restantes, bônus, conquistas, Espaço da Família.
 - Onda 3: painel administrativo, modo offline, auditoria de acessibilidade e testes E2E automatizados.
+- Fase final: escolher a plataforma de checkout (Hotmart já integrada; Wiapy em avaliação).

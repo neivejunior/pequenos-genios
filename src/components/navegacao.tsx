@@ -22,6 +22,7 @@ export const ITENS_NAV = [
 
 function ativo(pathname: string, href: string) {
   if (href === "/atividades") return pathname.startsWith("/atividades") || pathname.startsWith("/mundos");
+  if (href === "/biblioteca") return pathname.startsWith("/biblioteca") || pathname.startsWith("/historias");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

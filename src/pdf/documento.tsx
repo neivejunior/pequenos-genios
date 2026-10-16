@@ -113,8 +113,12 @@ export function DocumentoCaderno({ caderno, tinta }: { caderno: Caderno; tinta: 
           <VetorPdf desenho={genioDrawing("comemorando")} largura={240} tinta={tinta} />
           <Text style={[s.titulo, { textAlign: "center", marginTop: 20, color: tituloCor, maxWidth: 440 }]}>{caderno.despedida}</Text>
         </View>
-        <Text style={[s.subtitulo, { marginTop: 36 }]}>Para continuar brincando</Text>
-        <Lista itens={caderno.continuidade} />
+        {caderno.continuidade.length > 0 && (
+          <>
+            <Text style={[s.subtitulo, { marginTop: 36 }]}>Para continuar brincando</Text>
+            <Lista itens={caderno.continuidade} />
+          </>
+        )}
         <Rodape caderno={caderno} />
       </Page>
     </Document>
