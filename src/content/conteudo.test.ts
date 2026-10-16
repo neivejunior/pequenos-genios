@@ -42,14 +42,22 @@ function labirintoTemSaida(grade: string[]) {
 }
 
 describe("catálogo de atividades", () => {
-  it("tem 60 atividades com slugs únicos, 10 por mundo e 5 por trilha", () => {
-    expect(ATIVIDADES).toHaveLength(60);
-    expect(new Set(ATIVIDADES.map((a) => a.slug)).size).toBe(60);
+  it("tem 180 atividades com slugs e títulos únicos, 30 por mundo e 15 por trilha", () => {
+    expect(ATIVIDADES).toHaveLength(180);
+    expect(new Set(ATIVIDADES.map((a) => a.slug)).size).toBe(180);
     for (const mundo of MUNDOS) {
       const doMundo = ATIVIDADES.filter((a) => a.mundo === mundo.slug);
-      expect(doMundo, mundo.slug).toHaveLength(10);
-      expect(doMundo.filter((a) => a.trilha === "exploradores"), mundo.slug).toHaveLength(5);
+      expect(doMundo, mundo.slug).toHaveLength(30);
+      expect(doMundo.filter((a) => a.trilha === "exploradores"), mundo.slug).toHaveLength(15);
+      expect(new Set(doMundo.map((a) => a.titulo)).size, mundo.slug).toBe(30);
     }
+  });
+
+  it("tem variedade real de mecânicas e de formatos", () => {
+    const mecanicas = new Set(ATIVIDADES.map((a) => a.jogo?.tipo).filter(Boolean));
+    expect(mecanicas.size).toBeGreaterThanOrEqual(14);
+    expect(ATIVIDADES.filter((a) => a.formatos.includes("tela")).length).toBeGreaterThanOrEqual(60);
+    expect(ATIVIDADES.filter((a) => !a.formatos.includes("tela")).length).toBeGreaterThanOrEqual(60);
   });
 
   it.each(ATIVIDADES.map((a) => [a.slug, a] as const))("%s está completa e coerente", (_, a) => {
