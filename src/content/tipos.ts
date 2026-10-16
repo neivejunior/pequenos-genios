@@ -26,7 +26,7 @@ export type Jogo =
       rodadas: { pergunta: string; opcoes: FiguraRef[]; certa: number; dica?: string; tamanhos?: number[]; modelo?: FiguraRef }[];
       rodadasPorIdade?: PorIdade<number>;
     }
-  | { tipo: "sequencia"; rodadas: { pergunta: string; itens: FiguraRef[] }[]; rodadasPorIdade?: PorIdade<number> }
+  | { tipo: "sequencia"; rodadas: { pergunta: string; itens: FiguraRef[] }[]; rodadasPorIdade?: PorIdade<number>; memorizar?: boolean }
   | { tipo: "classificar"; pergunta: string; grupos: { nome: string; figura: FiguraRef }[]; itens: { figura: FiguraRef; grupo: number }[] }
   | { tipo: "padrao"; rodadas: { sequencia: FiguraRef[]; opcoes: FiguraRef[]; certa: number }[]; rodadasPorIdade?: PorIdade<number> }
   | { tipo: "labirinto"; personagem: FiguraRef; chegada: FiguraRef; grades: string[][]; gradesPorIdade?: PorIdade<number> }

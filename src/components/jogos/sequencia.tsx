@@ -23,6 +23,7 @@ export function JogoSequencia({ jogo, idade, aoTerminar }: PropsJogo<J>) {
   }, [r]);
   const [fila, setFila] = useState<number[]>([]);
   const [resultado, setResultado] = useState<"certo" | "revisar" | null>(null);
+  const [observando, setObservando] = useState(Boolean(jogo.memorizar));
   const { fala, dizer, limpar } = useFalaDoGenio();
   const { falar } = useNarracao();
 
@@ -51,7 +52,7 @@ export function JogoSequencia({ jogo, idade, aoTerminar }: PropsJogo<J>) {
 
   const proxima = () => {
     if (i + 1 >= rodadas.length) return aoTerminar();
-    setI(i + 1); setFila([]); setResultado(null); limpar();
+    setI(i + 1); setFila([]); setResultado(null); setObservando(Boolean(jogo.memorizar)); limpar();
   };
 
   return (
@@ -62,6 +63,18 @@ export function JogoSequencia({ jogo, idade, aoTerminar }: PropsJogo<J>) {
         <BotaoOuvir texto={r.pergunta} />
       </div>
 
+      {observando && (
+        <div className="space-y-4">
+          <p className="font-bold">Guarde esta ordem na cabeça. Depois ela some!</p>
+          <ol className="grid gap-2 sm:gap-3" style={{ gridTemplateColumns: `repeat(${r.itens.length}, minmax(0, 1fr))` }} aria-label="Ordem para memorizar">
+            {r.itens.map((ref, k) => (
+              <li key={k} className="rounded-cartao bg-papel p-2 shadow-cartao"><Figura refFigura={ref} /></li>
+            ))}
+          </ol>
+          <button type="button" onClick={() => setObservando(false)} className="botao-peca min-h-14 w-full rounded-full bg-azul-botao px-6 text-lg font-bold text-white [--sombra-peca:#1f5aa3]">Já guardei!</button>
+        </div>
+      )}
+      {!observando && <>
       <ol className="grid gap-2 sm:gap-3" style={{ gridTemplateColumns: `repeat(${r.itens.length}, minmax(0, 1fr))` }} aria-label="Sua fila">
         {r.itens.map((_, pos) => {
           const k = fila[pos];
@@ -96,7 +109,8 @@ export function JogoSequencia({ jogo, idade, aoTerminar }: PropsJogo<J>) {
         </div>
       )}
 
-      <BalaoGenio fala={fala} padrao="Toque nas figuras na ordem em que acontecem." />
+      </>}
+      <BalaoGenio fala={fala} padrao={observando ? "Diga os nomes em voz alta, na ordem." : "Toque nas figuras na ordem certa."} />
       {resultado === "certo" && (
         <button type="button" onClick={proxima} className="botao-peca min-h-14 w-full rounded-full bg-verde-forte px-6 text-lg font-bold text-white [--sombra-peca:#145c3d]">
           {i + 1 >= rodadas.length ? "Terminar" : "Próximo desafio"}
