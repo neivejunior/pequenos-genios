@@ -34,7 +34,17 @@ export type Jogo =
   | { tipo: "cores"; cores: Cor[]; maximo: PorIdade<number> }
   | { tipo: "emocoes"; pergunta: string; opcoes: Emocao[]; multipla?: boolean; conversa: string[] }
   | { tipo: "respiracao"; ciclos: number; imagem: "balao" | "flor" }
-  | { tipo: "cartas"; titulo: string; cartas: string[] };
+  | { tipo: "cartas"; titulo: string; cartas: string[] }
+  | { tipo: "associar"; pergunta: string; pares: [FiguraRef, FiguraRef][]; paresPorIdade?: PorIdade<number> }
+  | { tipo: "quebracabeca"; figuras: FiguraRef[]; grade: PorIdade<2 | 3> }
+  | { tipo: "historia"; titulo: string; paginas: PaginaHistoria[] };
+
+export type PaginaHistoria = {
+  texto: string;
+  figuras: FiguraRef[];
+  /** Pergunta opcional. Sem `certa`, qualquer resposta vale (pergunta de opinião). */
+  pergunta?: { texto: string; opcoes: FiguraRef[]; certa?: number };
+};
 
 export type Atividade = {
   slug: string;

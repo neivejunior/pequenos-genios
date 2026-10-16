@@ -1,7 +1,8 @@
 import { ANIMAIS } from "./figuras-animais";
+import { EXTRAS, NOMES_EXTRAS } from "./figuras-extras";
 import { CORES, EMOCAO_NOME, FORMA_NOME, forma, mancha, rosto, type Cor, type Emocao, type Forma } from "./figuras-formas";
 import { OBJETOS } from "./figuras-objetos";
-import type { Drawing } from "./vector";
+import type { Drawing, V } from "./vector";
 
 /**
  * Referência a uma figura, em texto, para que as atividades fiquem em dados:
@@ -70,9 +71,22 @@ export function figura(ref: FiguraRef): Drawing {
   if (tipo === "forma") return { viewBox: "0 0 100 100", shapes: forma(a as Forma, (b ?? "azul") as Cor) };
   if (tipo === "cor") return { viewBox: "0 0 100 100", shapes: mancha(a as Cor) };
   if (tipo === "emocao") return { viewBox: "0 0 100 100", shapes: rosto(a as Emocao) };
-  const shapes = ANIMAIS[ref] ?? OBJETOS[ref];
+  if (tipo === "sombra") return { viewBox: "0 0 100 100", shapes: silhueta(figura(ref.slice(7)).shapes) };
+  const shapes = ANIMAIS[ref] ?? OBJETOS[ref] ?? EXTRAS[ref];
   if (!shapes) throw new Error(`Figura desconhecida: ${ref}`);
   return { viewBox: "0 0 100 100", shapes };
+}
+
+const SOMBRA = "#3D4A5C";
+
+/** Silhueta escura de uma figura, para jogos de sombra. */
+function silhueta(shapes: V[]): V[] {
+  return shapes.flatMap((s): V[] => {
+    if (s.t === "g") return [{ ...s, children: silhueta(s.children) }];
+    if (s.op !== undefined && s.op < 1) return [];
+    const preenchida = s.fill && s.fill !== "none";
+    return [{ ...s, fill: preenchida ? SOMBRA : "none", stroke: s.stroke ? SOMBRA : undefined }];
+  });
 }
 
 const NUMEROS = ["zero", "um", "dois", "três", "quatro", "cinco", "seis"];
@@ -80,6 +94,7 @@ const NUMEROS = ["zero", "um", "dois", "três", "quatro", "cinco", "seis"];
 export function figuraNome(ref: FiguraRef): string {
   const [tipo, a, b] = ref.split(":");
   if (tipo === "dado") return `dado com ${NUMEROS[Number(a)]}`;
+  if (tipo === "sombra") return `sombra de ${figuraNome(ref.slice(7))}`;
   if (tipo === "grupo") {
     const { inner, n } = parseGrupo(ref);
     return `${NUMEROS[n]} desenhos de ${figuraNome(inner)}`;
@@ -87,7 +102,7 @@ export function figuraNome(ref: FiguraRef): string {
   if (tipo === "forma") return b ? `${FORMA_NOME[a as Forma]} ${CORES[b as Cor].nome}` : FORMA_NOME[a as Forma];
   if (tipo === "cor") return CORES[a as Cor].nome;
   if (tipo === "emocao") return `carinha de ${EMOCAO_NOME[a as Emocao]}`;
-  return NOMES[ref] ?? ref;
+  return NOMES[ref] ?? NOMES_EXTRAS[ref] ?? ref;
 }
 
 export function figuraExiste(ref: FiguraRef): boolean {
@@ -95,6 +110,7 @@ export function figuraExiste(ref: FiguraRef): boolean {
     figura(ref);
     const [tipo, a, b] = ref.split(":");
     if (tipo === "dado") return Number(a) >= 1 && Number(a) <= 6;
+    if (tipo === "sombra") return figuraExiste(ref.slice(7));
     if (tipo === "grupo") {
       const { inner, n } = parseGrupo(ref);
       return figuraExiste(inner) && n >= 1 && n <= 6;
@@ -108,4 +124,4 @@ export function figuraExiste(ref: FiguraRef): boolean {
   }
 }
 
-export const TODAS_AS_FIGURAS: FiguraRef[] = [...Object.keys(ANIMAIS), ...Object.keys(OBJETOS)];
+export const TODAS_AS_FIGURAS: FiguraRef[] = [...Object.keys(ANIMAIS), ...Object.keys(OBJETOS), ...Object.keys(EXTRAS)];

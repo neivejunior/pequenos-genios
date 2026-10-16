@@ -14,6 +14,9 @@ function figurasDoJogo(jogo: Jogo): string[] {
     case "padrao": return jogo.rodadas.flatMap((r) => [...r.sequencia, ...r.opcoes]);
     case "labirinto": return [jogo.personagem, jogo.chegada];
     case "sumiu": return jogo.figuras;
+    case "associar": return jogo.pares.flat();
+    case "quebracabeca": return jogo.figuras;
+    case "historia": return jogo.paginas.flatMap((p) => [...p.figuras, ...(p.pergunta?.opcoes ?? [])]);
     default: return [];
   }
 }

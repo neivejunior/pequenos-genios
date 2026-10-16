@@ -20,6 +20,9 @@ export function iconeDaAtividade(a: Atividade): FiguraRef {
   if (j?.tipo === "cores") return "cor:vermelho";
   if (j?.tipo === "emocoes") return `emocao:${j.opcoes[0]}`;
   if (j?.tipo === "respiracao") return j.imagem === "flor" ? "flor" : "balao";
+  if (j?.tipo === "associar") return j.pares[0][0];
+  if (j?.tipo === "quebracabeca") return j.figuras[0];
+  if (j?.tipo === "historia") return j.paginas[0].figuras[0];
   return MUNDO_POR_SLUG[a.mundo].icone;
 }
 

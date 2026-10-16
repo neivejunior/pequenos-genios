@@ -2,7 +2,10 @@
 
 import type { Jogo } from "@/content/tipos";
 import { JogoCartas, JogoEmocoes, JogoRespiracao } from "./abertos";
+import { JogoAssociar } from "./associar";
 import { JogoClassificar } from "./classificar";
+import { JogoHistoria } from "./historia";
+import { JogoQuebraCabeca } from "./quebracabeca";
 import { JogoCores } from "./cores";
 import { JogoEscolha } from "./escolha";
 import { JogoLabirinto } from "./labirinto";
@@ -26,5 +29,8 @@ export function JogoInterativo({ jogo, idade, aoTerminar }: { jogo: Jogo; idade:
     case "emocoes": return <JogoEmocoes jogo={jogo} {...p} />;
     case "respiracao": return <JogoRespiracao jogo={jogo} {...p} />;
     case "cartas": return <JogoCartas jogo={jogo} {...p} />;
+    case "associar": return <JogoAssociar jogo={jogo} {...p} />;
+    case "quebracabeca": return <JogoQuebraCabeca jogo={jogo} {...p} />;
+    case "historia": return <JogoHistoria jogo={jogo} aoTerminar={aoTerminar} />;
   }
 }
