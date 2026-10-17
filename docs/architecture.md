@@ -12,7 +12,7 @@ src/
     (app)/              área logada com navegação: inicio, atividades, mundos, jornada, biblioteca, perfil
     acoes/              Server Actions (auth.ts, familia.ts)
     api/pdf/[slug]      gera o PDF do caderno (sessão obrigatória)
-    api/webhooks/hotmart  recebe eventos da Hotmart
+    api/webhooks/wiapy    recebe eventos da Wiapy
     boas-vindas/, entrar/, ajuda/, termos/, privacidade/, acesso-encerrado/
   art/                  arte vetorial em dados: mascote Gênio (12 expressões) e figuras
   components/           UI (ui.tsx, cartoes.tsx, navegação), jogos/ (11 mecânicas), atividade/ (player, narração)
@@ -20,7 +20,7 @@ src/
   db/                   schema Drizzle e conexão única
   lib/                  env, logger, recomendação, utilidades
   pdf/                  documento e layouts de página dos cadernos
-  server/               auth, sessão, acesso, Hotmart, família (camada de dados)
+  server/               auth, sessão, acesso, Wiapy, família (camada de dados)
 drizzle/                SQL versionado
 scripts/                banco local, liberar acesso, exportar PDFs, verificação das regras de lint
 ```
@@ -35,7 +35,7 @@ scripts/                banco local, liberar acesso, exportar PDFs, verificaçã
 
 ### Acesso
 
-1. Hotmart → `POST /api/webhooks/hotmart` com Hottok (cabeçalho `X-HOTMART-HOTTOK`, ou `hottok` no corpo). Comparação em tempo constante. Evento registrado em `webhook_events` (único por `event_id`) dentro de uma transação com `orders` e `access_entitlements`.
+1. Wiapy → `POST /api/webhooks/wiapy` com o token no cabeçalho `Authorization` (`WIAPY_TOKEN`). Comparação em tempo constante. Evento registrado em `webhook_events` (único por pagamento + status); um pedido por produto da compra (order bump libera cada produto ligado no admin) dentro de uma transação com `orders` e `access_entitlements`.
 2. `/entrar`: pede link. Limite de 5 pedidos por e-mail e 20 por IP a cada 15 minutos (chaves com hash). Resposta igual para quem tem ou não acesso.
 3. Link (20 min, uso único, só o hash fica no banco) abre `/entrar/verificar`; a entrada só acontece no clique do botão (protege contra leitores de e-mail que visitam links).
 4. Sessão: cookie `pg_sessao` httpOnly, SameSite=Lax, Secure em produção, 30 dias; só o hash no banco. Cada requisição reconfere se o acesso continua ativo; revogado → `/acesso-encerrado`.

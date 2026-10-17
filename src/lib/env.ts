@@ -32,12 +32,9 @@ export function getAdminEmails() {
   return parseEnv("ADMIN_EMAILS", process.env.ADMIN_EMAILS, listSchema);
 }
 
-export function getHotmartProductIds() {
-  return parseEnv("HOTMART_PRODUCT_IDS", process.env.HOTMART_PRODUCT_IDS, listSchema);
-}
-
-export function getHotmartHottok() {
-  const value = process.env.HOTMART_HOTTOK;
+/** Token que a Wiapy envia no cabeçalho Authorization dos webhooks. */
+export function getWiapyToken() {
+  const value = process.env.WIAPY_TOKEN?.trim();
   return value && value.length >= 8 ? value : null;
 }
 

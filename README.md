@@ -1,6 +1,6 @@
 # Pequenos Gênios
 
-Plataforma de atividades educativas para crianças de 2 a 7 anos, usada pelos pais. Pagamento único na Hotmart, acesso por link no e-mail, jogos na tela, brincadeiras guiadas, jornada de 30 dias e cadernos em PDF.
+Plataforma de atividades educativas para crianças de 2 a 7 anos, usada pelos pais. Pagamento único na Wiapy, acesso por link no e-mail, jogos na tela, brincadeiras guiadas, jornada de 30 dias e cadernos em PDF.
 
 ## Executar
 
@@ -27,7 +27,7 @@ Outros comandos:
 ## Documentação
 
 - [Produto e escopo](PRODUCT.md)
-- [Como colocar no ar (Supabase, Vercel, Hotmart, Resend)](docs/implantacao.md)
+- [Como colocar no ar (Supabase, Vercel, Wiapy, Resend)](docs/implantacao.md)
 - [Preparação local](docs/onboarding.md)
 - [Estrutura e decisões técnicas](docs/architecture.md)
 - [Design e acessibilidade](docs/design.md)
@@ -37,4 +37,4 @@ Outros comandos:
 
 ## Próxima entrega
 
-Onda 3: painel administrativo, modo offline, auditoria de acessibilidade e testes E2E. Na fase final, a plataforma de checkout (Hotmart ou Wiapy).
+Onda 3: painel administrativo, modo offline, auditoria de acessibilidade e testes E2E. Checkout pela Wiapy.

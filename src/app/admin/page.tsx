@@ -10,8 +10,8 @@ import { requireAdmin } from "@/server/session";
 export const metadata: Metadata = { title: "Admin" };
 
 const STATUS: Record<string, string> = {
-  approved: "Aprovado", complete: "Concluído", refunded: "Reembolsado", chargeback: "Chargeback", canceled: "Cancelado",
-  billet_printed: "Aguardando pagamento", expired: "Expirado", delayed: "Atrasado",
+  paid: "Pago", unpaid: "Aguardando pagamento", credit_card_declined: "Cartão recusado",
+  refunded: "Reembolsado", chargedback: "Chargeback",
 };
 const data = (d: Date) => d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
 
@@ -36,12 +36,12 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-xl">{p.name}</h2>
                   <Etiqueta>{p.enabled ? "Publicado" : "Oculto"}</Etiqueta>
-                  <Etiqueta cor={checkoutConfigurado(p) && p.hotmartProductId ? "#1D7A52" : "#8A5A00"} fundo={checkoutConfigurado(p) && p.hotmartProductId ? "#E2F6EC" : "#FFF3D1"}>
-                    {checkoutConfigurado(p) && p.hotmartProductId ? "Checkout configurado" : "Checkout pendente"}
+                  <Etiqueta cor={checkoutConfigurado(p) && p.wiapyProductId ? "#1D7A52" : "#8A5A00"} fundo={checkoutConfigurado(p) && p.wiapyProductId ? "#E2F6EC" : "#FFF3D1"}>
+                    {checkoutConfigurado(p) && p.wiapyProductId ? "Checkout configurado" : "Checkout pendente"}
                   </Etiqueta>
                 </div>
                 <p className="text-sm text-tinta-suave">SKU {p.sku} · preço exibido {precoEmReais(p.priceCents)}</p>
-                {divergente && <p role="alert" className="text-sm font-bold text-coral-forte">Atenção: a última compra aprovada pagou {precoEmReais(m.ultimoValorPago!)}. Confira o preço na Hotmart e o preço exibido.</p>}
+                {divergente && <p role="alert" className="text-sm font-bold text-coral-forte">Atenção: a última compra aprovada pagou {precoEmReais(m.ultimoValorPago!)}. Confira o preço na Wiapy e o preço exibido.</p>}
                 <dl className="grid grid-cols-3 gap-2 text-center text-sm">
                   <div className="rounded-2xl bg-creme p-2"><dt>Cliques</dt><dd className="titulo text-xl">{m?.cliques ?? 0}</dd></div>
                   <div className="rounded-2xl bg-creme p-2"><dt>Compras pelo app</dt><dd className="titulo text-xl">{m?.comprasDoApp ?? 0}</dd></div>
@@ -74,7 +74,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
               </tbody>
             </table>
           </div>
-        ) : <p className="text-tinta-suave">Nenhuma compra recebida ainda. Elas aparecem aqui quando a Hotmart enviar o webhook.</p>}
+        ) : <p className="text-tinta-suave">Nenhuma compra recebida ainda. Elas aparecem aqui quando a Wiapy enviar o webhook.</p>}
       </section>
 
       <section id="permissoes">
@@ -105,7 +105,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           </label>
           <Botao type="submit">Conceder acesso</Botao>
         </form>
-        <p className="mt-2 text-sm text-tinta-suave">Use para compras feitas com outro e-mail, presentes ou suporte. Compras pela Hotmart são liberadas e revogadas automaticamente.</p>
+        <p className="mt-2 text-sm text-tinta-suave">Use para compras feitas com outro e-mail, presentes ou suporte. Compras pela Wiapy são liberadas e revogadas automaticamente.</p>
       </section>
     </div>
   );

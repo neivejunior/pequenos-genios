@@ -1,4 +1,4 @@
-import { handleHotmartWebhook } from "@/server/hotmart";
+import { handleWiapyWebhook } from "@/server/wiapy";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -11,6 +11,6 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ ok: false }, { status: 400 });
   }
-  const result = await handleHotmartWebhook(request.headers.get("x-hotmart-hottok"), body);
+  const result = await handleWiapyWebhook(request.headers.get("authorization"), body);
   return Response.json({ ok: result.httpStatus === 200, outcome: result.outcome }, { status: result.httpStatus });
 }

@@ -16,11 +16,11 @@ O produto oferece oportunidades de brincar e praticar habilidades. **Não** mede
 
 ## Modelo de negócio
 
-Pagamento único de R$27 na Hotmart. O webhook da Hotmart libera o acesso; reembolso, estorno ou cancelamento revogam. Sem assinatura, sem anúncios, sem bloqueio de conteúdo incluído.
+Pagamento único de R$27 na Wiapy. O webhook da Wiapy libera o acesso; reembolso ou chargeback revogam. Sem assinatura, sem anúncios, sem bloqueio de conteúdo incluído.
 
 ## Fluxos (Ondas 1 e 2)
 
-1. **Acesso:** compra aprovada na Hotmart → webhook validado libera o e-mail → responsável pede o link em `/entrar` → confirma em `/entrar/verificar` → sessão de 30 dias.
+1. **Acesso:** compra aprovada na Wiapy → webhook validado libera o e-mail → responsável pede o link em `/entrar` → confirma em `/entrar/verificar` → sessão de 30 dias.
 2. **Boas-vindas:** 6 telas (boas-vindas, apelido, idade 2–7, habilidades, tempo, pronto). A idade define a trilha: Pequenos Exploradores (2–4) ou Grandes Descobridores (5–7).
 3. **Início:** missão de hoje, jornada, seis mundos, sugestões, continuar de onde parou, cadernos.
 4. **Atividade:** apresentação → instruções → jogo (ou passo a passo guiado) → conclusão com registro no histórico.
@@ -52,7 +52,7 @@ Pagamento único de R$27 na Hotmart. O webhook da Hotmart libera o acesso; reemb
   - `little_geniuses` (R$97, 8 mundos de inglês).
 - **Universos de Aprendizagem** (`/universos`): quatro cards com estado liberado, bloqueado, aguardando pagamento ou pagamento não aprovado.
 - **Apresentação** (`/universos/<slug>/conhecer`): benefícios, o que inclui, prévias, preço e botão para o checkout externo. Antes, a confirmação de um adulto (uma multiplicação), válida por 30 minutos.
-- **Desbloqueio:** intenção de compra registrada e enviada no `sck` → webhook da Hotmart com Hottok → libera só aquele SKU → "Novo universo desbloqueado!" com o Gênio comemorando e "COMEÇAR A EXPLORAR".
+- **Desbloqueio:** intenção de compra registrada e enviada no `utm_content` do link → webhook da Wiapy com token → libera só aquele SKU → "Novo universo desbloqueado!" com o Gênio comemorando e "COMEÇAR A EXPLORAR".
 - Os universos usam os perfis já cadastrados; o progresso fica separado por produto (`universe_progress`).
 - **Descubra Novos Universos:** uma sugestão discreta no Espaço da Família, marcada como comercial, com "Agora não" (some por 7 dias). Nada de anúncios durante as atividades.
 - **Admin** (`/admin`): editar nome, frase, descrição, preço exibido, imagem, ID e link de checkout e publicação; ver compras, permissões e métricas de 30 dias (cliques, compras pelo app, conversão, reembolsos, acessos ativos); conceder e revogar acesso manual. Avisa quando o valor pago difere do preço exibido.
@@ -62,7 +62,7 @@ Pagamento único de R$27 na Hotmart. O webhook da Hotmart libera o acesso; reemb
 ## Fora de escopo por enquanto
 
 - **Edição de atividades pela tela** no admin (hoje o conteúdo é publicado com o app).
-- **Checkout:** Hotmart já integrada; a decisão entre Hotmart e Wiapy fica para a fase final. Outra plataforma entra como um novo conector no mesmo sistema de liberação de acesso.
+- **Checkout:** Wiapy (escolhida pelas taxas menores; substituiu a Hotmart). Outra plataforma entra como um novo conector no mesmo sistema de liberação de acesso.
 - **Onda 3:** painel administrativo com edição de conteúdo pela tela, modo offline (service worker), auditoria de acessibilidade completa, testes ponta a ponta automatizados no navegador.
 
 ## Requisitos
@@ -70,7 +70,7 @@ Pagamento único de R$27 na Hotmart. O webhook da Hotmart libera o acesso; reemb
 - Português do Brasil, celular primeiro, funcionando em tablet e desktop.
 - LGPD e melhor interesse da criança: coleta mínima, sem foto, sem nome completo, sem microfone/câmera, sem anúncios, sem perfis psicológicos; exclusão do perfil apaga o histórico.
 - Feedback sempre encorajador; nada de rankings, comparações, culpa por ausência ou bloqueio por erro.
-- Acesso só por confirmação do servidor da Hotmart (nunca por parâmetro de URL ou página de obrigado).
+- Acesso só por confirmação do servidor da Wiapy (nunca por parâmetro de URL ou página de obrigado).
 
 ## Restrições e decisões técnicas
 
@@ -80,7 +80,7 @@ Next.js 16 (App Router), TypeScript, Tailwind 4, Drizzle + PostgreSQL, Zod, Pino
 
 - **Hipótese:** Supabase (ou outro PostgreSQL) para o banco e Vercel para hospedagem. Reversível: qualquer PostgreSQL e host Node servem.
 - **Hipótese:** login por link no e-mail via Resend. Sem `RESEND_API_KEY`, em produção o login não envia e-mail (não finge que enviou).
-- **Pendente (externo):** credenciais de banco, Resend, Hottok e ID do produto na Hotmart; domínio; nome/CNPJ e e-mail de suporte para Termos e Privacidade (`EMPRESA_*`, `SUPPORT_EMAIL`).
+- **Pendente (externo):** credenciais de banco, Resend, token do webhook e ID de cada produto na Wiapy; domínio; nome/CNPJ e e-mail de suporte para Termos e Privacidade (`EMPRESA_*`, `SUPPORT_EMAIL`).
 - **Pendente (jurídico):** revisão dos Termos de uso e da Política de privacidade por um profissional.
 
 ## Critérios de aceitação (Ondas 1 e 2)

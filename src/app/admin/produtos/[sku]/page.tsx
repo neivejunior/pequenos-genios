@@ -26,7 +26,7 @@ export default async function EditarProdutoPage({ params }: PageProps<"/admin/pr
         <section className="rounded-cartao bg-papel p-5 shadow-cartao">
           <FormularioProduto sku={sku} valores={{
             name: produto.name, tagline: produto.tagline, description: produto.description, preco,
-            checkoutUrl: produto.checkoutUrl ?? "", hotmartProductId: produto.hotmartProductId ?? "", imageUrl: produto.imageUrl ?? "", enabled: produto.enabled,
+            checkoutUrl: produto.checkoutUrl ?? "", wiapyProductId: produto.wiapyProductId ?? "", imageUrl: produto.imageUrl ?? "", enabled: produto.enabled,
           }} />
         </section>
         <aside className="space-y-4">
@@ -42,12 +42,12 @@ export default async function EditarProdutoPage({ params }: PageProps<"/admin/pr
             <p className="mt-3 text-sm text-tinta-suave">O conteúdo é publicado junto com o app. A edição de atividades pela tela fica para a próxima etapa do admin.</p>
           </section>
           <section className="rounded-cartao bg-papel p-5 shadow-cartao text-sm">
-            <h2 className="text-xl">Como ligar na Hotmart</h2>
+            <h2 className="text-xl">Como ligar na Wiapy</h2>
             <ol className="mt-2 list-decimal space-y-1 pl-5">
-              <li>Crie o produto na Hotmart com o mesmo preço exibido aqui.</li>
+              <li>Crie o produto na Wiapy (tipo Externo) e um checkout com o mesmo preço exibido aqui.</li>
               <li>Copie o ID do produto e o link do checkout para os campos ao lado.</li>
-              <li>No webhook da Hotmart (versão 2.0), use <code className="break-all">{getAppUrl()}/api/webhooks/hotmart</code> e marque compra aprovada, completa, boleto impresso, cancelada, reembolsada, chargeback, atrasada e expirada.</li>
-              <li>Na página de obrigado da Hotmart, use <code className="break-all">{getAppUrl()}/universos/{universo.slug}/conhecer?retorno=1</code>.</li>
+              <li>No webhook da Wiapy, use <code className="break-all">{getAppUrl()}/api/webhooks/wiapy</code> com o mesmo token da variável WIAPY_TOKEN.</li>
+              <li>Na página de obrigado do checkout, use <code className="break-all">{getAppUrl()}/universos/{universo.slug}/conhecer?retorno=1</code>.</li>
             </ol>
           </section>
         </aside>

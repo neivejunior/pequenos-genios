@@ -29,7 +29,7 @@ export default async function EntrarPage({ searchParams }: PageProps<"/entrar">)
         {params.saiu && <p role="status" className="mb-4 rounded-peca bg-azul-claro p-3 text-azul-forte">Você saiu da sua conta.</p>}
         <FormularioEntrada />
         <p className="mt-6 text-sm text-tinta-suave">
-          Comprou e não lembra o e-mail? Procure a mensagem de confirmação da Hotmart na sua caixa de entrada.{" "}
+          Comprou e não lembra o e-mail? Procure a mensagem de confirmação da Wiapy na sua caixa de entrada.{" "}
           <Link href="/ajuda" className="font-bold text-azul-forte underline">Precisa de ajuda?</Link>
         </p>
         <p className="mt-3 text-xs text-tinta-suave">

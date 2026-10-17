@@ -25,7 +25,7 @@
 - Conteúdo pedagógico em dados: `src/content/` (atividades por mundo, jornada, cadernos). Os testes em `src/content/conteudo.test.ts` e `src/pdf/pdf.test.ts` validam tudo.
 - Arte vetorial única para tela e PDF: `src/art/` (mascote `genio.ts`, figuras). Renderizadores: `src/components/vector-svg.tsx` e `src/pdf/vetor.tsx`.
 - Mecânicas de jogo: `src/components/jogos/`. Fluxo da atividade: `src/components/atividade/player.tsx`.
-- Servidor: `src/server/` (auth, sessão, acesso, Hotmart, família, produtos, universos, admin). Ações: `src/app/acoes/`.
+- Servidor: `src/server/` (auth, sessão, acesso, Wiapy, família, produtos, universos, admin). Ações: `src/app/acoes/`.
 - Universos (produtos adicionais): conteúdo em `src/content/universos/`, dados comerciais na tabela `products` (editados em `/admin`).
 
 ## Acordos de trabalho

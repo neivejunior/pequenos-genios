@@ -18,7 +18,7 @@ let mae: Usuario;
 const estado = async (sku: string) => (await p.estadosDosProdutos(mae)).find((e) => e.produto.sku === sku);
 const liberar = (sku: string, email = mae.email) => ctx.db.insert(accessEntitlements).values({ email, sku, source: "manual", status: "active" });
 const pedido = (sku: string, status: string, tx: string) =>
-  ctx.db.insert(orders).values({ provider: "hotmart", transactionId: tx, buyerEmail: mae.email, sku, status, lastEventAt: new Date() });
+  ctx.db.insert(orders).values({ provider: "wiapy", transactionId: tx, buyerEmail: mae.email, sku, status, lastEventAt: new Date() });
 
 beforeEach(async () => {
   vi.stubEnv("ADMIN_EMAILS", "");
@@ -49,8 +49,8 @@ describe("estados dos universos", () => {
   });
 
   it("pagamento pendente fica processando e recusado não libera", async () => {
-    await pedido("pequenos_comunicadores", "billet_printed", "T1");
-    await pedido("matematica_divertida", "expired", "T2");
+    await pedido("pequenos_comunicadores", "unpaid", "T1");
+    await pedido("matematica_divertida", "credit_card_declined", "T2");
     expect((await estado("pequenos_comunicadores"))?.estado).toBe("processando");
     expect((await estado("matematica_divertida"))?.estado).toBe("recusado");
   });
@@ -78,13 +78,13 @@ describe("checkout", () => {
     expect(await ctx.db.select().from(checkoutIntents)).toHaveLength(0);
   });
 
-  it("cria a intenção e manda o id no parâmetro sck", async () => {
-    await ctx.db.update(products).set({ checkoutUrl: "https://pay.hotmart.com/ABC123?off=x" }).where(eq(products.sku, "little_geniuses"));
+  it("cria a intenção e manda o id no parâmetro de rastreio que a Wiapy devolve", async () => {
+    await ctx.db.update(products).set({ checkoutUrl: "https://wiapy.com/checkout/ABC123?off=x" }).where(eq(products.sku, "little_geniuses"));
     const url = new URL((await p.iniciarCheckout(mae, "little_geniuses"))!);
     const [intent] = await ctx.db.select().from(checkoutIntents);
-    expect(url.origin + url.pathname).toBe("https://pay.hotmart.com/ABC123");
+    expect(url.origin + url.pathname).toBe("https://wiapy.com/checkout/ABC123");
     expect(url.searchParams.get("off")).toBe("x");
-    expect(url.searchParams.get("sck")).toBe(intent.id);
+    expect(url.searchParams.get("utm_content")).toBe(intent.id);
     expect(url.searchParams.get("email")).toBe("mae@exemplo.com");
     expect(intent).toMatchObject({ userId: mae.id, sku: "little_geniuses" });
   });
@@ -92,7 +92,7 @@ describe("checkout", () => {
   it("recusa links sem https e produtos já liberados", async () => {
     await ctx.db.update(products).set({ checkoutUrl: "http://inseguro.com" }).where(eq(products.sku, "little_geniuses"));
     expect(await p.iniciarCheckout(mae, "little_geniuses")).toBeNull();
-    await ctx.db.update(products).set({ checkoutUrl: "https://pay.hotmart.com/X" }).where(eq(products.sku, "little_geniuses"));
+    await ctx.db.update(products).set({ checkoutUrl: "https://wiapy.com/checkout/X" }).where(eq(products.sku, "little_geniuses"));
     await liberar("little_geniuses");
     expect(await p.iniciarCheckout(mae, "little_geniuses")).toBeNull();
   });

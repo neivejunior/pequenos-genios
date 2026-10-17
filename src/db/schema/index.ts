@@ -89,12 +89,13 @@ export const products = pgTable("products", {
   description: varchar("description", { length: 1200 }).notNull(),
   priceCents: integer("price_cents").notNull(),
   checkoutUrl: varchar("checkout_url", { length: 500 }),
-  hotmartProductId: varchar("hotmart_product_id", { length: 40 }),
+  /** ID do produto na Wiapy, que liga a compra ao SKU. */
+  wiapyProductId: varchar("wiapy_product_id", { length: 40 }),
   imageUrl: varchar("image_url", { length: 500 }),
   enabled: boolean("enabled").notNull().default(true),
   sortOrder: smallint("sort_order").notNull().default(0),
   updatedAt: updatedAt(),
-}, (t) => [uniqueIndex("products_hotmart_idx").on(t.hotmartProductId), check("products_price_check", sql`${t.priceCents} >= 0`)]);
+}, (t) => [uniqueIndex("products_wiapy_idx").on(t.wiapyProductId), check("products_price_check", sql`${t.priceCents} >= 0`)]);
 
 /** Clique em "Desbloquear": liga o checkout externo à conta, sem guardar dados de pagamento. */
 export const checkoutIntents = pgTable("checkout_intents", {

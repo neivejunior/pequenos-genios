@@ -12,7 +12,7 @@ export async function salvarProduto(sku: string, _: EstadoFormProduto, form: For
   await requireAdmin();
   const parsed = produtoSchema.safeParse({
     name: form.get("name"), tagline: form.get("tagline"), description: form.get("description"), preco: form.get("preco"),
-    checkoutUrl: String(form.get("checkoutUrl") ?? "").trim(), hotmartProductId: String(form.get("hotmartProductId") ?? "").trim(),
+    checkoutUrl: String(form.get("checkoutUrl") ?? "").trim(), wiapyProductId: String(form.get("wiapyProductId") ?? "").trim(),
     imageUrl: String(form.get("imageUrl") ?? "").trim(), enabled: form.get("enabled") === "on",
   });
   if (!parsed.success) return { erro: parsed.error.issues[0]?.message ?? "Confira os campos." };

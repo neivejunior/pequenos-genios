@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Ajuda" };
 
 const PERGUNTAS: [string, string][] = [
   ["Como eu entro no aplicativo?", "Na página de entrada, digite o e-mail que você usou na compra. Enviamos um link de acesso que vale por 20 minutos. Não existe senha para lembrar."],
-  ["O link não chegou. E agora?", "Confira as pastas de spam e promoções. Verifique se digitou o mesmo e-mail da compra na Hotmart: ele aparece na mensagem de confirmação que a Hotmart enviou. Se ainda assim não chegar, peça um novo link depois de alguns minutos."],
+  ["O link não chegou. E agora?", "Confira as pastas de spam e promoções. Verifique se digitou o mesmo e-mail da compra na Wiapy: ele aparece na mensagem de confirmação que a Wiapy enviou. Se ainda assim não chegar, peça um novo link depois de alguns minutos."],
   ["Posso cadastrar mais de uma criança?", "Sim. Em Perfil, toque em \"Adicionar criança\". Cada criança tem idade, atividades recomendadas, favoritos e jornada próprios. Você troca de criança no topo da tela."],
   ["As atividades ficam bloqueadas?", "Não. Tudo o que está incluído fica liberado. A jornada de 30 dias é uma sugestão de ordem: você pode pular dias, repetir e voltar quando quiser."],
   ["Preciso usar a tela o tempo todo?", "Não. Muitas atividades são brincadeiras para fazer longe da tela, com instruções para o adulto. Para os menores, de 2 a 4 anos, recomendamos sempre a companhia de um adulto e momentos curtos de tela."],

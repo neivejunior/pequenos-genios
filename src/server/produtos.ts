@@ -9,6 +9,7 @@ import { isAdminEmail, skusAtivos } from "./access";
 import { normalizeEmail } from "./crypto";
 import { requireUser } from "./session";
 import type { SessionUser } from "./auth";
+import { PARAMETRO_INTENCAO } from "./wiapy";
 
 /** Confirmação de adulto antes das páginas de compra (30 minutos). */
 export const ADULTO_COOKIE = "pg_adulto";
@@ -18,8 +19,8 @@ export const SUGESTAO_COOKIE = "pg_sugestao_oculta";
 export type EstadoProduto = "liberado" | "processando" | "recusado" | "bloqueado";
 export type ProdutoComEstado = { produto: Product; universo: Universo; estado: EstadoProduto; celebrar: boolean };
 
-const PENDENTES = ["billet_printed"];
-const RECUSADOS = ["canceled", "expired", "delayed"];
+const PENDENTES = ["unpaid"];
+const RECUSADOS = ["credit_card_declined"];
 
 /** Produtos cadastrados, na ordem de exibição. Só entram os que têm conteúdo no código. */
 export const listarProdutos = cache(async () => {
@@ -83,7 +84,7 @@ export function checkoutConfigurado(produto: Product) {
 
 /**
  * Registra a intenção de compra e monta o link do checkout externo.
- * O id da intenção vai no parâmetro `sck`, que a Hotmart devolve no webhook para ligar a compra à conta.
+ * O id da intenção vai num parâmetro UTM, que a Wiapy devolve em `tracking` no webhook para ligar a compra à conta.
  */
 export async function iniciarCheckout(user: SessionUser, sku: string): Promise<string | null> {
   const produto = await produtoPorSku(sku);
@@ -91,7 +92,7 @@ export async function iniciarCheckout(user: SessionUser, sku: string): Promise<s
   if ((await produtosLiberados(user)).has(sku)) return null;
   const [intent] = await getDb().insert(checkoutIntents).values({ userId: user.id, sku }).returning({ id: checkoutIntents.id });
   const url = new URL(produto.checkoutUrl!);
-  url.searchParams.set("sck", intent.id);
+  url.searchParams.set(PARAMETRO_INTENCAO, intent.id);
   url.searchParams.set("email", user.email);
   return url.toString();
 }

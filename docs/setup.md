@@ -15,7 +15,7 @@
 | `"type": "module"` | `@react-pdf/*` é só ESM; scripts `tsx` precisam importar como ESM | Erro `ERR_PACKAGE_PATH_NOT_EXPORTED` em `@react-pdf/hyphenate` com CJS |
 | `X-Frame-Options: SAMEORIGIN` | Permite a pré-visualização do PDF em `iframe` do próprio site | Cabeçalhos em `next.config.ts` |
 | Fontes locais (Fontsource) | Build e PDF sem depender de rede | `@fontsource/nunito`, `@fontsource/fredoka` |
-| Webhook Hotmart v2 com `X-HOTMART-HOTTOK` e fallback `hottok` no corpo | Compatível com as versões de webhook da Hotmart | Documentação de integrações da Hotmart (eventos `PURCHASE_*`) |
+| Webhook Wiapy com token no cabeçalho `Authorization`, status em `payment.status` | Formato da documentação oficial | ajuda.wiapy.com → Integrações → Webhook |
 
 ## Componentes
 
@@ -38,18 +38,18 @@
 | Lint, regras locais, tipos | Validado | `pnpm check` sem erros |
 | Testes | Validado | 8 arquivos, 125 testes passando (PGlite em memória com migrations reais) |
 | Build de produção sem credenciais | Validado | `next build`: 23 rotas |
-| Produção sem banco | Validado | `next start`: `/entrar` 200, `/inicio` → `/entrar`, webhook sem Hottok 503, PDF sem sessão 401, manifest 200 |
-| Fluxos no navegador (390 px e 1280 px) | Validado em desenvolvimento | Login, boas-vindas, início, 180 atividades abertas sem erro de console, histórias, conquistas, Espaço da Família, certificado (200 com sessão, 404 para criança de outra família), universos (confirmação de adulto, link de checkout com `sck`, webhook pendente → "aguardando", aprovado → "Novo universo desbloqueado!", PDF 403 antes e 200 depois, universo não comprado leva à apresentação), admin (edição de produto, compras, permissões, métricas), partida completa com registro, jornada, perfil, biblioteca |
+| Produção sem banco | Validado | `next start`: `/entrar` 200, `/inicio` → `/entrar`, webhook sem token 503, PDF sem sessão 401, manifest 200 |
+| Fluxos no navegador (390 px e 1280 px) | Validado em desenvolvimento | Login, boas-vindas, início, 180 atividades abertas sem erro de console, histórias, conquistas, Espaço da Família, certificado (200 com sessão, 404 para criança de outra família), universos (confirmação de adulto, link de checkout com intenção de compra, webhook pendente → "aguardando", aprovado → "Novo universo desbloqueado!", PDF 403 antes e 200 depois, universo não comprado leva à apresentação), admin (edição de produto, compras, permissões, métricas), partida completa com registro, jornada, perfil, biblioteca |
 | PDFs | Validado | 9 arquivos A4 gerados e revisados visualmente; teste de contagem de páginas |
 | Envio de e-mail (Resend) | Configurado sem execução | Pendente: `RESEND_API_KEY` e domínio verificado |
-| Webhook Hotmart real | Configurado sem execução | Pendente: Hottok e teste pelo painel da Hotmart |
+| Webhook Wiapy real | Configurado sem execução | Pendente: token, IDs dos produtos e compra de teste; confirmar se `tracking.utm_content` volta do link |
 | Banco PostgreSQL real (Supabase) | Configurado sem execução | Pendente: `DATABASE_URL` e `pnpm db:migrate` |
 | `pnpm audit --prod` | Validado | Nenhuma vulnerabilidade em dependências de produção |
 | `pnpm audit` (desenvolvimento) | Registrado | 2 avisos em ferramentas de desenvolvimento (`braces` via `eslint-config-next`, sem versão corrigida; `esbuild` antigo via `drizzle-kit`). Não vão para produção |
 
 ## Pendências e próxima entrega
 
-- Credenciais externas: banco, Resend, Hotmart, domínio, dados da empresa (ver `docs/implantacao.md`).
+- Credenciais externas: banco, Resend, Wiapy, domínio, dados da empresa (ver `docs/implantacao.md`).
 - Revisão jurídica de Termos e Privacidade.
 - Onda 3 (restante): modo offline, auditoria de acessibilidade, testes E2E automatizados e edição de atividades no admin.
-- Fase final: escolher a plataforma de checkout (Hotmart já integrada; Wiapy em avaliação).
+- Checkout: Wiapy (substituiu a Hotmart).

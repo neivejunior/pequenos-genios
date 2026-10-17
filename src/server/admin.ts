@@ -15,7 +15,7 @@ export const produtoSchema = z.object({
   description: z.string().trim().min(10, "Escreva uma descrição.").max(1200),
   preco: z.string().trim().regex(/^\d{1,5}([.,]\d{1,2})?$/, "Use um valor como 47 ou 47,90."),
   checkoutUrl: https,
-  hotmartProductId: z.union([z.literal(""), z.string().trim().regex(/^[A-Za-z0-9_-]{1,40}$/, "Use só o número do produto na Hotmart.")]),
+  wiapyProductId: z.union([z.literal(""), z.string().trim().regex(/^[A-Za-z0-9_-]{1,40}$/, "Use só o código do produto na Wiapy (letras e números).")]),
   imageUrl: https,
   enabled: z.boolean(),
 });
@@ -25,14 +25,14 @@ export const centavos = (preco: string) => Math.round(Number(preco.replace(",", 
 
 export async function atualizarProduto(sku: string, input: ProdutoInput): Promise<{ ok: true } | { ok: false; erro: string }> {
   if (!universoPorSku(sku)) return { ok: false, erro: "Produto sem conteúdo cadastrado." };
-  const hotmartProductId = input.hotmartProductId || null;
-  if (hotmartProductId) {
-    const [outro] = await getDb().select({ sku: products.sku }).from(products).where(eq(products.hotmartProductId, hotmartProductId)).limit(1);
-    if (outro && outro.sku !== sku) return { ok: false, erro: "Este ID da Hotmart já está ligado a outro produto." };
+  const wiapyProductId = input.wiapyProductId || null;
+  if (wiapyProductId) {
+    const [outro] = await getDb().select({ sku: products.sku }).from(products).where(eq(products.wiapyProductId, wiapyProductId)).limit(1);
+    if (outro && outro.sku !== sku) return { ok: false, erro: "Este ID da Wiapy já está ligado a outro produto." };
   }
   await getDb().update(products).set({
     name: input.name, tagline: input.tagline, description: input.description, priceCents: centavos(input.preco),
-    checkoutUrl: input.checkoutUrl || null, hotmartProductId, imageUrl: input.imageUrl || null, enabled: input.enabled, updatedAt: new Date(),
+    checkoutUrl: input.checkoutUrl || null, wiapyProductId, imageUrl: input.imageUrl || null, enabled: input.enabled, updatedAt: new Date(),
   }).where(eq(products.sku, sku));
   return { ok: true };
 }
@@ -90,11 +90,11 @@ export async function metricasPorProduto(): Promise<MetricaProduto[]> {
   const [cliques, doApp, pedidos, ativos, valores] = await Promise.all([
     db.select({ sku: checkoutIntents.sku, n: count() }).from(checkoutIntents).where(gte(checkoutIntents.createdAt, desde)).groupBy(checkoutIntents.sku),
     db.select({ sku: checkoutIntents.sku, n: count() }).from(checkoutIntents).innerJoin(orders, eq(orders.id, checkoutIntents.orderId))
-      .where(and(gte(checkoutIntents.createdAt, desde), inArray(orders.status, ["approved", "complete"]))).groupBy(checkoutIntents.sku),
+      .where(and(gte(checkoutIntents.createdAt, desde), inArray(orders.status, ["paid"]))).groupBy(checkoutIntents.sku),
     db.select({ sku: orders.sku, status: orders.status, n: count() }).from(orders).where(gte(orders.lastEventAt, desde)).groupBy(orders.sku, orders.status),
     db.select({ sku: accessEntitlements.sku, n: count() }).from(accessEntitlements).where(eq(accessEntitlements.status, "active")).groupBy(accessEntitlements.sku),
     db.selectDistinctOn([orders.sku], { sku: orders.sku, valor: orders.paidCents }).from(orders)
-      .where(and(inArray(orders.status, ["approved", "complete"]), isNotNull(orders.paidCents))).orderBy(orders.sku, desc(orders.lastEventAt)),
+      .where(and(inArray(orders.status, ["paid"]), isNotNull(orders.paidCents))).orderBy(orders.sku, desc(orders.lastEventAt)),
   ]);
   const de = (rows: { sku: string | null; n: number }[], sku: string) => rows.find((r) => r.sku === sku)?.n ?? 0;
   const pedidosCom = (sku: string, status: string[]) => pedidos.filter((p) => p.sku === sku && status.includes(p.status)).reduce((t, p) => t + p.n, 0);
@@ -103,8 +103,8 @@ export async function metricasPorProduto(): Promise<MetricaProduto[]> {
     const a = de(doApp, sku);
     return {
       sku, cliques: c, comprasDoApp: a, conversao: c ? a / c : null,
-      aprovadas: pedidosCom(sku, ["approved", "complete"]), reembolsos: pedidosCom(sku, ["refunded", "chargeback"]),
-      pendentes: pedidosCom(sku, ["billet_printed"]), acessosAtivos: de(ativos, sku),
+      aprovadas: pedidosCom(sku, ["paid"]), reembolsos: pedidosCom(sku, ["refunded", "chargedback"]),
+      pendentes: pedidosCom(sku, ["unpaid"]), acessosAtivos: de(ativos, sku),
       ultimoValorPago: valores.find((v) => v.sku === sku)?.valor ?? null,
     };
   });

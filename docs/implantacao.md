@@ -1,6 +1,6 @@
 # Como colocar o Pequenos Gênios no ar
 
-Caminho recomendado: banco no **Supabase**, app na **Vercel**, e-mails pelo **Resend**, vendas na **Hotmart**. Todos têm plano gratuito para começar.
+Caminho recomendado: banco no **Supabase**, app na **Vercel**, e-mails pelo **Resend**, vendas na **Wiapy**. Todos têm plano gratuito para começar.
 
 ## 1. Banco de dados (Supabase)
 
@@ -31,8 +31,7 @@ Sem isso, o login em produção mostra "Não conseguimos enviar o e-mail agora".
 | `DATABASE_URL_UNPOOLED` | conexão direta do Supabase |
 | `APP_URL` | endereço final, ex.: `https://app.pequenosgenios.com.br` |
 | `RESEND_API_KEY`, `EMAIL_FROM` | do passo 2 |
-| `HOTMART_HOTTOK` | do passo 4 |
-| `HOTMART_PRODUCT_IDS` | opcional: ID antigo do produto principal. O certo agora é ligar cada produto no `/admin` |
+| `WIAPY_TOKEN` | do passo 4 |
 | `ADMIN_EMAILS` | seu e-mail (entra sem compra) |
 | `EMPRESA_NOME`, `EMPRESA_DOCUMENTO`, `SUPPORT_EMAIL` | aparecem em Termos, Privacidade e Ajuda |
 | `LOG_LEVEL` | `info` |
@@ -40,45 +39,41 @@ Sem isso, o login em produção mostra "Não conseguimos enviar o e-mail agora".
 3. Faça o deploy. Depois, em **Settings → Domains**, ligue o seu domínio.
 4. A região das funções fica em `vercel.json` (`regions`) e deve ser a mesma do banco. Hoje é `pdx1` (Oregon), par do Supabase em `us-west-2`. Se o banco mudar de região, troque esse código (São Paulo é `gru1`).
 
-## 4. Vendas (Hotmart)
+## 4. Vendas (Wiapy)
 
 O app tem quatro produtos, cada um com a sua própria permissão: Pequenos Gênios (principal), Pequenos Comunicadores, Matemática Divertida e Little Geniuses. Quem compra um produto recebe só aquele produto.
 
-1. Crie cada produto na Hotmart (pagamento único) com o **mesmo preço** que aparece no app.
-2. Entre em `https://SEU-DOMINIO/admin` com um e-mail de `ADMIN_EMAILS`. Em cada produto, preencha o **ID do produto na Hotmart** e o **link do checkout**. Sem esses dois campos o produto aparece como "Checkout pendente" e o botão de compra fica desativado ("Compra ainda não disponível").
-3. Em **Ferramentas → Webhook (API e notificações)**, crie **uma** configuração para todos os produtos:
-   - **URL:** `https://SEU-DOMINIO/api/webhooks/hotmart`
-   - **Versão:** 2.0.0
-   - **Eventos:** Compra aprovada, Compra completa, Boleto impresso, Compra cancelada, Compra reembolsada, Chargeback, Compra atrasada, Compra expirada.
-4. Na aba **Autenticação**, copie o **Hottok** → `HOTMART_HOTTOK` (e refaça o deploy na Vercel).
-5. Use o botão de **teste** da Hotmart: o app responde `200` e registra o evento. Um Hottok errado recebe `401`.
+1. Na Wiapy, crie cada produto (tipo **Externo**, porque o acesso é entregue pelo app) e um checkout para cada um, com o **mesmo preço** que aparece no app.
+2. Entre em `https://SEU-DOMINIO/admin` com um e-mail de `ADMIN_EMAILS`. Em cada produto, preencha o **ID do produto na Wiapy** e o **link do checkout**. Sem esses dois campos o produto aparece como "Checkout pendente" e o botão de compra fica desativado ("Compra ainda não disponível"). Compras de produtos sem ID ligado são ignoradas.
+3. Crie um token longo e aleatório (por exemplo, num gerador de senhas, só letras e números) e cadastre como `WIAPY_TOKEN` na Vercel. Refaça o deploy.
+4. Na integração de **Webhook** da Wiapy, use:
+   - **URL:** `https://SEU-DOMINIO/api/webhooks/wiapy`
+   - **Token:** o mesmo valor de `WIAPY_TOKEN` (a Wiapy envia no cabeçalho `Authorization`).
+5. Faça uma compra de teste. O app responde `200` e registra o evento. Um token errado recebe `401`.
 6. Página de obrigado:
    - produto principal: `https://SEU-DOMINIO/entrar`, com a instrução "Entre com o mesmo e-mail da compra";
    - universos: `https://SEU-DOMINIO/universos/<slug>/conhecer?retorno=1` (o admin mostra o endereço certo de cada um). A página se atualiza sozinha até a confirmação chegar.
 
 ### Como a compra encontra a conta certa
 
-- **Pelo botão do app:** antes de abrir o checkout, o app registra uma intenção de compra e manda o código dela no parâmetro `sck` do link. A Hotmart devolve esse código no webhook, e o universo é liberado na conta de quem clicou, mesmo que o pagamento use outro e-mail.
+- **Pelo botão do app:** antes de abrir o checkout, o app registra uma intenção de compra e manda o código dela no parâmetro `utm_content` do link. Se a Wiapy devolver esse valor em `tracking.utm_content` no webhook, o universo é liberado na conta de quem clicou, mesmo que o pagamento use outro e-mail. **A confirmar na primeira compra de teste:** a documentação da Wiapy lista o campo, mas não diz se ele vem do link do checkout. Se não vier, vale a regra do e-mail abaixo.
 - **Pelo funil (upsell, order bump, página de vendas):** a liberação vai para o e-mail do comprador. Se for o mesmo e-mail da conta, aparece sozinho. Se for outro, libere em **/admin → Permissões → Conceder acesso**.
-- O retorno do navegador nunca libera nada. Só o webhook com o Hottok correto libera.
+- O retorno do navegador nunca libera nada. Só o webhook com o token correto libera.
 
-### O que acontece em cada evento
+### O que acontece em cada status (`payment.status`)
 
-| Evento | Efeito |
+| Status | Efeito |
 |---|---|
-| Compra aprovada / completa | libera **só o produto comprado** e envia e-mail (boas-vindas no principal, "Novo universo desbloqueado" nos outros) |
-| Boleto impresso | registra a compra como "aguardando pagamento"; o universo mostra "Aguardando confirmação de pagamento" e nada é liberado |
-| Compra atrasada / expirada | registra como "pagamento não aprovado"; nada é liberado e o botão de compra volta |
-| Reembolso / chargeback / cancelamento | revoga o acesso ligado àquela compra, sem mexer nos outros produtos |
-| Evento repetido | ignorado (idempotente) |
-| Evento atrasado, mais antigo que o último | ignorado, não reativa compra reembolsada |
+| `paid` | libera **os produtos da compra** que estão ligados no admin (com order bump, mais de um) e envia e-mail (boas-vindas no principal, "Novo universo desbloqueado" nos outros) |
+| `unpaid` (Pix gerado) | registra como "aguardando pagamento"; o universo mostra "Aguardando confirmação de pagamento" e nada é liberado |
+| `credit_card_declined` | registra como "cartão recusado"; nada é liberado e o botão de compra volta |
+| `refunded` / `chargedback` | revoga o acesso ligado àquela compra, sem mexer nos outros produtos |
+| Carrinho abandonado (sem `payment`) | ignorado |
+| Mesma compra com o mesmo status | ignorada (idempotente) |
+| Notificação atrasada, mais antiga que a última | ignorada, não reativa compra reembolsada |
 | Produto que não está ligado a nenhum universo no admin | ignorado |
 
 Se a pessoa tiver outra compra ativa do mesmo produto, ela continua com acesso. No admin, um aviso aparece quando o valor pago na última compra aprovada é diferente do preço exibido.
-
-### Wiapy (se for usar)
-
-A estrutura de produtos, permissões e intenções de compra não depende da plataforma. A Wiapy entra como um novo conector de webhook ao lado do da Hotmart, usando a documentação de webhook dela. Até lá, não há nada da Wiapy configurado.
 
 ## 5. Conferir depois do deploy
 
