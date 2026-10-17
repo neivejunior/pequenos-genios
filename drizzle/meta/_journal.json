@@ -15,6 +15,13 @@
       "when": 1792181297421,
       "tag": "0001_universos",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792242020118,
+      "tag": "0002_rls",
+      "breakpoints": true
     }
   ]
 }
