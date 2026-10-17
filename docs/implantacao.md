@@ -38,6 +38,7 @@ Sem isso, o login em produção mostra "Não conseguimos enviar o e-mail agora".
 | `LOG_LEVEL` | `info` |
 
 3. Faça o deploy. Depois, em **Settings → Domains**, ligue o seu domínio.
+4. A região das funções fica em `vercel.json` (`regions`) e deve ser a mesma do banco. Hoje é `pdx1` (Oregon), par do Supabase em `us-west-2`. Se o banco mudar de região, troque esse código (São Paulo é `gru1`).
 
 ## 4. Vendas (Hotmart)
 
