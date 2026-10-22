@@ -14,6 +14,9 @@ const PRINCIPAL = "66df9e14dbebe565ee587fc3";
 const INGLES = "67ddba018866dea35e314915";
 let ctx: Awaited<ReturnType<typeof createTestDatabase>>;
 
+/** Webhook como JSON solto, para simular formatos que a Wiapy pode mandar. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Bruto = Record<string, any>;
 type Extra = { pagamento?: string; email?: string; at?: number; produtos?: string[]; intencao?: string; valor?: number };
 
 /** Formato do webhook da Wiapy (documentação oficial), com os campos que o app usa. */
@@ -117,6 +120,28 @@ describe("webhook da Wiapy", () => {
 
   it("rejeita payload malformado", async () => {
     expect((await handleWiapyWebhook(TOKEN, { payment: { status: "paid" }, customer: { email: "x" } })).httpStatus).toBe(400);
+  });
+
+  it("libera venda real vinda de anúncio: ids numéricos, valor em texto, UTM longa e e-mail com espaços", async () => {
+    const e: Bruto = JSON.parse(JSON.stringify(evento("paid")));
+    e.payment.id = 987654321;
+    e.products = [{ id: PRINCIPAL, title: "Pequenos Gênios" }];
+    e.customer.email = "  Mae@Exemplo.com ";
+    e.checkout.amount = "27.00";
+    e.tracking.utm_content = "Criativo 01 - Mãe na sala - Hook QI alto|120212345678900000|Conjunto aberto 25-45 mulheres|120212345678900001".repeat(2);
+    e.tracking.utm_source = "FB";
+    expect(await handleWiapyWebhook(TOKEN, e)).toEqual({ httpStatus: 200, outcome: "granted" });
+    expect(await hasActiveAccess("mae@exemplo.com")).toBe(true);
+    const [pedido] = await ctx.db.select().from(orders);
+    expect(pedido).toMatchObject({ transactionId: "987654321:pequenos_genios", paidCents: null });
+  });
+
+  it("um campo opcional em formato inesperado não impede a liberação", async () => {
+    const e: Bruto = JSON.parse(JSON.stringify(evento("paid")));
+    e.tracking = "sem rastreio";
+    e.checkout = { amount: { valor: 27 } };
+    e.payment.dt_update = 1761148800;
+    expect((await handleWiapyWebhook(TOKEN, e)).outcome).toBe("granted");
   });
 });
 

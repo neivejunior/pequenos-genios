@@ -21,18 +21,25 @@ const REFUSED = new Set(["credit_card_declined"]);
 /** Parâmetro do link de checkout que a Wiapy devolve em `tracking` para ligar a compra à conta. */
 export const PARAMETRO_INTENCAO = "utm_content";
 
-const id = z.string().min(1).max(40);
+/*
+ * Só o que é preciso para liberar o acesso é obrigatório. O resto é lido de forma tolerante:
+ * numa venda real a Wiapy pode mandar ids como número, valor com centavos ou em texto e UTMs longas
+ * (a UTMfy põe o nome do anúncio em utm_content). Um campo opcional fora do esperado não pode derrubar a compra.
+ */
+const id = z.union([z.string(), z.number()]).transform((v) => String(v).trim()).pipe(z.string().min(1).max(64));
+/** Lê um campo opcional; se vier num formato inesperado, vira null em vez de recusar o webhook. */
+const tolerante = <T extends z.ZodType>(schema: T) => schema.nullable().optional().catch(null);
 const payloadSchema = z.object({
   payment: z.object({
     id,
-    status: z.string().min(1).max(24),
-    dt_update: z.string().max(40).optional(),
-    dt_create: z.string().max(40).optional(),
+    status: z.string().trim().min(1).max(40),
+    dt_update: tolerante(z.string().max(64)),
+    dt_create: tolerante(z.string().max(64)),
   }).nullable().optional(),
-  customer: z.object({ email: z.email().max(254) }).nullable().optional(),
-  checkout: z.object({ amount: z.number().int().nonnegative().optional() }).nullable().optional(),
-  products: z.array(z.object({ id })).max(20).nullable().optional(),
-  tracking: z.object({ utm_content: z.string().max(120).nullable().optional() }).nullable().optional(),
+  customer: z.object({ email: z.string().trim().toLowerCase().pipe(z.email().max(254)) }).nullable().optional(),
+  checkout: tolerante(z.object({ amount: tolerante(z.number().int().nonnegative()) })),
+  products: z.array(z.object({ id })).max(50).nullable().optional(),
+  tracking: tolerante(z.object({ utm_content: tolerante(z.string().max(500)) })),
 });
 
 export type WebhookResult = { httpStatus: number; outcome: string };
@@ -44,7 +51,7 @@ function tokenRecebido(header: string | null) {
   return header.replace(/^Bearer\s+/i, "").trim();
 }
 
-function quando(texto: string | undefined) {
+function quando(texto: string | null | undefined) {
   const d = texto ? new Date(texto) : new Date();
   return Number.isNaN(d.getTime()) ? new Date() : d;
 }
@@ -72,7 +79,11 @@ export async function handleWiapyWebhook(authorization: string | null, body: unk
   if (!received || !safeEqual(received, expected)) return { httpStatus: 401, outcome: "invalid_token" };
 
   const parsed = payloadSchema.safeParse(body);
-  if (!parsed.success) return { httpStatus: 400, outcome: "invalid_payload" };
+  if (!parsed.success) {
+    // Só os caminhos e motivos, sem valores (o corpo traz dados do comprador).
+    logger.warn({ provider: PROVIDER, issues: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.code}`) }, "Webhook Wiapy recusado: formato inesperado");
+    return { httpStatus: 400, outcome: "invalid_payload" };
+  }
   const { payment, customer, checkout, tracking } = parsed.data;
   // Carrinho abandonado chega sem pagamento: não há nada a liberar.
   if (!payment || !customer) return { httpStatus: 200, outcome: "ignored_event" };
